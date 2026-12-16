@@ -325,6 +325,12 @@ function main() {
   for (const file of files) {
     const text = fs.readFileSync(file, 'utf8');
     for (const ref of collectRefs(text)) checkRef(file, ref);
+    // <base href> змінює ціль відносних посилань, а перевірка рахує їх від файла.
+    for (const tag of tags(mask(text).masked)) {
+      if (tag.name === 'base' && tag.attrs.has('href')) {
+        report('links', file, 'елемент <base href> не підтримується: посилання мають бути відносно файла');
+      }
+    }
   }
 
   // Файли готових глав визначає позначене посилання мапи (ADR-0001).
@@ -332,7 +338,7 @@ function main() {
     const { masked } = mask(fs.readFileSync(mapFile, 'utf8'));
     const before = issues.length;
     for (const tag of tags(masked)) {
-      if (tag.name === 'a' && tag.attrs.has('data-chapter') && tag.attrs.has('href')) {
+      if (tag.name === 'a' && /^[0-9]$/.test((tag.attrs.get('data-chapter') ?? '').trim()) && tag.attrs.has('href')) {
         const target = checkRef(mapFile, { value: tag.attrs.get('href'), source: 'посилання глави' });
         if (target && /\.html?$/i.test(target) && !PROTECTED.has(target)) chapterFiles.add(target);
       }
