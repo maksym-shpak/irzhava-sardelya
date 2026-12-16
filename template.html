@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Іржава Сарделя — зразок глави</title>
+  <style>
+    :root {
+      --rust: #B7410E; --cream: #FFF4E6; --ink: #2B2118; --teal: #1F7A74; --ok: #2E7D32;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-size: 20px; line-height: 1.5; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 36px; line-height: 1.2; color: var(--rust); margin: 0 0 8px; }
+    h2 { font-size: 24px; line-height: 1.3; margin: 0 0 12px; }
+    h2:focus { outline: none; }
+    p { margin: 0 0 12px; max-width: 70ch; }
+    .note { font-size: 16px; line-height: 1.4; }
+    a { color: var(--teal); }
+    .map-link {
+      display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; padding: 8px 4px; margin-bottom: 8px;
+    }
+
+    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 900px) and (orientation: portrait) { .layout { grid-template-columns: 1fr; } }
+
+    .stage { margin: 0; border: 3px solid var(--ink); border-radius: 12px; padding: 8px; background: var(--cream); }
+    .stage svg { display: block; width: 100%; height: auto; }
+    .stage figcaption { font-size: 16px; line-height: 1.4; padding: 4px 8px 0; }
+    .svg-label { font-size: 18px; fill: var(--ink); font-weight: bold; }
+
+    /* Рух лише в CSS і лише після дії читачки: клас moved ставить сценарій. */
+    .fish { transition: transform 1.2s ease-in-out; }
+    .stage.moved .fish { transform: translate(150px, 0); }
+    @media (prefers-reduced-motion: reduce) {
+      .fish { transition: none; }
+    }
+
+    .speaker { font-size: 16px; line-height: 1.4; font-weight: bold; color: var(--rust); margin: 0 0 4px 16px; }
+    .bubble {
+      background: var(--cream); border: 3px solid var(--rust); border-radius: 28px;
+      padding: 12px 20px; margin-bottom: 16px;
+    }
+    .situation { border-left: 6px solid var(--teal); padding-left: 16px; }
+
+    button {
+      font: inherit; font-weight: bold; min-height: 48px; min-width: 48px; padding: 8px 20px;
+      border: 3px solid var(--teal); border-radius: 12px; background: var(--cream); color: var(--ink);
+      cursor: pointer; text-align: left;
+    }
+    button.primary { background: var(--rust); border-color: var(--rust); color: var(--cream); text-align: center; }
+    button.secondary { color: var(--teal); text-align: center; }
+    button:hover:not(:disabled), button:active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor; }
+    button.primary:hover:not(:disabled), button.primary:active:not(:disabled) { box-shadow: inset 0 0 0 2px var(--ink); }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button[aria-pressed="true"], button.chosen { border-color: var(--rust); box-shadow: inset 0 0 0 2px var(--rust); }
+
+    .choices, .places { display: flex; flex-direction: column; gap: 12px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .choices button, .places button { width: 100%; }
+    .move { min-width: 0; border: 3px dashed var(--ink); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+    .move legend { font-size: 16px; font-weight: bold; padding: 0 8px; }
+    .item { touch-action: none; user-select: none; -webkit-user-select: none; position: relative; z-index: 1; margin-bottom: 12px; }
+    .item.dragging { cursor: grabbing; }
+    .place.over { box-shadow: inset 0 0 0 3px var(--teal); }
+
+    .feedback { border: 3px solid var(--teal); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+    .feedback.ok { border-color: var(--ok); }
+    .result { font-weight: bold; margin: 0 0 8px; }
+    .feedback.ok .result { color: var(--ok); }
+    .feedback.retry .result { color: var(--teal); }
+
+    .steps-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .steps-nav .count { font-size: 16px; line-height: 1.4; flex: 1 1 auto; text-align: center; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  </style>
+</head>
+<!--
+  Зразок для копіювання в нову главу (ADR-0001).
+  Номер глави 0–9 зі змісту README пишуть у data-chapter; без номера зразок нічого не записує (ADR-0005).
+-->
+<body data-chapter="">
+  <main>
+    <a class="map-link" href="index.html">← На мапу</a>
+    <h1>Один господар, одна рибка</h1>
+    <p class="note">Зразок екрана: ситуація, здогадка, відповідь і повторення.</p>
+
+    <div class="layout">
+      <figure class="stage" id="stage">
+        <svg viewBox="0 0 480 280" role="img" aria-labelledby="scene-title scene-desc">
+          <title id="scene-title">Сарделя з рибкою</title>
+          <desc id="scene-desc">Руда кішка Сарделя сидить ліворуч. Посередині миска з рибкою, праворуч миска Мурка. Після відповіді рибка переїжджає до миски Мурка.</desc>
+          <defs>
+            <g id="fish-shape">
+              <ellipse cx="0" cy="0" rx="30" ry="14" fill="var(--teal)" stroke="var(--ink)" stroke-width="3"/>
+              <path d="M26 0 L46 -14 L46 14 Z" fill="var(--teal)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="-16" cy="-3" r="3.5" fill="var(--cream)"/>
+            </g>
+          </defs>
+          <line x1="10" y1="250" x2="470" y2="250" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Сарделя: руда шерсть зі смужками, надірване ліве вухо, кошлатий хвіст трубою -->
+          <g id="sardelya">
+            <path d="M20 215 C0 170 10 120 40 100" fill="none" stroke="var(--rust)" stroke-width="18" stroke-linecap="round"/>
+            <path d="M12 190 l10 -4 M10 165 l11 -2 M18 140 l10 2 M28 118 l8 6 M40 98 l6 -8 M52 96 l-2 -10" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="90" cy="210" rx="62" ry="42" fill="var(--rust)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M60 175 l8 22 M82 170 l6 26 M104 172 l-2 24 M124 180 l-8 20" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <ellipse cx="80" cy="244" rx="16" ry="8" fill="var(--cream)" stroke="var(--ink)" stroke-width="3"/>
+            <ellipse cx="124" cy="244" rx="16" ry="8" fill="var(--cream)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M124 112 L128 78 L140 90 L146 80 L152 112 Z" fill="var(--rust)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M166 112 L180 76 L190 116 Z" fill="var(--rust)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="158" cy="140" r="42" fill="var(--rust)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M144 106 l4 12 M158 100 l0 14 M172 106 l-4 12" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M140 138 q8 -8 16 0 M166 138 q8 -8 16 0" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M156 152 l8 0 l-4 6 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M160 158 q-6 8 -14 4 M160 158 q6 8 14 4" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M190 152 l26 -6 M190 160 l26 4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <!-- миска Сарделі -->
+          <path d="M230 215 H320 Q316 250 275 250 Q234 250 230 215 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+          <!-- миска Мурка -->
+          <path d="M380 215 H470 Q466 250 425 250 Q384 250 380 215 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+          <g class="fish"><use href="#fish-shape" x="272" y="204"/></g>
+          <text class="svg-label" x="275" y="274" text-anchor="middle">Сарделі</text>
+          <text class="svg-label" x="425" y="274" text-anchor="middle">Мурка</text>
+        </svg>
+        <figcaption>Рибка переїжджає до миски Мурка після твоєї відповіді.</figcaption>
+      </figure>
+
+      <div>
+        <!-- Крок 1: котяча ситуація -->
+        <section data-step aria-labelledby="h-situation">
+          <h2 id="h-situation" tabindex="-1">Ситуація</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Напарнице, я піймала рибку! Але Мурко голодний, тож я віддам її йому.</p>
+          <p class="situation">Сарделя має одну рибку в своїй мисці. Вона збирається віддати цю рибку Мурку.</p>
+        </section>
+
+        <!-- Крок 2: здогадка, потім відповідь -->
+        <section data-step hidden aria-labelledby="h-guess">
+          <h2 id="h-guess" tabindex="-1">Твоя здогадка</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Як гадаєш, напарнице, чия рибка після цього? Обери відповідь або перенеси рибку.</p>
+
+          <div class="choices" id="choices" role="group" aria-label="Варіанти відповіді">
+            <button type="button" data-answer="a">Рибка й далі Сарделина</button>
+            <button type="button" data-answer="b">Рибка тепер Мурка</button>
+            <button type="button" data-answer="c">Рибка спільна: і Сарделі, і Мурка</button>
+          </div>
+
+          <fieldset class="move">
+            <legend>Або перенеси рибку</legend>
+            <button type="button" class="item" id="item" aria-pressed="false">🐟 Рибка</button>
+            <p class="note" id="move-hint">Перетягни рибку або натисни її, а потім натисни місце.</p>
+            <div class="places" id="places">
+              <button type="button" class="place" data-place="a">Миска Сарделі</button>
+              <button type="button" class="place" data-place="b">Миска Мурка</button>
+              <button type="button" class="place" data-place="c">Обидві миски</button>
+            </div>
+          </fieldset>
+
+          <div class="feedback" id="feedback" role="status" tabindex="-1" hidden>
+            <p class="result"><span aria-hidden="true" id="result-icon"></span> <span id="result-text"></span></p>
+            <p data-explain="a" hidden>Це типова помилка: здається, що віддати — те саме, що показати. Але віддана рибка належить новому господарю, і Сарделя нею вже не користується.</p>
+            <p data-explain="b" hidden>Саме так! Рибка має одного господаря. Сарделя віддала її, тож тепер вона Мурка, а в Сарделі її немає.</p>
+            <p data-explain="c" hidden>Це типова помилка: здається, що рибку можна ділити. Але в рибки один господар. Щоб було дві рибки, потрібна копія, а це вже друга рибка.</p>
+            <div class="actions"><button type="button" class="secondary" id="retry">Спробувати ще</button></div>
+          </div>
+        </section>
+
+        <!-- Крок 3: коротке повторення -->
+        <section data-step hidden aria-labelledby="h-review">
+          <h2 id="h-review" tabindex="-1">Повторення</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Запам'ятай, напарнице: у рибки один господар. Віддала — і вона вже не моя.</p>
+          <div class="actions"><button type="button" class="primary" id="complete">Завершити главу</button></div>
+        </section>
+
+        <!-- Крок 4: завершення -->
+        <section data-step hidden aria-labelledby="h-done">
+          <h2 id="h-done" tabindex="-1">Готово</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Ми впоралися, напарнице! Тепер можна й подрімати під ковдрою.</p>
+          <p class="note" id="save-note"></p>
+          <p><a class="map-link" href="index.html">Повернутися на мапу</a></p>
+        </section>
+
+        <nav class="steps-nav" aria-label="Кроки">
+          <button type="button" class="secondary" id="back">Назад</button>
+          <span class="count" id="count"></span>
+          <button type="button" class="primary" id="next">Далі</button>
+        </nav>
+        <p class="note" id="nav-hint"></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var KEY = 'irzhava-sardelya.chapter.';
+      var CORRECT = 'b';
+      var RESULTS = { ok: ['✓', 'Вірно'], retry: ['↻', 'Ще не те — спробуй ще'] };
+      var HINTS = [
+        '',
+        'Спершу зроби здогадку — тоді відкриється відповідь.',
+        'Заверши главу кнопкою «Завершити главу».',
+        ''
+      ];
+
+      function $(sel) { return document.querySelector(sel); }
+      function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+      var steps = all('[data-step]');
+      var stage = $('#stage');
+      var feedback = $('#feedback');
+      var item = $('#item');
+      var places = all('[data-place]');
+      var options = all('[data-answer]');
+      var current = 0;
+      var answered = false;
+      var completed = false;
+
+      // Номер глави — рядок 0–9; перевірка за регулярним виразом, бо порожній рядок і «0» різні.
+      var raw = document.body.getAttribute('data-chapter');
+      var chapter = /^[0-9]$/.test(raw || '') ? raw : null;
+
+      // Помилки сховища ніколи не блокують читання: функція повертає, чи вдалося записати.
+      function save(value) {
+        if (chapter === null) { return false; }
+        try { window.localStorage.setItem(KEY + chapter, value); return true; } catch (e) { return false; }
+      }
+      function markOpened() {
+        if (chapter === null) { return; }
+        try {
+          if (window.localStorage.getItem(KEY + chapter) !== 'done') { save('in-progress'); }
+        } catch (e) { /* лишаємо як є */ }
+      }
+
+      function show(index, silent) {
+        current = index;
+        steps.forEach(function (s, i) { s.hidden = i !== index; });
+        $('#count').textContent = 'Крок ' + (index + 1) + ' з ' + steps.length;
+        $('#back').disabled = index === 0;
+        $('#next').disabled = !(index === 0 || (index === 1 && answered) || (index === 2 && completed));
+        $('#nav-hint').textContent = $('#next').disabled ? HINTS[index] : '';
+        if (!silent) { steps[index].querySelector('h2').focus(); }
+      }
+
+      function setControls(locked) {
+        options.concat(places, [item]).forEach(function (b) { b.disabled = locked; });
+      }
+
+      function clearSelection() {
+        item.setAttribute('aria-pressed', 'false');
+        $('#move-hint').textContent = 'Перетягни рибку або натисни її, а потім натисни місце.';
+      }
+
+      // Єдина точка результату: вибір варіанта, перетягування й вибір місця ведуть сюди.
+      function choose(id) {
+        if (answered) { return; }
+        answered = true;
+        var ok = id === CORRECT;
+        setControls(true);
+        clearSelection();
+        options.forEach(function (b) { b.classList.toggle('chosen', b.getAttribute('data-answer') === id); });
+        all('[data-explain]').forEach(function (p) { p.hidden = p.getAttribute('data-explain') !== id; });
+        var res = RESULTS[ok ? 'ok' : 'retry'];
+        $('#result-icon').textContent = res[0];
+        $('#result-text').textContent = res[1];
+        feedback.className = 'feedback ' + (ok ? 'ok' : 'retry');
+        feedback.hidden = false;
+        stage.classList.add('moved');
+        $('#next').disabled = false;
+        $('#nav-hint').textContent = '';
+        feedback.focus();
+      }
+
+      function retry() {
+        answered = false;
+        feedback.hidden = true;
+        stage.classList.remove('moved');
+        options.forEach(function (b) { b.classList.remove('chosen'); });
+        setControls(false);
+        $('#next').disabled = true;
+        $('#nav-hint').textContent = HINTS[1];
+        $('#h-guess').focus();
+      }
+
+      options.forEach(function (b) {
+        b.addEventListener('click', function () { choose(b.getAttribute('data-answer')); });
+      });
+      $('#retry').addEventListener('click', retry);
+
+      // Запасний спосіб: натиснути предмет, потім місце.
+      var suppressClick = false;
+      item.addEventListener('click', function () {
+        if (suppressClick) { return; }
+        var on = item.getAttribute('aria-pressed') !== 'true';
+        item.setAttribute('aria-pressed', on ? 'true' : 'false');
+        $('#move-hint').textContent = on ? 'Рибку обрано. Тепер натисни місце.' : 'Перетягни рибку або натисни її, а потім натисни місце.';
+      });
+      places.forEach(function (p) {
+        p.addEventListener('click', function () {
+          if (item.getAttribute('aria-pressed') !== 'true') {
+            $('#move-hint').textContent = 'Спершу обери рибку.';
+            return;
+          }
+          choose(p.getAttribute('data-place'));
+        });
+      });
+
+      // Перетягування вказівником (миша й палець). Місце визначаємо за координатами, а не за елементом під курсором.
+      var start = null, dragging = false;
+      function placeAt(x, y) {
+        for (var i = 0; i < places.length; i++) {
+          var r = places[i].getBoundingClientRect();
+          if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) { return places[i]; }
+        }
+        return null;
+      }
+      function endDrag() {
+        start = null; dragging = false;
+        item.style.transform = '';
+        item.classList.remove('dragging');
+        places.forEach(function (p) { p.classList.remove('over'); });
+      }
+      item.addEventListener('pointerdown', function (e) {
+        if (item.disabled || (e.pointerType === 'mouse' && e.button !== 0)) { return; }
+        start = { x: e.clientX, y: e.clientY };
+        item.setPointerCapture(e.pointerId);
+      });
+      item.addEventListener('pointermove', function (e) {
+        if (!start) { return; }
+        var dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (!dragging && Math.sqrt(dx * dx + dy * dy) > 8) { dragging = true; item.classList.add('dragging'); }
+        if (!dragging) { return; }
+        item.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        var over = placeAt(e.clientX, e.clientY);
+        places.forEach(function (p) { p.classList.toggle('over', p === over); });
+      });
+      item.addEventListener('pointerup', function (e) {
+        if (!start) { return; }
+        var target = dragging ? placeAt(e.clientX, e.clientY) : null;
+        if (dragging) {
+          suppressClick = true;
+          setTimeout(function () { suppressClick = false; }, 0);
+        }
+        endDrag();
+        if (target) { choose(target.getAttribute('data-place')); }
+      });
+      item.addEventListener('pointercancel', endDrag);
+
+      $('#back').addEventListener('click', function () { show(current - 1); });
+      $('#next').addEventListener('click', function () { show(current + 1); });
+
+      $('#complete').addEventListener('click', function () {
+        completed = true;
+        var saved = save('done');
+        $('#save-note').textContent = chapter === null
+          ? 'Це зразок без номера глави: проходження не записано.'
+          : (saved ? 'Проходження збережено.' : 'Проходження не вдалося зберегти, але главу пройдено.');
+        show(3);
+      });
+
+      markOpened();
+      show(0, true);
+    })();
+  </script>
+</body>
+</html>
