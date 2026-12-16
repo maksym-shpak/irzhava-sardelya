@@ -39,3 +39,8 @@
 - [Навчальна програма](product/curriculum.md)
 - [Педагогіка](product/pedagogy.md)
 - [Стиль коміксу](product/style.md)
+- [Огляд потоку](architecture/overview.md)
+- [ADR-0001: Самодостатній HTML на главу](architecture/decisions/0001-self-contained-html.md)
+- [ADR-0003: Імітація компілятора](architecture/decisions/0003-simulated-compiler.md)
+- [ADR-0005: Локальний прогрес](architecture/decisions/0005-local-progress.md)
+- [Runbook: Ручна перевірка](runbooks/manual-verification.md)
