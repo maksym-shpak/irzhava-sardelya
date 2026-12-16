@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Іржава Сарделя — мапа Комп'ютерного Міста</title>
+  <style>
+    :root {
+      --rust: #B7410E; --cream: #FFF4E6; --ink: #2B2118; --teal: #1F7A74;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-size: 20px; line-height: 1.5; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 36px; line-height: 1.2; color: var(--rust); margin: 0 0 8px; }
+    .lead { margin: 0 0 24px; max-width: 70ch; }
+    .chapters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .chapter { border: 3px solid var(--ink); border-radius: 12px; padding: 16px; min-height: 96px; }
+    .chapter h2 { font-size: 20px; line-height: 1.5; margin: 0 0 4px; }
+    .chapter.planned { border-style: dashed; }
+    .status, .progress { margin: 0; font-size: 16px; line-height: 1.4; font-weight: bold; }
+    .chapter.ready { border-color: var(--rust); }
+    .chapter-link {
+      display: inline-block; min-height: 48px; min-width: 48px; padding: 8px 0;
+      color: var(--teal); text-decoration: underline;
+    }
+    .chapter-link:hover { text-decoration-thickness: 3px; }
+    .chapter-link:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
+    @media (max-width: 900px) and (orientation: portrait) { .chapters { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Комп'ютерне Місто</h1>
+    <p class="lead">Мапа пригод Сарделі. Десять глав — десять місць у місті.</p>
+    <section aria-label="Глави">
+      <ol class="chapters">
+        <li class="chapter planned">
+          <h2><span class="num">Глава 0.</span> Лапа в кіберпросторі</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+        <li class="chapter planned">
+          <h2><span class="num">Глава 1.</span> Таємниця незмінної миски</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+        <li class="chapter planned">
+          <h2><span class="num">Глава 2.</span> Кіт-ворожка</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+        <li class="chapter planned">
+          <h2><span class="num">Глава 3.</span> Один господар, одна рибка</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+        <li class="chapter planned">
+          <h2><span class="num">Глава 4.</span> Оглядовий майданчик</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+        <li class="chapter planned">
+          <h2><span class="num">Глава 5.</span> Коробка Шредінгера</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+        <li class="chapter planned">
+          <h2><span class="num">Глава 6.</span> Паспорт пухнастого героя</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+        <li class="chapter planned">
+          <h2><span class="num">Глава 7.</span> Рюкзак без дна</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+        <li class="chapter planned">
+          <h2><span class="num">Глава 8.</span> Ой, розбилася ваза</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+        <li class="chapter planned">
+          <h2><span class="num">Глава 9.</span> Баг-Павук</h2>
+          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var PREFIX = 'irzhava-sardelya.chapter.';
+      var LABELS = { 'in-progress': 'У процесі', 'done': 'Пройдено' };
+      var DEFAULT_LABEL = 'Ще не почато';
+
+      function readState(num) {
+        try {
+          var value = window.localStorage.getItem(PREFIX + num);
+          return LABELS[value] || DEFAULT_LABEL;
+        } catch (e) {
+          return DEFAULT_LABEL;
+        }
+      }
+
+      function render() {
+        var links = document.querySelectorAll('a[data-chapter]');
+        for (var i = 0; i < links.length; i++) {
+          var card = links[i].closest('.chapter');
+          var out = card && card.querySelector('[data-progress]');
+          if (out) { out.textContent = readState(links[i].getAttribute('data-chapter')); }
+        }
+      }
+
+      // pageshow спрацьовує і за відновлення сторінки з історії браузера.
+      window.addEventListener('pageshow', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
