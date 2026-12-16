@@ -248,11 +248,11 @@ function checkRef(file, ref) {
     return null;
   }
   let stat = fs.existsSync(target) ? fs.statSync(target) : null;
+  if (stat?.isFile() && pathPart.endsWith('/')) stat = null; // сервер віддає 404 для файла з кінцевою косою рискою
   if (stat?.isDirectory()) {
     target = path.join(target, 'index.html');
     stat = fs.existsSync(target) ? fs.statSync(target) : null;
   }
-  if (stat?.isFile() && pathPart.endsWith('/')) stat = null; // сервер віддає 404 для файла з кінцевою косою рискою
   if (!stat) {
     report('links', file, `файл посилання «${value}» не знайдено`);
     return null;
