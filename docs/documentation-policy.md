@@ -38,3 +38,4 @@
 - [Індекс домену](domain/core-entities.md)
 - [Навчальна програма](product/curriculum.md)
 - [Педагогіка](product/pedagogy.md)
+- [Стиль коміксу](product/style.md)
