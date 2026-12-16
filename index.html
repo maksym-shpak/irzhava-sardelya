@@ -84,7 +84,6 @@
       var LABELS = { 'in-progress': 'У процесі', 'done': 'Пройдено' };
       var DEFAULT_LABEL = 'Ще не почато';
 
-      // Мапа лише читає: будь-яка помилка сховища дає початковий стан.
       function readState(num) {
         try {
           var value = window.localStorage.getItem(PREFIX + num);

@@ -99,7 +99,6 @@
             </g>
           </defs>
           <line x1="10" y1="250" x2="470" y2="250" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-          <!-- Сарделя: руда шерсть зі смужками, надірване ліве вухо, кошлатий хвіст трубою -->
           <g id="sardelya">
             <path d="M20 215 C0 170 10 120 40 100" fill="none" stroke="var(--rust)" stroke-width="18" stroke-linecap="round"/>
             <path d="M12 190 l10 -4 M10 165 l11 -2 M18 140 l10 2 M28 118 l8 6 M40 98 l6 -8 M52 96 l-2 -10" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
@@ -116,9 +115,7 @@
             <path d="M160 158 q-6 8 -14 4 M160 158 q6 8 14 4" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
             <path d="M190 152 l26 -6 M190 160 l26 4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
           </g>
-          <!-- миска Сарделі -->
           <path d="M230 215 H320 Q316 250 275 250 Q234 250 230 215 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-          <!-- миска Мурка -->
           <path d="M380 215 H470 Q466 250 425 250 Q384 250 380 215 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
           <g class="fish"><use href="#fish-shape" x="272" y="204"/></g>
           <text class="svg-label" x="275" y="274" text-anchor="middle">Сарделі</text>
@@ -128,7 +125,6 @@
       </figure>
 
       <div>
-        <!-- Крок 1: котяча ситуація -->
         <section data-step aria-labelledby="h-situation">
           <h2 id="h-situation" tabindex="-1">Ситуація</h2>
           <p class="speaker">Сарделя</p>
@@ -136,7 +132,6 @@
           <p class="situation">Сарделя має одну рибку в своїй мисці. Вона збирається віддати цю рибку Мурку.</p>
         </section>
 
-        <!-- Крок 2: здогадка, потім відповідь -->
         <section data-step hidden aria-labelledby="h-guess">
           <h2 id="h-guess" tabindex="-1">Твоя здогадка</h2>
           <p class="speaker">Сарделя</p>
@@ -168,7 +163,6 @@
           </div>
         </section>
 
-        <!-- Крок 3: коротке повторення -->
         <section data-step hidden aria-labelledby="h-review">
           <h2 id="h-review" tabindex="-1">Повторення</h2>
           <p class="speaker">Сарделя</p>
@@ -176,7 +170,6 @@
           <div class="actions"><button type="button" class="primary" id="complete">Завершити главу</button></div>
         </section>
 
-        <!-- Крок 4: завершення -->
         <section data-step hidden aria-labelledby="h-done">
           <h2 id="h-done" tabindex="-1">Готово</h2>
           <p class="speaker">Сарделя</p>
@@ -305,7 +298,6 @@
       });
       $('#retry').addEventListener('click', retry);
 
-      // Запасний спосіб: натиснути предмет, потім місце.
       var suppressClick = false;
       item.addEventListener('click', function () {
         if (suppressClick) { return; }

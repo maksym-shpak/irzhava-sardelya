@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Локальна перевірка HTML проєкту: зовнішні адреси, локальні посилання, ім'я читачки.
 // Лише вбудовані модулі Node; сторінки не виконуються — аналізується статичний текст.
 // Коди завершення: 0 — усі три перевірки виконано без порушень; 1 — є порушення;
 // 2 — порушень немає, але перевірку імені не виконано (немає READER_NAME).
@@ -25,7 +24,7 @@ function redact(text) {
   return out;
 }
 
-const issues = []; // { group: 'urls' | 'links' | 'name', file, reason }
+const issues = [];
 const rel = (file) => path.relative(root, file).split(path.sep).join('/');
 function report(group, file, reason) { issues.push({ group, file: rel(file), reason }); }
 
@@ -78,7 +77,6 @@ function decodeEntities(s) {
     ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", '#x27': "'" })[e.toLowerCase()]);
 }
 
-// Рядкові літерали JS без коментарів: [{ value, start }] і код без коментарів не потрібен.
 function jsStrings(code) {
   const out = [];
   let i = 0;
@@ -159,7 +157,6 @@ function scriptRefs(body, source) {
   return out;
 }
 
-// Збирає статичні адреси: { value, source }.
 function collectRefs(text) {
   const { masked, bodies } = mask(text);
   const refs = [];
@@ -213,7 +210,6 @@ function idsOf(file) {
   return idCache.get(file);
 }
 
-// Повертає шлях цілі для локального посилання або null, якщо воно вже зареєстроване як помилка.
 function checkRef(file, ref) {
   const value = ref.value.trim();
   if (value === '' || /^(?:data|javascript|mailto|tel|about):/i.test(value)) return null;
@@ -270,7 +266,6 @@ const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input'
 // Початкові теги, що за правилами HTML неявно закривають відкритий <p>.
 const P_CLOSERS = new Set(['address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hgroup', 'hr', 'main', 'menu', 'nav', 'ol', 'p', 'pre', 'section', 'table', 'ul']);
 
-// Діапазони тексту репліок: вміст елементів з атрибутом data-replica.
 function replicaRanges(text) {
   const { masked } = mask(text);
   const ranges = [];
