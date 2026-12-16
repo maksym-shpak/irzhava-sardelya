@@ -90,7 +90,7 @@
       <figure class="stage" id="stage">
         <svg viewBox="0 0 480 280" role="img" aria-labelledby="scene-title scene-desc">
           <title id="scene-title">Сарделя з рибкою</title>
-          <desc id="scene-desc">Руда кішка Сарделя сидить ліворуч. Посередині миска з рибкою, праворуч миска Мурка. Після відповіді рибка переїжджає до миски Мурка.</desc>
+          <desc id="scene-desc">Руда кішка Сарделя сидить ліворуч. Посередині в мисці Сарделі лежить рибка, праворуч стоїть порожня миска Мурка.</desc>
           <defs>
             <g id="fish-shape">
               <ellipse cx="0" cy="0" rx="30" ry="14" fill="var(--teal)" stroke="var(--ink)" stroke-width="3"/>
@@ -124,7 +124,7 @@
           <text class="svg-label" x="275" y="274" text-anchor="middle">Сарделі</text>
           <text class="svg-label" x="425" y="274" text-anchor="middle">Мурка</text>
         </svg>
-        <figcaption>Рибка переїжджає до миски Мурка після твоєї відповіді.</figcaption>
+        <figcaption id="scene-caption">Рибка лежить у мисці Сарделі, миска Мурка порожня.</figcaption>
       </figure>
 
       <div>
@@ -199,6 +199,13 @@
     (function () {
       var KEY = 'irzhava-sardelya.chapter.';
       var CORRECT = 'b';
+      // Результат сцени відкривається лише після дії читачки; до того опис нейтральний.
+      var SCENE = {
+        before: ['Руда кішка Сарделя сидить ліворуч. Посередині в мисці Сарделі лежить рибка, праворуч стоїть порожня миска Мурка.',
+                 'Рибка лежить у мисці Сарделі, миска Мурка порожня.'],
+        after: ['Руда кішка Сарделя сидить ліворуч. Рибка переїхала до миски Мурка, миска Сарделі порожня.',
+                'Рибка переїхала до миски Мурка.']
+      };
       var RESULTS = { ok: ['✓', 'Вірно'], retry: ['↻', 'Ще не те — спробуй ще'] };
       var HINTS = [
         '',
@@ -246,6 +253,11 @@
         if (!silent) { steps[index].querySelector('h2').focus(); }
       }
 
+      function describeScene(state) {
+        $('#scene-desc').textContent = SCENE[state][0];
+        $('#scene-caption').textContent = SCENE[state][1];
+      }
+
       function setControls(locked) {
         options.concat(places, [item]).forEach(function (b) { b.disabled = locked; });
       }
@@ -270,6 +282,7 @@
         feedback.className = 'feedback ' + (ok ? 'ok' : 'retry');
         feedback.hidden = false;
         stage.classList.add('moved');
+        describeScene('after');
         $('#next').disabled = false;
         $('#nav-hint').textContent = '';
         feedback.focus();
@@ -279,6 +292,7 @@
         answered = false;
         feedback.hidden = true;
         stage.classList.remove('moved');
+        describeScene('before');
         options.forEach(function (b) { b.classList.remove('chosen'); });
         setControls(false);
         $('#next').disabled = true;

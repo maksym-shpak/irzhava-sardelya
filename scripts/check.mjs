@@ -109,7 +109,28 @@ function cssRefs(css) {
   return refs;
 }
 
+// SVG-атрибути, що приймають url(#id).
+const SVG_URL_ATTRS = ['fill', 'stroke', 'filter', 'clip-path', 'mask', 'marker-start', 'marker-mid', 'marker-end'];
 const URL_ATTRS = ['href', 'src', 'xlink:href', 'action', 'formaction', 'poster', 'cite', 'background'];
+
+// Статичні адреси в тексті JS: літерали поблизу мережевих викликів, конструктора URL і url(...).
+function scriptRefs(body, source) {
+  const out = [];
+    const strings = jsStrings(body);
+    for (const { value, start } of strings) {
+      const before = body.slice(Math.max(0, start - 80), start);
+      if (/^(?:[a-z][a-z0-9+.-]*:)?\/\/[^\s/]/i.test(value) && !/^(?:data|javascript):/i.test(value)) {
+        out.push({ value, source });
+      } else if (/\b(?:fetch|importScripts|Worker|SharedWorker|EventSource|sendBeacon|import|from|URL)\s*\(?\s*$/.test(before)
+        || /\.open\s*\(\s*(["'`])[^"'`]*\1\s*,\s*$/.test(before)) {
+        out.push({ value, source });
+      }
+    }
+    for (const v of cssRefs(body.split('\n').filter((l) => /url\(/.test(l)).join('\n'))) {
+      out.push({ value: v, source });
+    }
+  return out;
+}
 
 // Збирає статичні адреси: { value, source }.
 function collectRefs(text) {
@@ -133,6 +154,12 @@ function collectRefs(text) {
       const m = /url\s*=\s*['"]?([^'";]+)/i.exec(tag.attrs.get('content') || '');
       if (m) refs.push({ value: m[1].trim(), source: 'meta refresh' });
     }
+    for (const name of SVG_URL_ATTRS) {
+      if (tag.attrs.has(name)) for (const v of cssRefs(tag.attrs.get(name))) refs.push({ value: v, source: name });
+    }
+    for (const [name, value] of tag.attrs) {
+      if (name.startsWith('on')) refs.push(...scriptRefs(value, `обробник ${name}`));
+    }
     if (tag.attrs.has('style')) for (const v of cssRefs(tag.attrs.get('style'))) refs.push({ value: v, source: 'style' });
   }
   for (const { kind, body } of bodies) {
@@ -140,19 +167,7 @@ function collectRefs(text) {
       for (const v of cssRefs(body)) refs.push({ value: v, source: 'вбудований стиль' });
       continue;
     }
-    const strings = jsStrings(body);
-    for (const { value, start } of strings) {
-      const before = body.slice(Math.max(0, start - 80), start);
-      if (/^(?:[a-z][a-z0-9+.-]*:)?\/\/[^\s/]/i.test(value) && !/^(?:data|javascript):/i.test(value)) {
-        refs.push({ value, source: 'вбудований сценарій' });
-      } else if (/\b(?:fetch|importScripts|Worker|SharedWorker|EventSource|sendBeacon|import|from)\s*\(?\s*$/.test(before)
-        || /\.open\s*\(\s*(["'`])[^"'`]*\1\s*,\s*$/.test(before)) {
-        refs.push({ value, source: 'вбудований сценарій' });
-      }
-    }
-    for (const v of cssRefs(body.split('\n').filter((l) => /url\(/.test(l)).join('\n'))) {
-      refs.push({ value: v, source: 'вбудований сценарій' });
-    }
+    refs.push(...scriptRefs(body, 'вбудований сценарій'));
   }
   return refs;
 }
@@ -239,10 +254,24 @@ function replicaRanges(text) {
   return ranges;
 }
 
+// Стирає лише текстові вузли: теги з атрибутами, коментарі та вміст script/style лишаються.
+function blankText(fragment) {
+  const keep = new RegExp(`<!--[\\s\\S]*?-->|<(script|style)\\b(?:${TAG_ATTRS})>[\\s\\S]*?<\\/\\1\\s*>|<\\/?[a-zA-Z][\\w:-]*(?:${TAG_ATTRS})>`, 'gi');
+  let out = '';
+  let last = 0;
+  for (const m of fragment.matchAll(keep)) {
+    out += blank(fragment.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+  }
+  return out + blank(fragment.slice(last));
+}
+
 function main() {
   const files = listHtml(root);
   const mapFile = path.join(root, 'index.html');
   const chapterFiles = new Set();
+  // Мапа й зразок завжди поза винятком, навіть якщо посилання з номером хибно веде на них.
+  const PROTECTED = new Set([mapFile, path.join(root, 'template.html')]);
 
   for (const file of files) {
     const text = fs.readFileSync(file, 'utf8');
@@ -256,7 +285,7 @@ function main() {
     for (const tag of tags(masked)) {
       if (tag.name === 'a' && tag.attrs.has('data-chapter') && tag.attrs.has('href')) {
         const target = checkRef(mapFile, { value: tag.attrs.get('href'), source: 'посилання глави' });
-        if (target && /\.html?$/i.test(target)) chapterFiles.add(target);
+        if (target && /\.html?$/i.test(target) && !PROTECTED.has(target)) chapterFiles.add(target);
       }
     }
     // Повторні помилки тих самих посилань вже зафіксовано вище.
@@ -268,7 +297,7 @@ function main() {
       let text = fs.readFileSync(file, 'utf8');
       if (chapterFiles.has(file)) {
         for (const [from, to] of replicaRanges(text).reverse()) {
-          text = text.slice(0, from) + blank(text.slice(from, to)) + text.slice(to);
+          text = text.slice(0, from) + blankText(text.slice(from, to)) + text.slice(to);
         }
       }
       if (text.toLowerCase().includes(nameLower)) {
