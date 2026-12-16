@@ -105,6 +105,19 @@ function cssRefs(css) {
   const refs = [];
   const text = stripCssComments(css);
   for (const m of text.matchAll(/url\(\s*(["']?)([^"')]*?)\1\s*\)/gi)) refs.push(m[2].trim());
+  // Рядкові кандидати image-set() — теж адреси; url(...) усередині вже враховано вище.
+  for (const m of text.matchAll(/image-set\(/gi)) {
+    let depth = 1;
+    let i = m.index + m[0].length;
+    const start = i;
+    while (i < text.length && depth > 0) {
+      if (text[i] === '(') depth++;
+      else if (text[i] === ')') depth--;
+      i++;
+    }
+    const inner = text.slice(start, i).replace(/url\(\s*([\"']?)[^\"')]*?\1\s*\)/gi, ' ');
+    for (const q of inner.matchAll(/([\"'])(.*?)\1/g)) refs.push(q[2].trim());
+  }
   for (const m of text.matchAll(/@import\s+(["'])(.*?)\1/gi)) refs.push(m[2].trim());
   return refs;
 }
@@ -127,7 +140,7 @@ function scriptRefs(body, source) {
         out.push({ value, source });
       }
     }
-    for (const v of cssRefs(body.split('\n').filter((l) => /url\(/.test(l)).join('\n'))) {
+    for (const v of cssRefs(body.split('\n').filter((l) => /url\(|image-set\(/i.test(l)).join('\n'))) {
       out.push({ value: v, source });
     }
   return out;
@@ -230,12 +243,18 @@ function checkRef(file, ref) {
     report('links', file, `файл посилання «${value}» не знайдено`);
     return null;
   }
-  if (fragment && fragment !== 'top' && /\.(?:html?|svg)$/i.test(target) && !idsOf(target).has(fragment)) {
+  // Порожній #top веде на початок сторінки лише в навігаційних HTML-посиланнях; SVG потребує справжнього id.
+  const topNav = fragment === 'top' && /^<(?:a|area) /.test(ref.source);
+  if (fragment && !topNav && /\.(?:html?|svg)$/i.test(target) && !idsOf(target).has(fragment)) {
     report('links', file, `у «${value}» немає цілі фрагмента «${fragment}»`);
     return null;
   }
   return target;
 }
+
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+// Початкові теги, що за правилами HTML неявно закривають відкритий <p>.
+const P_CLOSERS = new Set(['address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hgroup', 'hr', 'main', 'menu', 'nav', 'ol', 'p', 'pre', 'section', 'table', 'ul']);
 
 // Діапазони тексту репліок: вміст елементів з атрибутом data-replica.
 function replicaRanges(text) {
@@ -243,11 +262,26 @@ function replicaRanges(text) {
   const ranges = [];
   for (const tag of tags(masked)) {
     if (!tag.attrs.has('data-replica')) continue;
-    const re = new RegExp(`<(/?)${tag.name}\\b(${TAG_ATTRS})>`, 'gi');
+    const re = new RegExp(`<(/?)([a-zA-Z][\\w:-]*)(${TAG_ATTRS})>`, 'g');
     re.lastIndex = tag.end;
     let depth = 1;
+    const stack = [];
     let m;
     while ((m = re.exec(masked))) {
+      const name = m[2].toLowerCase();
+      if (VOID.has(name)) continue;
+      if (tag.name === 'p' && !m[1] && P_CLOSERS.has(name)) { ranges.push([tag.end, m.index]); break; }
+      if (tag.name === 'p') {
+        // Кінцевий тег чужого елемента без відповідного початку неявно закриває абзац.
+        if (m[1]) {
+          if (name === 'p' && !stack.length) { ranges.push([tag.end, m.index]); break; }
+          const at = stack.lastIndexOf(name);
+          if (at < 0) { ranges.push([tag.end, m.index]); break; }
+          stack.length = at;
+        } else stack.push(name);
+        continue;
+      }
+      if (name !== tag.name) continue;
       depth += m[1] ? -1 : 1;
       if (depth === 0) { ranges.push([tag.end, m.index]); break; }
     }

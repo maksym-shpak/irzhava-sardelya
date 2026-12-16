@@ -108,7 +108,7 @@
 
 1. Чистий проєкт: `READER_NAME=Вигадана node scripts/check.mjs`.
    - Очікується: код 0, три рядки «гаразд»; внутрішні посилання `#fish-shape` у зразку проходять.
-2. Додайте на мапу окремо: `<a href="https://example.com/">`; у `<style>` — `url(//cdn.example/a.png)` і `@import "https://example.com/a.css"`; у `<script>` — `fetch("https://example.com/")`.
+2. Додайте на мапу окремо: `<a href="https://example.com/">`; у `<style>` — `url(//cdn.example/a.png)` і `@import "https://example.com/a.css"`; у `<script>` — `fetch("https://example.com/")`; у `<style>` — `background-image: image-set("https://example.com/scene.png" 1x)`.
    - Очікується: код 1; для кожного прикладу — «зовнішня адреса» з файлом `index.html`.
 3. Додайте `<a href="/docs/x.html">`.
    - Очікується: код 1, «шлях від кореня домену».
@@ -118,12 +118,16 @@
    - Очікується: код 0 — параметри адреси ігноруються, фрагменти знайдено, градієнт знайдено.
 5а. Замініть у цьому SVG `fill="url(#g)"` на `fill="url(#missing-gradient)"`.
    - Очікується: код 1, «немає цілі фрагмента».
+5б. У вбудованому SVG додайте `<use href="#top"/>`, не маючи елемента з `id="top"` (лише `id="bottom"`).
+   - Очікується: код 1, «немає цілі фрагмента»; навігаційне `<a href="#top">` у HTML цього не викликає.
 5б. У `<script>` додайте `new URL("/guide.html", document.baseURI)`; окремо додайте `<button onclick="fetch('https://example.com/g.json')">`.
    - Очікується: код 1 для кожного: шлях від кореня домену й зовнішня адреса.
 5в. У `<script>` додайте `Array.from("рибка")`; окремо — `import x from "https://example.com/m.js"`.
    - Очікується: для `Array.from` код 0 (це не адреса); для `import ... from` код 1, «зовнішня адреса».
 6. Скопіюйте `template.html` у `chapter-0.html` і додайте на мапу картку з `<a data-chapter="0" href="chapter-0.html">` ([ADR-0001](../architecture/decisions/0001-self-contained-html.md)). У тексті репліки `chapter-0.html` напишіть `ВИГАДАНА` (регістр довільний).
    - Очікується: код 0 — у позначеній репліці ім'я дозволене.
+6а. Приберіть у `chapter-0.html` кінцевий `</p>` позначеної репліки перед наступним `<p>` (HTML закриває абзац неявно).
+   - Очікується: код 0; ім'я в сусідньому абзаці `<p>` дає код 1.
 7. У тій самій копії вставте в позначену репліку `chapter-0.html` `<em title="Вигадана">Напарнице</em>`, окремо — `<!-- Вигадана -->`, окремо — `<span data-x="Вигадана">`; після кожного кроку повертайте файл.
    - Очікується: код 1 для кожного: виняток діє лише на текст репліки, не на атрибути та коментарі.
 7а. Змініть на мапі `href="chapter-0.html"` на `href="template.html"` і напишіть ім'я в позначеній репліці `template.html`.
