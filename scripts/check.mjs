@@ -121,7 +121,8 @@ function scriptRefs(body, source) {
       const before = body.slice(Math.max(0, start - 80), start);
       if (/^(?:[a-z][a-z0-9+.-]*:)?\/\/[^\s/]/i.test(value) && !/^(?:data|javascript):/i.test(value)) {
         out.push({ value, source });
-      } else if (/\b(?:fetch|importScripts|Worker|SharedWorker|EventSource|sendBeacon|import|from|URL)\s*\(?\s*$/.test(before)
+      } else if (/\b(?:fetch|importScripts|Worker|SharedWorker|EventSource|sendBeacon|import|URL)\s*\(?\s*$/.test(before)
+        || /(?<![.\w$])from\s*$/.test(before)
         || /\.open\s*\(\s*(["'`])[^"'`]*\1\s*,\s*$/.test(before)) {
         out.push({ value, source });
       }

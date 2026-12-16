@@ -120,6 +120,8 @@
    - Очікується: код 1, «немає цілі фрагмента».
 5б. У `<script>` додайте `new URL("/guide.html", document.baseURI)`; окремо додайте `<button onclick="fetch('https://example.com/g.json')">`.
    - Очікується: код 1 для кожного: шлях від кореня домену й зовнішня адреса.
+5в. У `<script>` додайте `Array.from("рибка")`; окремо — `import x from "https://example.com/m.js"`.
+   - Очікується: для `Array.from` код 0 (це не адреса); для `import ... from` код 1, «зовнішня адреса».
 6. Скопіюйте `template.html` у `chapter-0.html` і додайте на мапу картку з `<a data-chapter="0" href="chapter-0.html">` ([ADR-0001](../architecture/decisions/0001-self-contained-html.md)). У тексті репліки `chapter-0.html` напишіть `ВИГАДАНА` (регістр довільний).
    - Очікується: код 0 — у позначеній репліці ім'я дозволене.
 7. У тій самій копії вставте в позначену репліку `chapter-0.html` `<em title="Вигадана">Напарнице</em>`, окремо — `<!-- Вигадана -->`, окремо — `<span data-x="Вигадана">`; після кожного кроку повертайте файл.
