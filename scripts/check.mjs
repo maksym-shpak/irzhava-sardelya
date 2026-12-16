@@ -115,8 +115,21 @@ function cssRefs(css) {
       else if (text[i] === ')') depth--;
       i++;
     }
-    const inner = text.slice(start, i).replace(/url\(\s*([\"']?)[^\"')]*?\1\s*\)/gi, ' ');
-    for (const q of inner.matchAll(/([\"'])(.*?)\1/g)) refs.push(q[2].trim());
+    const inner = text.slice(start, i - 1);
+    // Рядок — адреса лише на початку кандидата (після коми верхнього рівня); type("...") не адреса.
+    let d = 0;
+    let from = 0;
+    const candidates = [];
+    for (let k = 0; k <= inner.length; k++) {
+      const ch = inner[k];
+      if (ch === '(') d++;
+      else if (ch === ')') d--;
+      else if ((ch === ',' && d === 0) || k === inner.length) { candidates.push(inner.slice(from, k)); from = k + 1; }
+    }
+    for (const c of candidates) {
+      const q = c.match(/^\s*([\"'])(.*?)\1/);
+      if (q) refs.push(q[2].trim());
+    }
   }
   for (const m of text.matchAll(/@import\s+(["'])(.*?)\1/gi)) refs.push(m[2].trim());
   return refs;
@@ -239,6 +252,7 @@ function checkRef(file, ref) {
     target = path.join(target, 'index.html');
     stat = fs.existsSync(target) ? fs.statSync(target) : null;
   }
+  if (stat?.isFile() && pathPart.endsWith('/')) stat = null; // сервер віддає 404 для файла з кінцевою косою рискою
   if (!stat) {
     report('links', file, `файл посилання «${value}» не знайдено`);
     return null;

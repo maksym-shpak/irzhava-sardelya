@@ -112,10 +112,10 @@
    - Очікується: код 1; для кожного прикладу — «зовнішня адреса» з файлом `index.html`.
 3. Додайте `<a href="/docs/x.html">`.
    - Очікується: код 1, «шлях від кореня домену».
-4. Додайте `<a href="../a.html">`, `<a href="nope.html?a=1">`, `<a href="template.html#немає">`.
-   - Очікується: код 1; по одній помилці: вихід за межі проєкту, файл не знайдено, немає цілі фрагмента.
-5. Додайте на мапу `<a href="template.html?x=1#stage">` і `<a href="pic.svg#a">` та SVG-файл `pic.svg` з `<use href="#a">` і елементом `id="a"`. Окремо додайте в HTML `<svg viewBox="0 0 10 10"><defs><linearGradient id="g"/></defs><rect width="10" height="10" fill="url(#g)"/></svg>`.
-   - Очікується: код 0 — параметри адреси ігноруються, фрагменти знайдено, градієнт знайдено.
+4. Додайте `<a href="../a.html">`, `<a href="nope.html?a=1">`, `<a href="template.html#немає">`, `<a href="template.html/">`.
+   - Очікується: код 1; по одній помилці: вихід за межі проєкту, файл не знайдено, немає цілі фрагмента, файл не знайдено (кінцева коса риска після файла; `template.html` без неї проходить).
+5. Додайте на мапу `<a href="template.html?x=1#stage">` і `<a href="pic.svg#a">` та SVG-файл `pic.svg` з `<use href="#a">` і елементом `id="a"`. Окремо додайте в `<style>` `background-image: image-set(url(\"pic.svg\") type(\"image/svg+xml\") 1x)`. Окремо додайте в `<style>` `background-image: image-set(url("pic.svg") type("image/svg+xml") 1x)`. Окремо додайте в HTML `<svg viewBox="0 0 10 10"><defs><linearGradient id="g"/></defs><rect width="10" height="10" fill="url(#g)"/></svg>`.
+   - Очікується: код 0 — параметри адреси ігноруються, фрагменти знайдено, градієнт знайдено, `type()` у `image-set()` не вважається адресою.
 5а. Замініть у цьому SVG `fill="url(#g)"` на `fill="url(#missing-gradient)"`.
    - Очікується: код 1, «немає цілі фрагмента».
 5б. У вбудованому SVG додайте `<use href="#top"/>`, не маючи елемента з `id="top"` (лише `id="bottom"`).
