@@ -181,7 +181,7 @@
         var empty = document.querySelector('[data-passport-empty]');
         var fresh = document.createDocumentFragment();
         var count = 0;
-        var links = document.querySelectorAll('a[data-chapter]');
+        var links = document.querySelectorAll('a[data-chapter][href]');
         for (var i = 0; i < links.length; i++) {
           var num = links[i].getAttribute('data-chapter');
           if (!/^[0-9]$/.test(num)) { continue; }
