@@ -7,75 +7,143 @@
   <style>
     :root {
       --rust: #B7410E; --cream: #FFF4E6; --ink: #2B2118; --teal: #1F7A74;
+      --line: #5A4A44; --star: #FFEBB5; --lavender: #D8D0F3;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--cream); color: var(--ink); font-size: 20px; line-height: 1.5; }
-    main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .paper { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    main { max-width: 860px; margin: 0 auto; padding: 24px; }
     h1 { font-size: 36px; line-height: 1.2; color: var(--rust); margin: 0 0 8px; }
-    .lead { margin: 0 0 24px; max-width: 70ch; }
-    .chapters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .chapter { border: 3px solid var(--ink); border-radius: 12px; padding: 16px; min-height: 96px; }
-    .chapter h2 { font-size: 20px; line-height: 1.5; margin: 0 0 4px; }
+    h2 { font-size: 20px; line-height: 1.5; margin: 0 0 4px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .intro { background: var(--lavender); border: 2px solid var(--line); border-radius: 8px; padding: 16px 24px; margin: 0 0 32px; }
+    .intro h1 { background: var(--cream); display: inline-block; padding: 0 12px; border-radius: 8px; }
+    .intro p { margin: 0 0 8px; max-width: 70ch; }
+    .intro p:last-child { margin: 0; }
+    .chapters { list-style: none; margin: 0; padding: 0; position: relative; }
+    .chapters::before { content: ""; position: absolute; top: 0; bottom: 0; left: 62px; width: 4px; background: var(--line); }
+    .chapter {
+      position: relative; z-index: 1; display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center;
+      margin: 0 0 32px; padding: 16px; min-height: 128px; border: 2px solid var(--line); border-radius: 8px;
+    }
+    .chapter:last-child { margin-bottom: 0; }
+    .chapter:nth-child(1) { background: #F8CDB2; }
+    .chapter:nth-child(2) { background: #CDEADC; }
+    .chapter:nth-child(3) { background: #F2BCCB; }
+    .chapter:nth-child(4) { background: #D8D0F3; }
+    .chapter:nth-child(5) { background: #C9DFF3; }
+    .chapter:nth-child(6) { background: #E2EDB9; }
+    .chapter:nth-child(7) { background: #DCDDE3; }
+    .chapter:nth-child(8) { background: #EBCBE3; }
+    .chapter:nth-child(9) { background: #BDE4E6; }
+    .chapter:nth-child(10) { background: #F3D9A0; }
+    .chapter::before { content: ""; width: 80px; height: 80px; border-radius: 50%; background: var(--cream); border: 3px dashed var(--line); justify-self: center; }
     .chapter.planned { border-style: dashed; }
+    .chapter.ready { border-style: solid; }
+    .chapter.ready::before { background: var(--star); border-style: solid; }
+    .plaque { background: var(--cream); border: 2px solid var(--line); border-radius: 8px; padding: 12px 16px; }
     .status, .progress { margin: 0; font-size: 16px; line-height: 1.4; font-weight: bold; }
-    .chapter.ready { border-color: var(--rust); }
     .chapter-link {
       display: inline-block; min-height: 48px; min-width: 48px; padding: 8px 0;
       color: var(--teal); text-decoration: underline;
     }
     .chapter-link:hover { text-decoration-thickness: 3px; }
     .chapter-link:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
-    @media (max-width: 900px) and (orientation: portrait) { .chapters { grid-template-columns: 1fr; } }
+    .passport { margin: 32px 0 0; background: var(--lavender); border: 2px solid var(--line); border-radius: 8px; padding: 16px 24px; }
+    .passport h2 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+    .passport-empty { margin: 0; background: var(--cream); border: 2px dashed var(--line); border-radius: 8px; padding: 12px 16px; max-width: 70ch; }
+    .stamps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .stamp { display: flex; align-items: center; gap: 16px; background: var(--cream); border: 2px solid var(--line); border-radius: 8px; padding: 8px 16px; }
+    .stamp svg { flex: none; width: 64px; height: 64px; }
+    .stamp-text { margin: 0; }
   </style>
 </head>
 <body>
+  <svg class="paper" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="5" cy="7" r="1" fill="#5A4A44" fill-opacity="0.12"/>
+        <circle cx="17" cy="18" r="1" fill="#5A4A44" fill-opacity="0.1"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#paper-dots)"/>
+  </svg>
   <main>
-    <h1>Комп'ютерне Місто</h1>
-    <p class="lead">Мапа пригод Сарделі. Десять глав — десять місць у місті.</p>
-    <section aria-label="Глави">
+    <section class="intro" aria-labelledby="map-title">
+      <h1 id="map-title">Комп'ютерне Місто</h1>
+      <p>Вдень Сарделя спить під ковдрою на дивані, а вночі стає космічною листоношею. Комп'ютерне Місто — це десять планет. Кожна глава — нова планета й одна доставка.</p>
+      <p>Рушай маршрутом зверху вниз: від планети 0 до планети 9. Пройдена глава дає штамп у паспорті мандрівниці.</p>
+    </section>
+    <section aria-labelledby="route-title">
+      <h2 id="route-title" class="visually-hidden">Маршрут доставки</h2>
       <ol class="chapters">
         <li class="chapter planned">
-          <h2><span class="num">Глава 0.</span> Лапа в кіберпросторі</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 0.</span> Лапа в кіберпросторі</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
         <li class="chapter planned">
-          <h2><span class="num">Глава 1.</span> Таємниця незмінної миски</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 1.</span> Таємниця незмінної миски</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
         <li class="chapter planned">
-          <h2><span class="num">Глава 2.</span> Кіт-ворожка</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 2.</span> Кіт-ворожка</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
         <li class="chapter planned">
-          <h2><span class="num">Глава 3.</span> Один господар, одна рибка</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 3.</span> Один господар, одна рибка</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
         <li class="chapter planned">
-          <h2><span class="num">Глава 4.</span> Оглядовий майданчик</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 4.</span> Оглядовий майданчик</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
         <li class="chapter planned">
-          <h2><span class="num">Глава 5.</span> Коробка Шредінгера</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 5.</span> Коробка Шредінгера</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
         <li class="chapter planned">
-          <h2><span class="num">Глава 6.</span> Паспорт пухнастого героя</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 6.</span> Паспорт пухнастого героя</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
         <li class="chapter planned">
-          <h2><span class="num">Глава 7.</span> Рюкзак без дна</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 7.</span> Рюкзак без дна</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
         <li class="chapter planned">
-          <h2><span class="num">Глава 8.</span> Ой, розбилася ваза</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 8.</span> Ой, розбилася ваза</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
         <li class="chapter planned">
-          <h2><span class="num">Глава 9.</span> Баг-Павук</h2>
-          <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          <div class="plaque">
+            <h2><span class="num">Глава 9.</span> Баг-Павук</h2>
+            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+          </div>
         </li>
       </ol>
+    </section>
+    <section class="passport" aria-labelledby="passport-title">
+      <h2 id="passport-title">Паспорт мандрівниці</h2>
+      <p class="passport-empty" data-passport-empty>Штампів ще немає. Пройди першу главу до кінця — і тут з'явиться твій перший штамп!</p>
+      <ol class="stamps" data-stamps></ol>
     </section>
   </main>
   <script>
@@ -84,22 +152,52 @@
       var LABELS = { 'in-progress': 'У процесі', 'done': 'Пройдено' };
       var DEFAULT_LABEL = 'Ще не почато';
 
+      // Лише два відомі значення; решта (і помилки сховища) — початковий стан.
       function readState(num) {
         try {
           var value = window.localStorage.getItem(PREFIX + num);
-          return LABELS[value] || DEFAULT_LABEL;
-        } catch (e) {
-          return DEFAULT_LABEL;
-        }
+          if (value === 'in-progress' || value === 'done') { return value; }
+        } catch (e) { /* сховище недоступне */ }
+        return '';
+      }
+
+      // HTML-розбір сам ставить простір імен SVG, тож xmlns не потрібен.
+      var STAMP_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+        '<circle cx="32" cy="32" r="28" fill="#FFEBB5" stroke="#B7410E" stroke-width="3"/>' +
+        '<circle cx="32" cy="32" r="22" fill="none" stroke="#5A4A44" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+        '<text x="32" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#2B2118"></text></svg>';
+
+      function makeStamp(num, title) {
+        var li = document.createElement('li');
+        li.className = 'stamp';
+        li.innerHTML = STAMP_SVG + '<p class="stamp-text"></p>';
+        li.querySelector('text').textContent = num;
+        li.querySelector('p').textContent = 'Штамп: глава ' + num + '. ' + title;
+        return li;
       }
 
       function render() {
+        var stamps = document.querySelector('[data-stamps]');
+        var empty = document.querySelector('[data-passport-empty]');
+        var fresh = document.createDocumentFragment();
+        var count = 0;
         var links = document.querySelectorAll('a[data-chapter]');
         for (var i = 0; i < links.length; i++) {
+          var num = links[i].getAttribute('data-chapter');
+          if (!/^[0-9]$/.test(num)) { continue; }
           var card = links[i].closest('.chapter');
           var out = card && card.querySelector('[data-progress]');
-          if (out) { out.textContent = readState(links[i].getAttribute('data-chapter')); }
+          var state = readState(num);
+          if (out) { out.textContent = LABELS[state] || DEFAULT_LABEL; }
+          if (state === 'done') {
+            fresh.appendChild(makeStamp(num, links[i].textContent.trim()));
+            count++;
+          }
         }
+        // Щоразу замінюємо вміст, тож повторний показ не дублює штампи.
+        stamps.textContent = '';
+        stamps.appendChild(fresh);
+        empty.hidden = count > 0;
       }
 
       // pageshow спрацьовує і за відновлення сторінки з історії браузера.
