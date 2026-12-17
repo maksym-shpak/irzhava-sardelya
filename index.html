@@ -152,7 +152,6 @@
       var LABELS = { 'in-progress': 'У процесі', 'done': 'Пройдено' };
       var DEFAULT_LABEL = 'Ще не почато';
 
-      // Лише два відомі значення; решта (і помилки сховища) — початковий стан.
       function readState(num) {
         try {
           var value = window.localStorage.getItem(PREFIX + num);
