@@ -56,6 +56,7 @@
 
     .choices { display: flex; flex-direction: column; gap: 12px; margin: 0 0 16px; padding: 0; list-style: none; }
     .choices button { width: 100%; }
+    .chosen-mark { font-weight: bold; }
 
     .feedback { border: 3px solid var(--teal); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
     .feedback.ok { border-color: var(--ok); }
@@ -372,6 +373,14 @@
         if (!silent) { steps[index].querySelector('h2').focus(); }
       }
 
+      // Рамка й колір зникають у режимі примусових кольорів, тому вибір дублює видимий текст.
+      function markChosen(b) {
+        var m = document.createElement('span');
+        m.className = 'chosen-mark';
+        m.textContent = 'Обрано: ';
+        b.insertBefore(m, b.firstChild);
+      }
+
       function choose(sec, id) {
         var ex = sec.getAttribute('data-ex');
         if (answers[ex]) { return; }
@@ -379,7 +388,9 @@
         var ok = id === sec.getAttribute('data-correct');
         all('[data-answer]', sec).forEach(function (b) {
           b.disabled = true;
-          b.classList.toggle('chosen', b.getAttribute('data-answer') === id);
+          var mine = b.getAttribute('data-answer') === id;
+          b.classList.toggle('chosen', mine);
+          if (mine) { markChosen(b); }
         });
         all('[data-explain]', sec).forEach(function (p) { p.hidden = p.getAttribute('data-explain') !== id; });
         var res = RESULTS[ok ? 'ok' : 'retry'];
@@ -403,7 +414,7 @@
         var feedback = $('.feedback', sec);
         feedback.hidden = true;
         $('.terminal', feedback).classList.remove('shown');
-        all('[data-answer]', sec).forEach(function (b) { b.disabled = false; b.classList.remove('chosen'); });
+        all('[data-answer]', sec).forEach(function (b) { b.disabled = false; b.classList.remove('chosen'); all('.chosen-mark', b).forEach(function (m) { m.remove(); }); });
         $('#next').disabled = true;
         $('#nav-hint').textContent = HINT_GUESS;
         describeScene();
