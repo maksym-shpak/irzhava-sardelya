@@ -77,7 +77,6 @@
     .out-label { font-size: 16px; line-height: 1.4; font-weight: bold; margin: 0 0 4px; }
     .choices code { font-size: 18px; }
 
-    /* Рядки результату з'являються по черзі лише після дії читачки: клас shown ставить сценарій. */
     .terminal .line { display: block; opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear; transition-delay: calc(var(--i) * 0.7s); }
     .terminal.shown .line { opacity: 1; visibility: visible; }
     @media (prefers-reduced-motion: reduce) {
@@ -335,7 +334,6 @@
       var completed = false;
       var answers = {}; // id вправи → обраний варіант; стан живе лише на відкритій сторінці
 
-      // Номер глави — рядок 0–9; перевірка за регулярним виразом, бо порожній рядок і «0» різні.
       var raw = document.body.getAttribute('data-chapter');
       var chapter = /^[0-9]$/.test(raw || '') ? raw : null;
 
