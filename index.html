@@ -48,7 +48,7 @@
       display: inline-block; min-height: 48px; min-width: 48px; padding: 8px 0;
       color: var(--teal); text-decoration: underline;
     }
-    .chapter-link:hover { text-decoration-thickness: 3px; }
+    .chapter-link:focus-visible { text-decoration-thickness: 3px; }
     .chapter-link:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
     .passport { margin: 32px 0 0; background: var(--lavender); border: 2px solid var(--line); border-radius: 8px; padding: 16px 24px; }
     .passport h2 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
@@ -78,10 +78,10 @@
     <section aria-labelledby="route-title">
       <h2 id="route-title" class="visually-hidden">Маршрут доставки</h2>
       <ol class="chapters">
-        <li class="chapter planned">
+        <li class="chapter ready">
           <div class="plaque">
-            <h2><span class="num">Глава 0.</span> Лапа в кіберпросторі</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
+            <h2><span class="num">Глава 0.</span> <a class="chapter-link" data-chapter="0" href="chapter-0.html">Лапа в кіберпросторі</a></h2>
+            <p class="progress" data-progress></p>
           </div>
         </li>
         <li class="chapter planned">

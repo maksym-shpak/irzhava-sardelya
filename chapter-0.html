@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лапа в кіберпросторі — Іржава Сарделя</title>
+  <style>
+    :root {
+      --rust: #B7410E; --cream: #FFF4E6; --ink: #2B2118; --teal: #1F7A74; --ok: #2E7D32;
+      --line: #5A4A44; --lavender: #D8D0F3; --pink: #F2BCCB; --star: #FFEBB5;
+      --off-bg: #EDE3D6; --off-text: #6B5B50;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-size: 20px; line-height: 1.5; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 36px; line-height: 1.2; color: var(--rust); margin: 0 0 8px; }
+    h2 { font-size: 24px; line-height: 1.3; margin: 0 0 12px; }
+    h2:focus { outline: none; }
+    p { margin: 0 0 12px; max-width: 70ch; }
+    .note { font-size: 16px; line-height: 1.4; }
+    a { color: var(--teal); }
+    .map-link {
+      display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; padding: 8px 4px; margin-bottom: 8px;
+    }
+
+    /* Два стовпці лише від 1000 px: інакше підпис у малюнку після масштабування став би меншим за 16 px. */
+    .layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 1000px) { .layout { grid-template-columns: 1fr 1fr; } }
+
+    .stage { margin: 0; border: 2px solid var(--line); border-radius: 12px; padding: 8px; background: var(--cream); }
+    .stage svg { display: block; width: 100%; height: auto; }
+    .stage figcaption { font-size: 16px; line-height: 1.4; padding: 4px 8px 0; }
+
+    .speaker { font-size: 16px; line-height: 1.4; font-weight: bold; color: var(--rust); margin: 0 0 4px 16px; }
+    .bubble {
+      background: var(--lavender); border: 2px solid var(--line); border-radius: 28px;
+      padding: 12px 20px; margin-bottom: 16px;
+    }
+    .situation { background: var(--cream); border: 2px solid var(--line); border-radius: 0; padding: 12px 16px; }
+
+    button {
+      font: inherit; font-weight: bold; min-height: 48px; min-width: 48px; padding: 8px 20px;
+      border: 3px solid var(--teal); border-radius: 12px; background: var(--cream); color: var(--ink);
+      cursor: pointer; text-align: left;
+    }
+    button.primary { background: var(--rust); border-color: var(--rust); color: var(--cream); text-align: center; }
+    button.secondary { color: var(--teal); text-align: center; }
+    button:focus-visible:not(:disabled) { background: var(--star); color: var(--ink); border-style: dashed; }
+    button:active:not(:disabled) { background: var(--lavender); color: var(--ink); border-style: dashed; }
+    button.primary:focus-visible:not(:disabled), button.primary:active:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--cream); border-style: solid; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
+    button[aria-pressed="true"], button.chosen { background: var(--pink); color: var(--ink); border-color: var(--rust); }
+    button:disabled { background: var(--off-bg); border-color: var(--off-text); color: var(--off-text); cursor: not-allowed; }
+    button.chosen:disabled { background: var(--pink); border-color: var(--rust); color: var(--ink); }
+
+    .choices { display: flex; flex-direction: column; gap: 12px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .choices button { width: 100%; }
+    .chosen-mark { font-weight: bold; }
+
+    .feedback { border: 3px solid var(--teal); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+    .feedback.ok { border-color: var(--ok); }
+    .result { font-weight: bold; margin: 0 0 8px; }
+    .feedback.ok .result { color: var(--ok); }
+    .feedback.retry .result { color: var(--teal); }
+
+    .steps-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .steps-nav .count { font-size: 16px; line-height: 1.4; flex: 1 1 auto; text-align: center; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .code, .terminal {
+      font-size: 18px; line-height: 1.5; margin: 0 0 16px; padding: 12px 16px; background: #FFFCF7;
+      border: 2px solid var(--line); border-radius: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .code code { font-size: inherit; }
+    .terminal { border-left: 8px solid var(--teal); }
+    .out-label { font-size: 16px; line-height: 1.4; font-weight: bold; margin: 0 0 4px; }
+    .choices code { font-size: 18px; }
+
+    .terminal .line { display: block; opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear; transition-delay: calc(var(--i) * 0.7s); }
+    .terminal.shown .line { opacity: 1; visibility: visible; }
+    @media (prefers-reduced-motion: reduce) {
+      .terminal .line { transition: none; transition-delay: 0s; }
+    }
+  </style>
+</head>
+<body data-chapter="0">
+  <main>
+    <a class="map-link" href="index.html">← На мапу</a>
+    <h1>Лапа в кіберпросторі</h1>
+    <p class="note">Перша нічна доставка: Сарделя пише комп'ютеру свій перший лист — програму.</p>
+
+    <div class="layout">
+      <figure class="stage" id="stage">
+        <svg viewBox="0 0 480 280" role="img" aria-labelledby="scene-title scene-desc">
+          <title id="scene-title">Космічна листоноша Сарделя</title>
+          <desc id="scene-desc"></desc>
+          <defs>
+            <clipPath id="frame-clip"><rect x="2" y="2" width="476" height="276" rx="10"/></clipPath>
+            <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="6" r="0.9" fill="#E3EFE6"/>
+              <circle cx="15" cy="17" r="0.9" fill="#E3EFE6"/>
+            </pattern>
+            <g id="cat" stroke="#5A4A44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <clipPath id="cbody"><path d="M-54 92 C-80 62 -68 -2 -34 -38 H34 C70 -10 88 54 64 92 Q10 104 -54 92 Z"/></clipPath>
+              <clipPath id="chead"><path d="M-46 -70 C-48 -100 -28 -116 0 -116 C28 -116 48 -100 46 -70 C56 -40 28 -22 0 -22 C-28 -22 -56 -40 -46 -70 Z"/></clipPath>
+              <clipPath id="ctail"><path d="M52 66 C92 78 120 62 118 34 C116 16 136 10 141 28 C150 72 110 100 56 90 Z"/></clipPath>
+              <path d="M52 66 C92 78 120 62 118 34 C116 16 136 10 141 28 C150 72 110 100 56 90 Z" fill="#8A7266"/>
+              <g clip-path="url(#ctail)" fill="none" stroke="#54433C" stroke-width="9"><path d="M80 56 l4 50 M103 48 l26 38 M110 36 l44 8 M112 16 l36 2"/></g>
+              <path d="M52 66 C92 78 120 62 118 34 C116 16 136 10 141 28 C150 72 110 100 56 90 Z" fill="none"/>
+              <path d="M-54 92 C-80 62 -68 -2 -34 -38 H34 C70 -10 88 54 64 92 Q10 104 -54 92 Z" fill="#8A7266"/>
+              <g clip-path="url(#cbody)">
+                <path d="M22 -36 C54 -36 66 -10 58 10 C44 14 40 -4 24 -12 Z" fill="#E3A072" stroke="none"/>
+                <path d="M-70 36 C-52 26 -40 46 -46 62 C-58 66 -68 58 -74 52 Z" fill="#E3A072" stroke="none"/>
+                <path d="M44 62 C60 52 74 62 70 78 C58 84 46 76 44 62 Z" fill="#E3A072" stroke="none"/>
+                <path d="M-66 8 q18 -2 28 8 M-72 30 q16 0 26 9 M-68 72 q16 -6 28 4 M76 16 q-18 0 -30 10 M82 40 q-18 -2 -32 9 M80 66 q-14 -6 -28 2" fill="none" stroke="#54433C" stroke-width="7"/>
+                <path d="M-32 -40 C-46 0 -38 34 -20 52 L-24 104 H28 L24 52 C40 32 46 -2 32 -40 Z" fill="#FFFCF7" stroke="none"/>
+              </g>
+              <path d="M-54 92 C-80 62 -68 -2 -34 -38 H34 C70 -10 88 54 64 92 Q10 104 -54 92 Z" fill="none"/>
+              <path d="M2 56 V90" fill="none"/>
+              <ellipse cx="-16" cy="94" rx="17" ry="11" fill="#FFFCF7"/>
+              <ellipse cx="21" cy="94" rx="17" ry="11" fill="#FFFCF7"/>
+              <path d="M-20 98 v6 M-11 98 v6 M17 98 v6 M26 98 v6" fill="none" stroke-width="1.2"/>
+              <path d="M-44 -90 Q-54 -122 -52 -140 Q-32 -134 -14 -112 Z" fill="#8A7266"/>
+              <path d="M44 -90 Q54 -122 52 -140 Q32 -134 14 -112 Z" fill="#E3A072"/>
+              <path d="M-42 -106 L-46 -128 L-27 -114 Z M42 -106 L46 -128 L27 -114 Z" fill="#F6C3CF" stroke="none"/>
+              <path d="M-46 -70 C-48 -100 -28 -116 0 -116 C28 -116 48 -100 46 -70 C56 -40 28 -22 0 -22 C-28 -22 -56 -40 -46 -70 Z" fill="#8A7266"/>
+              <g clip-path="url(#chead)" stroke="none">
+                <path d="M-54 -72 C-32 -76 -14 -62 -8 -46 L-30 -26 L-56 -36 Z" fill="#E3A072"/>
+                <path d="M16 -116 C32 -112 46 -102 48 -90 C36 -86 20 -96 16 -116 Z" fill="#E3A072"/>
+                <path d="M-3 -78 L4 -78 L7 -58 L-5 -56 Z" fill="#E3A072"/>
+                <path d="M1 -62 C-8 -48 -30 -46 -30 -28 L-20 -14 H24 L32 -28 C30 -46 9 -48 1 -62 Z" fill="#FFFCF7"/>
+                <path d="M-20 -110 q6 12 4 22 M-7 -115 q2 14 1 26 M8 -115 q-1 14 0 26 M22 -109 q-7 10 -5 21 M-48 -62 q9 0 15 4 M48 -62 q-11 0 -18 5 M47 -50 q-9 -2 -15 2" fill="none" stroke="#54433C" stroke-width="3.5"/>
+              </g>
+              <path d="M-46 -70 C-48 -100 -28 -116 0 -116 C28 -116 48 -100 46 -70 C56 -40 28 -22 0 -22 C-28 -22 -56 -40 -46 -70 Z" fill="none"/>
+              <g id="crown">
+                <path d="M-36 -97 Q0 -116 36 -97" fill="none" stroke="#7FB59A" stroke-width="3"/><g fill="#9DD3B4" stroke-width="0.9"><ellipse cx="-27" cy="-101" rx="7" ry="3.5" transform="rotate(-40 -27 -101)"/><ellipse cx="27" cy="-101" rx="7" ry="3.5" transform="rotate(40 27 -101)"/></g>
+                <g fill="#D8D0F3" stroke-width="0.9"><circle cx="-36.0" cy="-102.0" r="3.9"/><circle cx="-31.2" cy="-98.5" r="3.9"/><circle cx="-33.0" cy="-93.0" r="3.9"/><circle cx="-39.0" cy="-93.0" r="3.9"/><circle cx="-40.8" cy="-98.5" r="3.9"/><circle cx="-36" cy="-97" r="3.0" fill="#FFEBB5"/></g>
+                <g fill="#F2BCCB" stroke-width="0.9"><circle cx="-18.0" cy="-111.0" r="4.7"/><circle cx="-12.3" cy="-106.9" r="4.7"/><circle cx="-14.5" cy="-100.1" r="4.7"/><circle cx="-21.5" cy="-100.1" r="4.7"/><circle cx="-23.7" cy="-106.9" r="4.7"/><circle cx="-18" cy="-105" r="3.6" fill="#FFEBB5"/></g>
+                <g fill="#FFFCF7" stroke-width="0.9"><circle cx="0.0" cy="-115.5" r="5.9"/><circle cx="7.1" cy="-110.3" r="5.9"/><circle cx="4.4" cy="-101.9" r="5.9"/><circle cx="-4.4" cy="-101.9" r="5.9"/><circle cx="-7.1" cy="-110.3" r="5.9"/><circle cx="0" cy="-108" r="4.5" fill="#FFEBB5"/></g>
+                <g fill="#F2BCCB" stroke-width="0.9"><circle cx="18.0" cy="-111.0" r="4.7"/><circle cx="23.7" cy="-106.9" r="4.7"/><circle cx="21.5" cy="-100.1" r="4.7"/><circle cx="14.5" cy="-100.1" r="4.7"/><circle cx="12.3" cy="-106.9" r="4.7"/><circle cx="18" cy="-105" r="3.6" fill="#FFEBB5"/></g>
+                <g fill="#D8D0F3" stroke-width="0.9"><circle cx="36.0" cy="-102.0" r="3.9"/><circle cx="40.8" cy="-98.5" r="3.9"/><circle cx="39.0" cy="-93.0" r="3.9"/><circle cx="33.0" cy="-93.0" r="3.9"/><circle cx="31.2" cy="-98.5" r="3.9"/><circle cx="36" cy="-97" r="3.0" fill="#FFEBB5"/></g>
+              </g>
+              <ellipse cx="-19" cy="-68" rx="9" ry="7.5" fill="#D5DE9A"/>
+              <ellipse cx="19" cy="-68" rx="9" ry="7.5" fill="#D5DE9A"/>
+              <ellipse cx="-18" cy="-67" rx="3.4" ry="5.5" fill="#3F332F" stroke="none"/>
+              <ellipse cx="18" cy="-67" rx="3.4" ry="5.5" fill="#3F332F" stroke="none"/>
+              <g fill="#FFFCF7" stroke="none"><circle cx="-16" cy="-70" r="1.6"/><circle cx="20" cy="-70" r="1.6"/></g>
+              <path d="M-30 -74 q11 -7 22 0 M8 -74 q11 -7 22 0" fill="none"/>
+              <path d="M-5 -50 h11 l-5.5 6 z" fill="#E9A3AE"/>
+              <path d="M0.5 -44 q-5 8 -12 2 M0.5 -44 q5 8 12 2" fill="none" stroke-width="1.4"/>
+              <path d="M-24 -46 l-38 -7 M-24 -40 l-37 4 M25 -46 l38 -7 M25 -40 l37 4" fill="none" stroke-width="1"/>
+              <path d="M-34 -30 L50 48" fill="none" stroke-width="3.5"/>
+              <rect x="38" y="44" width="50" height="36" rx="8" fill="#CDEADC"/>
+              <path d="M38 53 q25 19 50 0" fill="none"/>
+              <path d="M63 68 c-8 -8 -13 3 0 10 c13 -7 8 -18 0 -10 z" fill="#F2BCCB" stroke="none"/>
+            </g>
+            <g id="parrot" stroke="#5A4A44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M20 60 l50 60 -24 2 -48 -46 z" fill="#F8CDB2"/>
+              <path d="M-52 40 C-64 -50 -30 -104 8 -104 C50 -104 62 -40 50 40 C36 90 -38 90 -52 40 Z" fill="#9DD3C8"/>
+              <path d="M18 -10 C56 0 54 52 24 66 C10 40 8 12 18 -10 Z" fill="#7FC0B7"/>
+              <circle cx="-14" cy="-60" r="19" fill="#FFF4E6"/>
+              <circle cx="-18" cy="-60" r="5" fill="#5A4A44" stroke="none"/>
+              <path d="M-34 -84 l36 8" fill="none" stroke-width="3"/>
+              <path d="M-38 -52 C-72 -54 -76 -22 -58 -12 C-56 -28 -44 -32 -30 -36 Z" fill="#FFEBB5"/>
+              <path d="M0 -104 q-4 -28 18 -30 M10 -104 q10 -18 26 -12" fill="none"/>
+              <path d="M-24 76 v22 M14 76 v22" fill="none"/>
+            </g>
+          </defs>
+          <g clip-path="url(#frame-clip)">
+            <rect width="480" height="280" fill="#CDEADC"/>
+            <rect width="480" height="280" fill="url(#paper)"/>
+            <g fill="#FFF4E6"><circle cx="40" cy="36" r="3"/><circle cx="120" cy="64" r="2"/><circle cx="214" cy="30" r="3"/><circle cx="300" cy="70" r="2"/><circle cx="380" cy="34" r="3"/><circle cx="452" cy="80" r="2"/></g>
+            <path d="M0 236 Q120 222 240 234 T480 228 V280 H0 Z" fill="#F2BCCB" stroke="var(--line)" stroke-width="1.5"/>
+            <g fill="none" stroke="var(--line)" stroke-width="1.2"><ellipse cx="60" cy="262" rx="20" ry="5"/><ellipse cx="440" cy="264" rx="14" ry="4"/></g>
+            <use href="#cat" transform="translate(70 180) scale(0.5)"/>
+            <g id="parrot-scene" visibility="hidden"><use href="#parrot" transform="translate(425 193) scale(0.4)"/></g>
+          </g>
+          <rect x="2" y="2" width="476" height="276" rx="10" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        </svg>
+        <figcaption id="scene-caption"></figcaption>
+      </figure>
+
+      <div>
+        <section data-step aria-labelledby="h-situation">
+          <h2 id="h-situation" tabindex="-1">Лист для комп'ютера</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Прокидайся, напарнице! Перша нічна доставка чекає, а мені треба написати лист для комп'ютера.</p>
+          <p class="situation">Програма — це список інструкцій для комп'ютера. У цьому прикладі він виконує їх по черзі, одну за одною.</p>
+        </section>
+
+        <section data-step hidden aria-labelledby="h-a" data-ex="a" data-correct="b">
+          <h2 id="h-a" tabindex="-1">Здогадка А: що покаже екран?</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Ось мій лист, напарнице. Як гадаєш, що покаже екран?</p>
+          <pre class="code" role="group" aria-label="Код програми"><code>fn main() {
+    println!("Привіт, Сарделю!");
+    println!("Мяу!");
+}</code></pre>
+          <div class="choices" role="group" aria-labelledby="h-a">
+            <button type="button" data-answer="a">Лише «Мяу!»</button>
+            <button type="button" data-answer="b">«Привіт, Сарделю!», потім «Мяу!»</button>
+            <button type="button" data-answer="c">«Мяу!», потім «Привіт, Сарделю!»</button>
+          </div>
+          <div class="feedback" role="status" tabindex="-1" hidden>
+            <p class="result"><span aria-hidden="true" data-icon></span> <span data-text></span></p>
+            <p data-explain="a" hidden>Це типова помилка: здається, що другий рядок затирає перший. Але кожен <code>println!</code> додає повідомлення на окремому рядку, тож привітання лишається.</p>
+            <p data-explain="b" hidden>Саме так! Комп'ютер виконує інструкції по черзі: спершу привітання, потім «Мяу!».</p>
+            <p data-explain="c" hidden>Це типова помилка: здається, що комп'ютер читає з кінця. У цьому прикладі він починає з першої інструкції й переходить до наступної.</p>
+            <p class="out-label">Що показав екран</p>
+            <pre class="terminal" role="group" aria-label="Екран"><span class="line" style="--i:0">Привіт, Сарделю!</span><span class="line" style="--i:1">Мяу!</span></pre>
+            <p>Виконання програми починається з <code>fn main</code>. А <code>println!</code> показує повідомлення й переходить на новий рядок.</p>
+            <div class="actions"><button type="button" class="secondary" data-retry>Спробувати ще</button></div>
+          </div>
+        </section>
+
+        <section data-step hidden aria-labelledby="h-parrot">
+          <h2 id="h-parrot" tabindex="-1">Папуга-Компілятор</h2>
+          <p class="speaker">Папуга-Компілятор</p>
+          <p class="bubble" data-replica>Вітаю, напарнице. Я Папуга-Компілятор. Перш ніж програма запуститься, я уважно її перевіряю.</p>
+          <p class="situation">З'явився Папуга-Компілятор. Його робота — перевіряти програму до запуску.</p>
+        </section>
+
+        <section data-step hidden aria-labelledby="h-b" data-ex="b" data-correct="b">
+          <h2 id="h-b" tabindex="-1">Здогадка Б: що зробить Папуга?</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Папуго, перевір мій лист! Як гадаєш, напарнице, що він зробить?</p>
+          <pre class="code" role="group" aria-label="Код програми"><code>fn main() {
+    println!("Привіт, Сарделю!");
+    printn!("Мяу!");
+}</code></pre>
+          <div class="choices" role="group" aria-labelledby="h-b">
+            <button type="button" data-answer="a">Запустить програму й зупиниться на помилці</button>
+            <button type="button" data-answer="b">Не пропустить програму й підкаже</button>
+            <button type="button" data-answer="c">Тихо виправить помилку сам</button>
+          </div>
+          <div class="feedback" role="status" tabindex="-1" hidden>
+            <p class="result"><span aria-hidden="true" data-icon></span> <span data-text></span></p>
+            <p data-explain="a" hidden>Це типова помилка: здається, що помилку помітять під час роботи. Але перевірка відбувається до запуску, тож навіть перше привітання не з'явилося.</p>
+            <p data-explain="b" hidden>Саме так! Компілятор виявив невідомий макрос і повідомив про помилку, а програма не запустилася.</p>
+            <p data-explain="c" hidden>Це типова помилка: здається, що компілятор сам виправляє. Він лише вказує на проблему, а виправлення треба внести в програму.</p>
+            <p class="out-label">Що показав компілятор</p>
+            <pre class="terminal" role="group" aria-label="Повідомлення компілятора"><span class="line" style="--i:0">error: cannot find macro `printn` in this scope</span><span class="line" style="--i:1"> --> src/main.rs:3:5</span><span class="line" style="--i:2">error: could not compile `lyst` (bin "lyst") due to 1 previous error</span></pre>
+            <p>Програма не запустилася, тому її власних рядків на екрані немає.</p>
+            <p class="speaker">Папуга-Компілятор</p>
+            <p class="bubble" data-replica>Дозвольте порадити, напарнице: для нового рядка тут потрібен <code>println!</code>.</p>
+            <div class="actions"><button type="button" class="secondary" data-retry>Спробувати ще</button></div>
+          </div>
+        </section>
+
+        <section data-step hidden aria-labelledby="h-run">
+          <h2 id="h-run" tabindex="-1">Як запустити програму?</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Я виправила лист, напарнице! Тепер програма готова. Але як її запустити?</p>
+          <p class="situation">Тут допоможе Cargo. Він схожий на вантажника: бере готову програму й везе її на запуск.</p>
+        </section>
+
+        <section data-step hidden aria-labelledby="h-c" data-ex="c" data-correct="b">
+          <h2 id="h-c" tabindex="-1">Здогадка В: яку команду набрати?</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Вантажник чекає команду в терміналі. Яку набрати, напарнице?</p>
+          <pre class="code" role="group" aria-label="Виправлена програма"><code>fn main() {
+    println!("Привіт, Сарделю!");
+    println!("Мяу!");
+}</code></pre>
+          <div class="choices" role="group" aria-labelledby="h-c">
+            <button type="button" data-answer="a"><code>println!("Запускай!")</code></button>
+            <button type="button" data-answer="b"><code>cargo run</code></button>
+            <button type="button" data-answer="c"><code>fn main</code></button>
+          </div>
+          <div class="feedback" role="status" tabindex="-1" hidden>
+            <p class="result"><span aria-hidden="true" data-icon></span> <span data-text></span></p>
+            <p data-explain="a" hidden>Це типова помилка: здається, що це команда. Але цей виклик лише показує рядок усередині програми.</p>
+            <p data-explain="b" hidden>Саме так! Команда <code>cargo run</code> готує програму й запускає її.</p>
+            <p data-explain="c" hidden>Це типова помилка: здається, що це команда. Але <code>fn main</code> — початок опису головної функції програми, а команду запуску вводять у терміналі.</p>
+            <p class="out-label">Що показав термінал</p>
+            <pre class="terminal" role="group" aria-label="Термінал"><span class="line" style="--i:0">$ cargo run</span><span class="line" style="--i:1">   Compiling lyst v0.1.0</span><span class="line" style="--i:2">    Running `target/debug/lyst`</span><span class="line" style="--i:3">Привіт, Сарделю!</span><span class="line" style="--i:4">Мяу!</span></pre>
+            <p>Команда <code>cargo run</code> сама кличе компілятор, щоб зібрати програму. Службові рядки збірки тут скорочено.</p>
+            <div class="actions"><button type="button" class="secondary" data-retry>Спробувати ще</button></div>
+          </div>
+        </section>
+
+        <section data-step hidden aria-labelledby="h-review">
+          <h2 id="h-review" tabindex="-1">Повторення</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Запам'ятай, напарнице: <code>println!</code> показує, компілятор перевіряє, а <code>cargo run</code> запускає.</p>
+          <div class="actions"><button type="button" class="primary" id="complete">Завершити главу</button></div>
+        </section>
+
+        <section data-step hidden aria-labelledby="h-done">
+          <h2 id="h-done" tabindex="-1">Готово</h2>
+          <p class="speaker">Сарделя</p>
+          <p class="bubble" data-replica>Усе доставлено, напарнице! Тепер можна подрімати.</p>
+          <p class="situation">Сарделя вкладається на диван і засинає під ковдрою.</p>
+          <p class="note" id="save-note"></p>
+          <p><a class="map-link" href="index.html">Повернутися на мапу</a></p>
+        </section>
+
+        <nav class="steps-nav" aria-label="Кроки">
+          <button type="button" class="secondary" id="back">Назад</button>
+          <span class="count" id="count"></span>
+          <button type="button" class="primary" id="next">Далі</button>
+        </nav>
+        <p class="note" id="nav-hint"></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var KEY = 'irzhava-sardelya.chapter.';
+      var BASE = 'Триколірна кішка-листоноша Сарделя з квітковою коронкою на лобі й сумкою через плече сидить ліворуч.';
+      var PARROT = ' Праворуч стоїть Папуга-Компілятор.';
+      // Підпис і опис сцени до відповіді нейтральні; результат вправи з'являється в них лише після вибору.
+      var CAPTIONS = [
+        { before: 'Сарделя прокидається на дивані перед першою нічною доставкою.' },
+        { before: 'Сарделя чекає, що покаже екран.', after: 'Екран показав два рядки: «Привіт, Сарделю!», потім «Мяу!».' },
+        { before: 'Папуга-Компілятор перевіряє програми до запуску.' },
+        { before: 'Папуга-Компілятор розглядає програму Сарделі.', after: 'Папуга-Компілятор не пропустив програму: збірка зупинилась із помилкою, а власних повідомлень програми на екрані немає.' },
+        { before: 'Програма готова, і Сарделя питає, як її запустити.' },
+        { before: 'Сарделя й Папуга чекають команду для запуску.', after: 'Cargo зібрав і запустив програму: екран показав «Привіт, Сарделю!», потім «Мяу!».' },
+        { before: 'Сарделя повторює головну думку глави.' },
+        { before: 'Сарделя засинає під ковдрою на дивані після доставки.' }
+      ];
+      var RESULTS = { ok: ['✓', 'Вірно'], retry: ['↻', 'Ще не те — спробуй ще'] };
+      var HINT_GUESS = 'Спершу зроби здогадку — тоді відкриється відповідь.';
+      var HINT_COMPLETE = 'Заверши главу кнопкою «Завершити главу».';
+
+      function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+      var steps = all('[data-step]');
+      var parrot = $('#parrot-scene');
+      var current = 0;
+      var completed = false;
+      var answers = {}; // id вправи → обраний варіант; стан живе лише на відкритій сторінці
+
+      var raw = document.body.getAttribute('data-chapter');
+      var chapter = /^[0-9]$/.test(raw || '') ? raw : null;
+
+      // Помилки сховища ніколи не блокують читання: функція повертає, чи вдалося записати.
+      function save(value) {
+        if (chapter === null) { return false; }
+        try { window.localStorage.setItem(KEY + chapter, value); return true; } catch (e) { return false; }
+      }
+      function markOpened() {
+        if (chapter === null) { return; }
+        try {
+          if (window.localStorage.getItem(KEY + chapter) !== 'done') { save('in-progress'); }
+        } catch (e) { /* лишаємо як є */ }
+      }
+
+      function exOf(index) { return steps[index].getAttribute('data-ex'); }
+
+      function describeScene() {
+        var cap = CAPTIONS[current];
+        var text = cap.after && answers[exOf(current)] ? cap.after : cap.before;
+        $('#scene-desc').textContent = BASE + (current >= 2 ? PARROT : '') + ' ' + text;
+        $('#scene-caption').textContent = text;
+      }
+
+      function show(index, silent) {
+        current = index;
+        steps.forEach(function (s, i) { s.hidden = i !== index; });
+        parrot.setAttribute('visibility', index >= 2 ? 'visible' : 'hidden');
+        $('#count').textContent = 'Крок ' + (index + 1) + ' з ' + steps.length;
+        var ex = exOf(index);
+        var blocked = ex ? !answers[ex] : (index === 6 ? !completed : index === steps.length - 1);
+        $('#next').disabled = blocked;
+        $('#nav-hint').textContent = !blocked || index === steps.length - 1 ? '' : (ex ? HINT_GUESS : HINT_COMPLETE);
+        describeScene();
+        if (!silent) { steps[index].querySelector('h2').focus(); }
+      }
+
+      // Рамка й колір зникають у режимі примусових кольорів, тому вибір дублює видимий текст.
+      function markChosen(b) {
+        var m = document.createElement('span');
+        m.className = 'chosen-mark';
+        m.textContent = 'Обрано: ';
+        b.insertBefore(m, b.firstChild);
+      }
+
+      function choose(sec, id) {
+        var ex = sec.getAttribute('data-ex');
+        if (answers[ex]) { return; }
+        answers[ex] = id;
+        var ok = id === sec.getAttribute('data-correct');
+        all('[data-answer]', sec).forEach(function (b) {
+          b.disabled = true;
+          var mine = b.getAttribute('data-answer') === id;
+          b.classList.toggle('chosen', mine);
+          if (mine) { markChosen(b); }
+        });
+        all('[data-explain]', sec).forEach(function (p) { p.hidden = p.getAttribute('data-explain') !== id; });
+        var res = RESULTS[ok ? 'ok' : 'retry'];
+        var feedback = $('.feedback', sec);
+        $('[data-icon]', sec).textContent = res[0];
+        $('[data-text]', sec).textContent = res[1];
+        feedback.className = 'feedback ' + (ok ? 'ok' : 'retry');
+        feedback.hidden = false;
+        var term = $('.terminal', feedback);
+        term.classList.remove('shown');
+        void term.offsetWidth; // без перерахунку розкладки перехід не стартує з прихованого стану
+        term.classList.add('shown');
+        describeScene();
+        $('#next').disabled = false;
+        $('#nav-hint').textContent = '';
+        feedback.focus();
+      }
+
+      function retry(sec) {
+        answers[sec.getAttribute('data-ex')] = null;
+        var feedback = $('.feedback', sec);
+        feedback.hidden = true;
+        $('.terminal', feedback).classList.remove('shown');
+        all('[data-answer]', sec).forEach(function (b) { b.disabled = false; b.classList.remove('chosen'); all('.chosen-mark', b).forEach(function (m) { m.remove(); }); });
+        $('#next').disabled = true;
+        $('#nav-hint').textContent = HINT_GUESS;
+        describeScene();
+        $('h2', sec).focus();
+      }
+
+      function $(sel, root) { return (root || document).querySelector(sel); }
+
+      steps.forEach(function (sec) {
+        if (!sec.hasAttribute('data-ex')) { return; }
+        all('[data-answer]', sec).forEach(function (b) {
+          b.addEventListener('click', function () { choose(sec, b.getAttribute('data-answer')); });
+        });
+        $('[data-retry]', sec).addEventListener('click', function () { retry(sec); });
+      });
+
+      // Із першого кроку «Назад» веде на мапу; перемикання кроків не додає записів до історії браузера.
+      $('#back').addEventListener('click', function () {
+        if (current === 0) { window.location.href = 'index.html'; } else { show(current - 1); }
+      });
+      $('#next').addEventListener('click', function () { show(current + 1); });
+
+      $('#complete').addEventListener('click', function () {
+        completed = true;
+        var saved = save('done');
+        $('#save-note').textContent = chapter === null
+          ? 'Це зразок без номера глави: проходження не записано.'
+          : (saved ? 'Проходження збережено.' : 'Проходження не вдалося зберегти, але главу пройдено.');
+        show(steps.length - 1);
+      });
+
+      markOpened();
+      show(0, true);
+    })();
+  </script>
+</body>
+</html>
