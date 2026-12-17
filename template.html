@@ -7,6 +7,8 @@
   <style>
     :root {
       --rust: #B7410E; --cream: #FFF4E6; --ink: #2B2118; --teal: #1F7A74; --ok: #2E7D32;
+      --line: #5A4A44; --lavender: #D8D0F3; --pink: #F2BCCB; --star: #FFEBB5;
+      --off-bg: #EDE3D6; --off-text: #6B5B50;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -22,27 +24,28 @@
       display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; padding: 8px 4px; margin-bottom: 8px;
     }
 
-    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-    @media (max-width: 900px) and (orientation: portrait) { .layout { grid-template-columns: 1fr; } }
+    /* Два стовпці лише від 1000 px: інакше підпис у малюнку після масштабування став би меншим за 16 px. */
+    .layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 1000px) { .layout { grid-template-columns: 1fr 1fr; } }
 
-    .stage { margin: 0; border: 3px solid var(--ink); border-radius: 12px; padding: 8px; background: var(--cream); }
+    .stage { margin: 0; border: 2px solid var(--line); border-radius: 12px; padding: 8px; background: var(--cream); }
     .stage svg { display: block; width: 100%; height: auto; }
     .stage figcaption { font-size: 16px; line-height: 1.4; padding: 4px 8px 0; }
-    .svg-label { font-size: 18px; fill: var(--ink); font-weight: bold; }
+    .svg-label { font-size: 20px; fill: var(--ink); font-weight: bold; }
 
     /* Рух лише в CSS і лише після дії читачки: клас moved ставить сценарій. */
     .fish { transition: transform 1.2s ease-in-out; }
-    .stage.moved .fish { transform: translate(150px, 0); }
+    .stage.moved .fish { transform: translate(120px, 0); }
     @media (prefers-reduced-motion: reduce) {
       .fish { transition: none; }
     }
 
     .speaker { font-size: 16px; line-height: 1.4; font-weight: bold; color: var(--rust); margin: 0 0 4px 16px; }
     .bubble {
-      background: var(--cream); border: 3px solid var(--rust); border-radius: 28px;
+      background: var(--lavender); border: 2px solid var(--line); border-radius: 28px;
       padding: 12px 20px; margin-bottom: 16px;
     }
-    .situation { border-left: 6px solid var(--teal); padding-left: 16px; }
+    .situation { background: var(--cream); border: 2px solid var(--line); border-radius: 0; padding: 12px 16px; }
 
     button {
       font: inherit; font-weight: bold; min-height: 48px; min-width: 48px; padding: 8px 20px;
@@ -51,11 +54,13 @@
     }
     button.primary { background: var(--rust); border-color: var(--rust); color: var(--cream); text-align: center; }
     button.secondary { color: var(--teal); text-align: center; }
-    button:hover:not(:disabled), button:active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor; }
-    button.primary:hover:not(:disabled), button.primary:active:not(:disabled) { box-shadow: inset 0 0 0 2px var(--ink); }
+    button:hover:not(:disabled) { background: var(--star); color: var(--ink); border-style: dashed; }
+    button:active:not(:disabled) { background: var(--lavender); color: var(--ink); border-style: dashed; }
+    button.primary:hover:not(:disabled), button.primary:active:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--cream); border-style: solid; }
     button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    button[aria-pressed="true"], button.chosen { border-color: var(--rust); box-shadow: inset 0 0 0 2px var(--rust); }
+    button[aria-pressed="true"], button.chosen { background: var(--pink); color: var(--ink); border-color: var(--rust); }
+    button:disabled { background: var(--off-bg); border-color: var(--off-text); color: var(--off-text); cursor: not-allowed; }
+    button.chosen:disabled { background: var(--pink); border-color: var(--rust); color: var(--ink); }
 
     .choices, .places { display: flex; flex-direction: column; gap: 12px; margin: 0 0 16px; padding: 0; list-style: none; }
     .choices button, .places button { width: 100%; }
@@ -63,7 +68,7 @@
     .move legend { font-size: 16px; font-weight: bold; padding: 0 8px; }
     .item { touch-action: none; user-select: none; -webkit-user-select: none; position: relative; z-index: 1; margin-bottom: 12px; }
     .item.dragging { cursor: grabbing; }
-    .place.over { box-shadow: inset 0 0 0 3px var(--teal); }
+    .place.over { background: var(--star); border-style: dashed; }
 
     .feedback { border: 3px solid var(--teal); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
     .feedback.ok { border-color: var(--ok); }
@@ -84,42 +89,105 @@
   <main>
     <a class="map-link" href="index.html">← На мапу</a>
     <h1>Один господар, одна рибка</h1>
-    <p class="note">Зразок екрана: ситуація, здогадка, відповідь і повторення.</p>
+    <p class="note">Зразок екрана: ситуація, здогадка, відповідь і повторення. Космічна листоноша Сарделя привезла пошту на планету, де треба вирішити, чия тепер рибка.</p>
 
     <div class="layout">
       <figure class="stage" id="stage">
         <svg viewBox="0 0 480 280" role="img" aria-labelledby="scene-title scene-desc">
-          <title id="scene-title">Сарделя з рибкою</title>
-          <desc id="scene-desc">Руда кішка Сарделя сидить ліворуч. Посередині в мисці Сарделі лежить рибка, праворуч стоїть порожня миска Мурка.</desc>
+          <title id="scene-title">Космічна листоноша Сарделя з рибкою</title>
+          <desc id="scene-desc">Триколірна кішка-листоноша Сарделя з квітковою коронкою на лобі й сумкою через плече сидить ліворуч, праворуч стоїть Папуга. Посередині в мисці Сарделі лежить рибка, праворуч від неї стоїть порожня миска Мурка.</desc>
           <defs>
+            <clipPath id="frame-clip"><rect x="2" y="2" width="476" height="276" rx="10"/></clipPath>
+            <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="6" r="0.9" fill="#E3EFE6"/>
+              <circle cx="15" cy="17" r="0.9" fill="#E3EFE6"/>
+            </pattern>
             <g id="fish-shape">
-              <ellipse cx="0" cy="0" rx="30" ry="14" fill="var(--teal)" stroke="var(--ink)" stroke-width="3"/>
-              <path d="M26 0 L46 -14 L46 14 Z" fill="var(--teal)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="0" cy="0" rx="30" ry="14" fill="var(--teal)" stroke="var(--line)" stroke-width="2"/>
+              <path d="M26 0 L46 -14 L46 14 Z" fill="var(--teal)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/>
               <circle cx="-16" cy="-3" r="3.5" fill="var(--cream)"/>
             </g>
+            <g id="cat" stroke="#5A4A44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <clipPath id="cbody"><path d="M-54 92 C-80 62 -68 -2 -34 -38 H34 C70 -10 88 54 64 92 Q10 104 -54 92 Z"/></clipPath>
+              <clipPath id="chead"><path d="M-46 -70 C-48 -100 -28 -116 0 -116 C28 -116 48 -100 46 -70 C56 -40 28 -22 0 -22 C-28 -22 -56 -40 -46 -70 Z"/></clipPath>
+              <clipPath id="ctail"><path d="M52 66 C92 78 120 62 118 34 C116 16 136 10 141 28 C150 72 110 100 56 90 Z"/></clipPath>
+              <path d="M52 66 C92 78 120 62 118 34 C116 16 136 10 141 28 C150 72 110 100 56 90 Z" fill="#8A7266"/>
+              <g clip-path="url(#ctail)" fill="none" stroke="#54433C" stroke-width="9"><path d="M80 56 l4 50 M103 48 l26 38 M110 36 l44 8 M112 16 l36 2"/></g>
+              <path d="M52 66 C92 78 120 62 118 34 C116 16 136 10 141 28 C150 72 110 100 56 90 Z" fill="none"/>
+              <path d="M-54 92 C-80 62 -68 -2 -34 -38 H34 C70 -10 88 54 64 92 Q10 104 -54 92 Z" fill="#8A7266"/>
+              <g clip-path="url(#cbody)">
+                <path d="M22 -36 C54 -36 66 -10 58 10 C44 14 40 -4 24 -12 Z" fill="#E3A072" stroke="none"/>
+                <path d="M-70 36 C-52 26 -40 46 -46 62 C-58 66 -68 58 -74 52 Z" fill="#E3A072" stroke="none"/>
+                <path d="M44 62 C60 52 74 62 70 78 C58 84 46 76 44 62 Z" fill="#E3A072" stroke="none"/>
+                <path d="M-66 8 q18 -2 28 8 M-72 30 q16 0 26 9 M-68 72 q16 -6 28 4 M76 16 q-18 0 -30 10 M82 40 q-18 -2 -32 9 M80 66 q-14 -6 -28 2" fill="none" stroke="#54433C" stroke-width="7"/>
+                <path d="M-32 -40 C-46 0 -38 34 -20 52 L-24 104 H28 L24 52 C40 32 46 -2 32 -40 Z" fill="#FFFCF7" stroke="none"/>
+              </g>
+              <path d="M-54 92 C-80 62 -68 -2 -34 -38 H34 C70 -10 88 54 64 92 Q10 104 -54 92 Z" fill="none"/>
+              <path d="M2 56 V90" fill="none"/>
+              <ellipse cx="-16" cy="94" rx="17" ry="11" fill="#FFFCF7"/>
+              <ellipse cx="21" cy="94" rx="17" ry="11" fill="#FFFCF7"/>
+              <path d="M-20 98 v6 M-11 98 v6 M17 98 v6 M26 98 v6" fill="none" stroke-width="1.2"/>
+              <path d="M-44 -90 Q-54 -122 -52 -140 Q-32 -134 -14 -112 Z" fill="#8A7266"/>
+              <path d="M44 -90 Q54 -122 52 -140 Q32 -134 14 -112 Z" fill="#E3A072"/>
+              <path d="M-42 -106 L-46 -128 L-27 -114 Z M42 -106 L46 -128 L27 -114 Z" fill="#F6C3CF" stroke="none"/>
+              <path d="M-46 -70 C-48 -100 -28 -116 0 -116 C28 -116 48 -100 46 -70 C56 -40 28 -22 0 -22 C-28 -22 -56 -40 -46 -70 Z" fill="#8A7266"/>
+              <g clip-path="url(#chead)" stroke="none">
+                <path d="M-54 -72 C-32 -76 -14 -62 -8 -46 L-30 -26 L-56 -36 Z" fill="#E3A072"/>
+                <path d="M16 -116 C32 -112 46 -102 48 -90 C36 -86 20 -96 16 -116 Z" fill="#E3A072"/>
+                <path d="M-3 -78 L4 -78 L7 -58 L-5 -56 Z" fill="#E3A072"/>
+                <path d="M1 -62 C-8 -48 -30 -46 -30 -28 L-20 -14 H24 L32 -28 C30 -46 9 -48 1 -62 Z" fill="#FFFCF7"/>
+                <path d="M-20 -110 q6 12 4 22 M-7 -115 q2 14 1 26 M8 -115 q-1 14 0 26 M22 -109 q-7 10 -5 21 M-48 -62 q9 0 15 4 M48 -62 q-11 0 -18 5 M47 -50 q-9 -2 -15 2" fill="none" stroke="#54433C" stroke-width="3.5"/>
+              </g>
+              <path d="M-46 -70 C-48 -100 -28 -116 0 -116 C28 -116 48 -100 46 -70 C56 -40 28 -22 0 -22 C-28 -22 -56 -40 -46 -70 Z" fill="none"/>
+              <g id="crown">
+                <path d="M-36 -97 Q0 -116 36 -97" fill="none" stroke="#7FB59A" stroke-width="3"/><g fill="#9DD3B4" stroke-width="0.9"><ellipse cx="-27" cy="-101" rx="7" ry="3.5" transform="rotate(-40 -27 -101)"/><ellipse cx="27" cy="-101" rx="7" ry="3.5" transform="rotate(40 27 -101)"/></g>
+                <g fill="#D8D0F3" stroke-width="0.9"><circle cx="-36.0" cy="-102.0" r="3.9"/><circle cx="-31.2" cy="-98.5" r="3.9"/><circle cx="-33.0" cy="-93.0" r="3.9"/><circle cx="-39.0" cy="-93.0" r="3.9"/><circle cx="-40.8" cy="-98.5" r="3.9"/><circle cx="-36" cy="-97" r="3.0" fill="#FFEBB5"/></g>
+                <g fill="#F2BCCB" stroke-width="0.9"><circle cx="-18.0" cy="-111.0" r="4.7"/><circle cx="-12.3" cy="-106.9" r="4.7"/><circle cx="-14.5" cy="-100.1" r="4.7"/><circle cx="-21.5" cy="-100.1" r="4.7"/><circle cx="-23.7" cy="-106.9" r="4.7"/><circle cx="-18" cy="-105" r="3.6" fill="#FFEBB5"/></g>
+                <g fill="#FFFCF7" stroke-width="0.9"><circle cx="0.0" cy="-115.5" r="5.9"/><circle cx="7.1" cy="-110.3" r="5.9"/><circle cx="4.4" cy="-101.9" r="5.9"/><circle cx="-4.4" cy="-101.9" r="5.9"/><circle cx="-7.1" cy="-110.3" r="5.9"/><circle cx="0" cy="-108" r="4.5" fill="#FFEBB5"/></g>
+                <g fill="#F2BCCB" stroke-width="0.9"><circle cx="18.0" cy="-111.0" r="4.7"/><circle cx="23.7" cy="-106.9" r="4.7"/><circle cx="21.5" cy="-100.1" r="4.7"/><circle cx="14.5" cy="-100.1" r="4.7"/><circle cx="12.3" cy="-106.9" r="4.7"/><circle cx="18" cy="-105" r="3.6" fill="#FFEBB5"/></g>
+                <g fill="#D8D0F3" stroke-width="0.9"><circle cx="36.0" cy="-102.0" r="3.9"/><circle cx="40.8" cy="-98.5" r="3.9"/><circle cx="39.0" cy="-93.0" r="3.9"/><circle cx="33.0" cy="-93.0" r="3.9"/><circle cx="31.2" cy="-98.5" r="3.9"/><circle cx="36" cy="-97" r="3.0" fill="#FFEBB5"/></g>
+              </g>
+              <ellipse cx="-19" cy="-68" rx="9" ry="7.5" fill="#D5DE9A"/>
+              <ellipse cx="19" cy="-68" rx="9" ry="7.5" fill="#D5DE9A"/>
+              <ellipse cx="-18" cy="-67" rx="3.4" ry="5.5" fill="#3F332F" stroke="none"/>
+              <ellipse cx="18" cy="-67" rx="3.4" ry="5.5" fill="#3F332F" stroke="none"/>
+              <g fill="#FFFCF7" stroke="none"><circle cx="-16" cy="-70" r="1.6"/><circle cx="20" cy="-70" r="1.6"/></g>
+              <path d="M-30 -74 q11 -7 22 0 M8 -74 q11 -7 22 0" fill="none"/>
+              <path d="M-5 -50 h11 l-5.5 6 z" fill="#E9A3AE"/>
+              <path d="M0.5 -44 q-5 8 -12 2 M0.5 -44 q5 8 12 2" fill="none" stroke-width="1.4"/>
+              <path d="M-24 -46 l-38 -7 M-24 -40 l-37 4 M25 -46 l38 -7 M25 -40 l37 4" fill="none" stroke-width="1"/>
+              <path d="M-34 -30 L50 48" fill="none" stroke-width="3.5"/>
+              <rect x="38" y="44" width="50" height="36" rx="8" fill="#CDEADC"/>
+              <path d="M38 53 q25 19 50 0" fill="none"/>
+              <path d="M63 68 c-8 -8 -13 3 0 10 c13 -7 8 -18 0 -10 z" fill="#F2BCCB" stroke="none"/>
+            </g>
+            <g id="parrot" stroke="#5A4A44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M20 60 l50 60 -24 2 -48 -46 z" fill="#F8CDB2"/>
+              <path d="M-52 40 C-64 -50 -30 -104 8 -104 C50 -104 62 -40 50 40 C36 90 -38 90 -52 40 Z" fill="#9DD3C8"/>
+              <path d="M18 -10 C56 0 54 52 24 66 C10 40 8 12 18 -10 Z" fill="#7FC0B7"/>
+              <circle cx="-14" cy="-60" r="19" fill="#FFF4E6"/>
+              <circle cx="-18" cy="-60" r="5" fill="#5A4A44" stroke="none"/>
+              <path d="M-34 -84 l36 8" fill="none" stroke-width="3"/>
+              <path d="M-38 -52 C-72 -54 -76 -22 -58 -12 C-56 -28 -44 -32 -30 -36 Z" fill="#FFEBB5"/>
+              <path d="M0 -104 q-4 -28 18 -30 M10 -104 q10 -18 26 -12" fill="none"/>
+              <path d="M-24 76 v22 M14 76 v22" fill="none"/>
+            </g>
           </defs>
-          <line x1="10" y1="250" x2="470" y2="250" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-          <g id="sardelya">
-            <path d="M20 215 C0 170 10 120 40 100" fill="none" stroke="var(--rust)" stroke-width="18" stroke-linecap="round"/>
-            <path d="M12 190 l10 -4 M10 165 l11 -2 M18 140 l10 2 M28 118 l8 6 M40 98 l6 -8 M52 96 l-2 -10" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-            <ellipse cx="90" cy="210" rx="62" ry="42" fill="var(--rust)" stroke="var(--ink)" stroke-width="3"/>
-            <path d="M60 175 l8 22 M82 170 l6 26 M104 172 l-2 24 M124 180 l-8 20" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <ellipse cx="80" cy="244" rx="16" ry="8" fill="var(--cream)" stroke="var(--ink)" stroke-width="3"/>
-            <ellipse cx="124" cy="244" rx="16" ry="8" fill="var(--cream)" stroke="var(--ink)" stroke-width="3"/>
-            <path d="M124 112 L128 78 L140 90 L146 80 L152 112 Z" fill="var(--rust)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M166 112 L180 76 L190 116 Z" fill="var(--rust)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="158" cy="140" r="42" fill="var(--rust)" stroke="var(--ink)" stroke-width="3"/>
-            <path d="M144 106 l4 12 M158 100 l0 14 M172 106 l-4 12" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M140 138 q8 -8 16 0 M166 138 q8 -8 16 0" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M156 152 l8 0 l-4 6 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M160 158 q-6 8 -14 4 M160 158 q6 8 14 4" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M190 152 l26 -6 M190 160 l26 4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+          <g clip-path="url(#frame-clip)">
+            <rect width="480" height="280" fill="#CDEADC"/>
+            <rect width="480" height="280" fill="url(#paper)"/>
+            <g fill="#FFF4E6"><circle cx="40" cy="36" r="3"/><circle cx="120" cy="64" r="2"/><circle cx="214" cy="30" r="3"/><circle cx="300" cy="70" r="2"/><circle cx="380" cy="34" r="3"/><circle cx="452" cy="80" r="2"/></g>
+            <path d="M0 236 Q120 222 240 234 T480 228 V280 H0 Z" fill="#F2BCCB" stroke="var(--line)" stroke-width="1.5"/>
+            <g fill="none" stroke="var(--line)" stroke-width="1.2"><ellipse cx="60" cy="262" rx="20" ry="5"/><ellipse cx="440" cy="264" rx="14" ry="4"/></g>
+            <use href="#cat" transform="translate(70 180) scale(0.5)"/>
+            <use href="#parrot" transform="translate(425 193) scale(0.4)"/>
+            <path d="M170 208 H250 Q246 238 210 238 Q174 238 170 208 Z" fill="var(--cream)" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M290 208 H370 Q366 238 330 238 Q294 238 290 208 Z" fill="var(--cream)" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round"/>
+            <g class="fish"><use href="#fish-shape" x="210" y="198"/></g>
+            <text class="svg-label" x="210" y="266" text-anchor="middle">Сарделі</text>
+            <text class="svg-label" x="330" y="266" text-anchor="middle">Мурка</text>
           </g>
-          <path d="M230 215 H320 Q316 250 275 250 Q234 250 230 215 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M380 215 H470 Q466 250 425 250 Q384 250 380 215 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-          <g class="fish"><use href="#fish-shape" x="272" y="204"/></g>
-          <text class="svg-label" x="275" y="274" text-anchor="middle">Сарделі</text>
-          <text class="svg-label" x="425" y="274" text-anchor="middle">Мурка</text>
+          <rect x="2" y="2" width="476" height="276" rx="10" fill="none" stroke="var(--line)" stroke-width="1.5"/>
         </svg>
         <figcaption id="scene-caption">Рибка лежить у мисці Сарделі, миска Мурка порожня.</figcaption>
       </figure>
@@ -194,9 +262,9 @@
       var CORRECT = 'b';
       // Результат сцени відкривається лише після дії читачки; до того опис нейтральний.
       var SCENE = {
-        before: ['Руда кішка Сарделя сидить ліворуч. Посередині в мисці Сарделі лежить рибка, праворуч стоїть порожня миска Мурка.',
+        before: ['Триколірна кішка-листоноша Сарделя з квітковою коронкою на лобі й сумкою через плече сидить ліворуч, праворуч стоїть Папуга. Посередині в мисці Сарделі лежить рибка, праворуч від неї стоїть порожня миска Мурка.',
                  'Рибка лежить у мисці Сарделі, миска Мурка порожня.'],
-        after: ['Руда кішка Сарделя сидить ліворуч. Рибка переїхала до миски Мурка, миска Сарделі порожня.',
+        after: ['Триколірна кішка-листоноша Сарделя з квітковою коронкою на лобі й сумкою через плече сидить ліворуч, праворуч стоїть Папуга. Рибка переїхала до миски Мурка, миска Сарделі порожня.',
                 'Рибка переїхала до миски Мурка.']
       };
       var RESULTS = { ok: ['✓', 'Вірно'], retry: ['↻', 'Ще не те — спробуй ще'] };
