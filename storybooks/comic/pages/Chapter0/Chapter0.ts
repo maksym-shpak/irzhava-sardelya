@@ -90,6 +90,7 @@ export function chapterZero(events: Events = {}): HTMLElement {
 
   function show(index: number, focus = true) {
     current = index;
+    document.querySelectorAll<HTMLElement>(".term-card:popover-open").forEach((card) => card.hidePopover());
     const step = steps[index]!;
     if (!built[index]) {
       const section = document.createElement("section");

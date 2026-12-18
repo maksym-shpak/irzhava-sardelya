@@ -36,6 +36,23 @@ export type TermId = keyof typeof TERMS;
 
 let instances = 0;
 
+/** Escape закриває картку, навіть якщо фокус уже вийшов за її межі: тоді фокус усе одно повертається до слова. */
+let escapedCard: string | null = null;
+if (typeof document !== "undefined") {
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = document.querySelector(".term-card:popover-open");
+    escapedCard = open ? open.id : null;
+    if (escapedCard) setTimeout(() => { escapedCard = null; }, 300);
+  }, true);
+  document.addEventListener("toggle", (e) => {
+    const card = e.target as HTMLElement;
+    if ((e as ToggleEvent).newState !== "closed" || !escapedCard || card.id !== escapedCard) return;
+    escapedCard = null;
+    document.querySelector<HTMLElement>(`.term[popovertarget="${card.id}"]`)?.focus({ preventScroll: true });
+  }, true);
+}
+
 /** Слово в тексті, яке можна натиснути. Картка — вбудований `popover`: закривається клавішею Esc і дотиком поза нею. */
 export function term(id: TermId, shown: string = TERMS[id].word): string {
   const { word, text, picture } = TERMS[id];
