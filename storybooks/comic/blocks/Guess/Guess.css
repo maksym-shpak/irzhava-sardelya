@@ -18,3 +18,4 @@
   .guess-screen span { animation: guess-type .3s ease-out both; animation-delay: calc(var(--i) * .5s); }
 }
 @keyframes guess-type { from { transform: translateX(-16px); opacity: 0; } }
+.guess-answer:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
