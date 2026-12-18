@@ -5,3 +5,8 @@ const meta: Meta = { title: "Сторінки/Глава 0", parameters: { layou
 export default meta;
 
 export const Delivery: StoryObj = { name: "Перша доставка", render: () => chapterZero() };
+
+export const SaveFailed: StoryObj = {
+  name: "Перша доставка: збереження не вдалося",
+  render: () => chapterZero({ onDone: () => "Доставлено, але проходження не збережено: браузер не дозволив запис." }),
+};
