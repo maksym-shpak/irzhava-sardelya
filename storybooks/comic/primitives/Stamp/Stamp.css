@@ -2,7 +2,7 @@
 .stamp-paper { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 4; }
 .stamp-dash, .stamp-ring { fill: none; stroke: var(--color-link); stroke-width: 4; }
 .stamp-dash { stroke-dasharray: 4 7; }
-.stamp-arc { fill: var(--color-link); font-size: 15px; font-weight: 800; text-anchor: middle; }
+.stamp-arc { fill: var(--color-link); font-size: 20px; font-weight: 800; text-anchor: middle; }
 .stamp-number { fill: var(--color-link); font-size: 64px; font-weight: 800; text-anchor: middle; }
 
 @media (prefers-reduced-motion: no-preference) {

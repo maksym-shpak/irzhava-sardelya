@@ -1,18 +1,18 @@
 .builder { max-width: 640px; margin: 0 auto; padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); }
 .builder-goal { margin: 0 0 12px; font-size: 20px; font-weight: 700; }
-.builder-code { padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text); font-size: 18px; }
+.builder-code { padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text); font-size: 18px; line-height: 1.5; }
 .builder-code ol { display: grid; gap: 12px; margin: 12px 0; padding-left: 36px; }
 .builder-empty { padding: 10px; border: 2px dashed var(--color-code-word); border-radius: 12px; }
 .builder-tray { display: flex; flex-wrap: wrap; gap: 12px; min-height: 56px; margin: 16px 0; }
 .builder-line { min-height: 48px; max-width: 100%; padding: 8px 14px; border: 3px solid var(--color-line); border-radius: 14px; box-shadow: 0 4px 0 var(--color-line);
-  background: var(--color-paper-shade); color: var(--color-ink); font: 18px ui-monospace, Consolas, monospace; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+  background: var(--color-paper-shade); color: var(--color-ink); font: 18px/1.5 ui-monospace, Consolas, monospace; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .builder-code .builder-line { box-shadow: none; }
 .builder-line:hover { border-style: dashed; }
 .builder-line:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .builder-actions { display: flex; justify-content: space-between; gap: 12px; }
 .builder-judge { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
 .builder-parrot { flex: 0 0 120px; }
-.builder-screen { display: grid; margin: 0; padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-string); font-size: 18px; }
+.builder-screen { display: grid; margin: 0; padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-string); font-size: 18px; line-height: 1.5; }
 .builder-verdict { margin: 12px 0 0; padding: 10px 16px; border-radius: 14px; font-weight: 700; }
 .builder-verdict[data-ok="true"] { background: var(--color-ok-bg); color: var(--color-ok); }
 .builder-verdict[data-ok="false"] { background: var(--color-oops-bg); color: var(--color-oops); }
