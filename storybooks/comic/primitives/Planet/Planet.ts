@@ -1,7 +1,7 @@
 import { escapeHtml } from "../html.ts";
 import "./Planet.css";
 
-export const PLANET_STATES = { planned: "Заплановано", open: "Можна летіти", done: "Доставлено" } as const;
+export const PLANET_STATES = { planned: "Заплановано", open: "Ще не почато", progress: "У процесі", done: "Пройдено" } as const;
 export type PlanetState = keyof typeof PLANET_STATES;
 
 /** Поверхні, за якими планети відрізняються не лише кольором. */
@@ -28,7 +28,7 @@ export function planet(number: number, title: string, state: PlanetState): strin
     <g clip-path="url(#${id})" class="surface">${SURFACES[look]}<path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
     <circle cx="100" cy="100" r="68" class="rim"/>
     ${ring ? `<path d="M22 112 C40 134 90 128 130 114 C170 98 196 80 178 70" class="ring"/>` : ""}
-    ${state === "open" ? `<g class="flag"><path d="M100 36 v-30" class="pole"/><path d="M100 7 h38 l-10 11 l10 11 h-38 Z" class="cloth"/></g>` : ""}
+    ${state === "open" || state === "progress" ? `<g class="flag"><path d="M100 36 v-30" class="pole"/><path d="M100 7 h38 l-10 11 l10 11 h-38 Z" class="cloth"/></g>` : ""}
     ${state === "done" ? `<circle cx="154" cy="46" r="28" class="seal"/><path d="M141 47 l10 10 l18 -20" class="tick"/>` : ""}
     ${state === "planned" ? `<g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>` : ""}
   </svg>

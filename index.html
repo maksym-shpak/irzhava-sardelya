@@ -3,147 +3,431 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Іржава Сарделя — мапа Комп'ютерного Міста</title>
+  <title>Космічна пошта — мапа планет</title>
   <style>
+    /* Палітра «Зоряна карамель»: ролі описано в docs/domain/enumerations/color-roles.md. */
     :root {
-      --rust: #B7410E; --cream: #FFF4E6; --ink: #2B2118; --teal: #1F7A74;
-      --line: #5A4A44; --star: #FFEBB5; --lavender: #D8D0F3;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --color-space: #4b2a86; --color-star: #fff3a8; --color-on-space: #ffffff;
+      --color-paper: #ffffff; --color-paper-shade: #f0e8ff; --color-ink: #2c1452; --color-ink-muted: #5f4a86; --color-line: #2c1452;
+      --color-action: #ff5fa2; --color-link: #7a22c9; --color-focus: #0098b4;
+      --color-ok: #0f6a3d; --color-ok-bg: #cdf7dd;
+      --color-planet-1: #ff7d9c; --color-planet-2: #3fe0c5; --color-planet-3: #ffc94d; --color-planet-4: #66c3ff; --color-planet-5: #c58bff;
+      --color-space-deep: #341a63; --color-on-action: #2c0a1c; --color-oops: #8c3a0a; --color-oops-bg: #ffe4c7; --color-voice-cat: #ffe0ee;
+      --color-cat-fur: #7d6a63; --color-cat-stripe: #463833; --color-cat-rust: #e08a3c; --color-cat-white: #fffdf8; --color-cat-eye: #b9cf4a;
+      --color-cat-nose: #f08fa0; --color-cat-flower-pink: #ffb3cf; --color-cat-flower-lavender: #c9b5ff; --color-cat-bag: #3f8f86; --color-cat-line: #2b1d18;
+      --color-parrot-body: #2fbf9b; --color-parrot-wing: #168a86; --color-parrot-belly: #d8f7c9; --color-parrot-beak: #ffc233; --color-parrot-crest: #ff6b5e;
+      font-family: system-ui, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font-size: 20px; line-height: 1.5; }
-    .paper { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-    main { max-width: 860px; margin: 0 auto; padding: 24px; }
-    h1 { font-size: 36px; line-height: 1.2; color: var(--rust); margin: 0 0 8px; }
-    h2 { font-size: 20px; line-height: 1.5; margin: 0 0 4px; }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .intro { background: var(--lavender); border: 2px solid var(--line); border-radius: 8px; padding: 16px 24px; margin: 0 0 32px; }
-    .intro h1 { background: var(--cream); display: inline-block; padding: 0 12px; border-radius: 8px; }
-    .intro p { margin: 0 0 8px; max-width: 70ch; }
-    .intro p:last-child { margin: 0; }
-    .chapters { list-style: none; margin: 0; padding: 0; position: relative; }
-    .chapters::before { content: ""; position: absolute; top: 0; bottom: 0; left: 62px; width: 4px; background: var(--line); }
-    .chapter {
-      position: relative; z-index: 1; display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center;
-      margin: 0 0 32px; padding: 16px; min-height: 128px; border: 2px solid var(--line); border-radius: 8px;
+    body { margin: 0; background: var(--color-space); color: var(--color-on-space); font-size: 20px; line-height: 1.5; }
+    .map { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
+    .map h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.2; text-align: center; }
+    .lead { margin: 0 auto 16px; max-width: 70ch; text-align: center; }
+
+    .route { position: relative; max-width: 640px; margin: 0 auto; padding: 24px 0; }
+    .route ol { position: relative; display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+    .route li { width: 46%; }
+    .route li:nth-child(even) { margin-left: 54%; }
+    .route li:nth-child(4n + 1) { margin-left: 8%; }
+    .route li:nth-child(4n + 3) { margin-left: 46%; }
+    .route-stop { display: block; padding: 8px; border-radius: 24px; color: inherit; text-decoration: none; }
+    a.route-stop:hover .planet figcaption span { outline: 2px dashed var(--color-link); }
+    a.route-stop:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+    .route-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .route-path polyline { fill: none; stroke: var(--color-star); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 16; }
+    .route-rocket { position: absolute; top: 0; left: 0; width: 56px; pointer-events: none; }
+    .route-status { position: sticky; bottom: 8px; z-index: 1; width: fit-content; margin: 8px auto 0; padding: 4px 20px; border-radius: 999px; background: var(--color-paper); color: var(--color-ink); text-align: center; font-weight: 700; }
+    .route-status:empty { padding: 0; }
+
+    .planet { margin: 0; text-align: center; }
+    .planet svg { display: block; width: 100%; max-width: 150px; margin: 0 auto; overflow: visible; }
+    .planet .globe { fill: var(--planet); }
+    .planet .surface { fill: var(--color-ink); fill-opacity: .18; }
+    .planet .shade { fill-opacity: .2; }
+    .planet .rim { fill: none; stroke: var(--color-line); stroke-width: 5; }
+    .planet .ring { fill: none; stroke: var(--color-star); stroke-width: 7; stroke-linecap: round; }
+    .planet .pole { stroke: var(--color-on-space); stroke-width: 5; stroke-linecap: round; }
+    .planet .cloth { fill: var(--color-action); stroke: var(--color-line); stroke-width: 4; stroke-linejoin: round; }
+    .planet .seal { fill: var(--color-ok-bg); stroke: var(--color-line); stroke-width: 5; }
+    .planet .tick { fill: none; stroke: var(--color-ok); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+    .planet .lock rect { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 5; }
+    .planet .shackle { fill: none; stroke: var(--color-paper); stroke-width: 8; }
+    .planet[data-state="planned"] .rim { stroke: var(--color-on-space); stroke-dasharray: 12 10; }
+    .planet[data-state="planned"] .globe, .planet[data-state="planned"] .surface, .planet[data-state="planned"] .ring { opacity: .45; }
+    .planet[data-state="done"] .flag, .planet[data-state="open"] .seal-group, .planet[data-state="progress"] .seal-group { display: none; }
+    .planet figcaption { position: relative; display: grid; justify-items: center; gap: 4px; margin-top: 8px; }
+    .planet figcaption b { padding: 0 8px; border-radius: 8px; background: var(--color-space); }
+    .planet figcaption span { padding: 0 12px; border-radius: 999px; background: var(--color-paper); color: var(--color-ink); font-size: 16px; line-height: 1.4; }
+
+    .passport { max-width: 720px; margin: 32px auto 0; padding: 24px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper-shade); color: var(--color-ink); text-align: center; }
+    .passport h2 { margin: 0; font-size: 28px; line-height: 1.2; }
+    .passport p { margin: 8px auto 0; max-width: 70ch; }
+    .passport ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .passport li { display: flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1.4; }
+    .passport .stamp, .passport-slot { width: 160px; height: 160px; }
+    .passport-slot { display: grid; place-items: center; border: 4px dashed var(--color-ink-muted); border-radius: 50%; color: var(--color-ink-muted); font-size: 36px; font-weight: 800; }
+    .passport li b { font-size: 16px; line-height: 1.4; }
+    .passport li > span:last-child { color: var(--color-ink-muted); font-size: 16px; line-height: 1.4; }
+    .stamp { display: block; max-width: 200px; height: auto; margin: 0 auto; transform: rotate(-8deg); }
+    .stamp-paper { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 4; }
+    .stamp-dash, .stamp-ring { fill: none; stroke: var(--color-link); stroke-width: 4; }
+    .stamp-dash { stroke-dasharray: 4 7; }
+    .stamp-arc { fill: var(--color-link); font-size: 20px; font-weight: 800; text-anchor: middle; }
+    .stamp-number { fill: var(--color-link); font-size: 64px; font-weight: 800; text-anchor: middle; }
+
+    .map-hello { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 0 auto 8px; }
+    .map-cat { flex: 0 0 160px; }
+    .bubble { position: relative; max-width: 34em; margin: 0 0 18px; padding: 12px 20px; border: 3px solid var(--color-line); border-radius: 24px; background: var(--color-voice-cat); color: var(--color-ink); font-size: 20px; text-align: left; }
+    .bubble p { margin: 0; }
+    .bubble-name { display: block; font-size: 16px; line-height: 1.4; }
+    .bubble::after { content: ""; position: absolute; bottom: -11px; left: 32px; width: 18px; height: 18px; border: solid var(--color-line); border-width: 0 3px 3px 0; background: inherit; transform: rotate(45deg); }
+
+    /* Сарделя: фарби лише для малюнка; настрій перемикає групи .m-calm і .m-happy. */
+    .sardelya, .parrot { display: block; width: 100%; height: auto; overflow: visible; }
+    .sardelya[data-mood="calm"] .m-happy, .sardelya[data-mood="happy"] .m-calm { display: none; }
+    .sardelya .f-fur { fill: var(--color-cat-fur); }
+    .sardelya .f-rust { fill: var(--color-cat-rust); }
+    .sardelya .f-white { fill: var(--color-cat-white); }
+    .sardelya .f-eye { fill: var(--color-cat-eye); }
+    .sardelya .f-nose { fill: var(--color-cat-nose); }
+    .sardelya .f-pink { fill: var(--color-cat-flower-pink); }
+    .sardelya .f-lavender { fill: var(--color-cat-flower-lavender); }
+    .sardelya .f-bag { fill: var(--color-cat-bag); }
+    .sardelya .f-line { fill: var(--color-cat-line); }
+    .sardelya .f-star { fill: var(--color-star); }
+    .sardelya .blush { fill: var(--color-cat-nose); opacity: .55; }
+    .sardelya-ground, .parrot-ground { fill: var(--color-space-deep); opacity: .5; }
+    .sardelya .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+    .sardelya .line-thin { stroke: var(--color-cat-line); stroke-width: 2.5; }
+    .sardelya .outline { fill: none; stroke: var(--color-cat-line); stroke-width: 5; }
+    .sardelya .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; }
+    .sardelya .thin { stroke-width: 4; }
+    .sardelya .whisker { stroke-width: 2.5; }
+    .sardelya .stripes { fill: none; stroke: var(--color-cat-stripe); stroke-width: 12; stroke-linecap: round; }
+    .sardelya .strap { fill: none; stroke: var(--color-cat-bag); stroke-width: 11; stroke-linecap: round; }
+    .sardelya .tail-line, .sardelya .tail-fur, .sardelya .tail-rings { fill: none; stroke-linecap: round; }
+    .sardelya .tail-line { stroke: var(--color-cat-line); stroke-width: 46; }
+    .sardelya .tail-fur { stroke: var(--color-cat-fur); stroke-width: 36; }
+    .sardelya .tail-rings { stroke: var(--color-cat-stripe); stroke-width: 36; stroke-linecap: butt; stroke-dasharray: 16 26; }
+
+    .parrot .f-body { fill: var(--color-parrot-body); }
+    .parrot .f-wing { fill: var(--color-parrot-wing); }
+    .parrot .f-belly { fill: var(--color-parrot-belly); }
+    .parrot .f-beak { fill: var(--color-parrot-beak); }
+    .parrot .f-crest { fill: var(--color-parrot-crest); }
+    .parrot .f-white { fill: var(--color-cat-white); }
+    .parrot .f-line { fill: var(--color-cat-line); }
+    .parrot .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+    .parrot .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .parrot .thin { stroke-width: 4; }
+    .parrot .glass { fill: var(--color-paper); fill-opacity: .35; }
+    .parrot .handle { stroke: var(--color-cat-line); stroke-width: 16; stroke-linecap: round; }
+
+    .glossary { max-width: 720px; margin: 32px auto 0; }
+    .glossary h2 { margin: 0 0 16px; font-size: 28px; line-height: 1.2; text-align: center; }
+    .glossary dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 0; }
+    .glossary dl div { display: flex; flex-direction: column; align-items: center; padding: 16px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); text-align: center; }
+    .glossary .parrot { width: 96px; height: 108px; }
+    .term-icon { width: 96px; height: 96px; margin: 6px 0; fill: var(--color-paper-shade); stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+    .glossary dt { font-size: 24px; font-weight: 800; line-height: 1.2; }
+    .glossary dd { margin: 4px 0 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .route-rocket { transition: transform .9s cubic-bezier(.5, -.2, .4, 1.2); }
+      .rocket-flame { animation: rocket-flame .25s ease-in-out infinite alternate; transform-origin: 50px 120px; }
+      .planet[data-state="open"] svg, .planet[data-state="progress"] svg { animation: planet-float 3s ease-in-out infinite alternate; }
+      .stamp { animation: stamp-slam .45s ease-in; }
+      .sardelya-body, .sardelya-bag { animation: sardelya-breathe 3.4s ease-in-out infinite; transform-origin: 200px 424px; }
+      .sardelya-eye { animation: sardelya-blink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+      .sardelya-tail { animation: sardelya-sway 2.8s ease-in-out infinite alternate; transform-origin: 278px 390px; }
+      .sardelya[data-mood="happy"] .sardelya-tail { animation-duration: .9s; }
+      .sardelya-ear-left { animation: sardelya-twitch 6s infinite; transform-origin: 128px 110px; }
+      .parrot-all { animation: parrot-bob 3s ease-in-out infinite; transform-origin: 200px 424px; }
+      .parrot-eye { animation: parrot-blink 5.2s infinite; transform-box: fill-box; transform-origin: center; }
+      .parrot-crest { animation: parrot-crest 2.4s ease-in-out infinite alternate; transform-origin: 205px 78px; }
+      .parrot-glass { animation: parrot-scan 2.6s ease-in-out infinite alternate; }
     }
-    .chapter:last-child { margin-bottom: 0; }
-    .chapter:nth-child(1) { background: #F8CDB2; }
-    .chapter:nth-child(2) { background: #CDEADC; }
-    .chapter:nth-child(3) { background: #F2BCCB; }
-    .chapter:nth-child(4) { background: #D8D0F3; }
-    .chapter:nth-child(5) { background: #C9DFF3; }
-    .chapter:nth-child(6) { background: #E2EDB9; }
-    .chapter:nth-child(7) { background: #DCDDE3; }
-    .chapter:nth-child(8) { background: #EBCBE3; }
-    .chapter:nth-child(9) { background: #BDE4E6; }
-    .chapter:nth-child(10) { background: #F3D9A0; }
-    .chapter::before { content: ""; width: 80px; height: 80px; border-radius: 50%; background: var(--cream); border: 3px dashed var(--line); justify-self: center; }
-    .chapter.planned { border-style: dashed; }
-    .chapter.ready { border-style: solid; }
-    .chapter.ready::before { background: var(--star); border-style: solid; }
-    .plaque { background: var(--cream); border: 2px solid var(--line); border-radius: 8px; padding: 12px 16px; }
-    .status, .progress { margin: 0; font-size: 16px; line-height: 1.4; font-weight: bold; }
-    .chapter-link {
-      display: inline-block; min-height: 48px; min-width: 48px; padding: 8px 0;
-      color: var(--teal); text-decoration: underline;
-    }
-    .chapter-link:focus-visible { text-decoration-thickness: 3px; }
-    .chapter-link:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
-    .passport { margin: 32px 0 0; background: var(--lavender); border: 2px solid var(--line); border-radius: 8px; padding: 16px 24px; }
-    .passport h2 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
-    .passport-empty { margin: 0; background: var(--cream); border: 2px dashed var(--line); border-radius: 8px; padding: 12px 16px; max-width: 70ch; }
-    .stamps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .stamp { display: flex; align-items: center; gap: 16px; background: var(--cream); border: 2px solid var(--line); border-radius: 8px; padding: 8px 16px; }
-    .stamp svg { flex: none; width: 64px; height: 64px; }
-    .stamp-text { margin: 0; }
+    @keyframes rocket-flame { to { transform: scaleY(1.3); } }
+    @keyframes planet-float { to { transform: translateY(-8px); } }
+    @keyframes sardelya-breathe { 50% { transform: scale(1.015, .985); } }
+    @keyframes sardelya-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+    @keyframes sardelya-sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+    @keyframes sardelya-twitch { 0%, 88%, 96%, 100% { transform: rotate(0); } 92% { transform: rotate(-8deg); } }
+    @keyframes parrot-bob { 50% { transform: scale(.985, 1.015); } }
+    @keyframes parrot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+    @keyframes parrot-crest { to { transform: rotate(8deg); } }
+    @keyframes parrot-scan { from { transform: translate(8px, 8px); } to { transform: translate(-90px, -22px); } }
+    @keyframes stamp-slam { from { transform: scale(2.2) rotate(14deg); opacity: 0; } }
+
+    .rocket { display: block; width: 100%; height: auto; overflow: visible; }
+    .rocket path, .rocket circle, .rocket rect { stroke: var(--color-line); stroke-width: 4; stroke-linejoin: round; }
+    .rocket-body { fill: var(--color-paper); }
+    .rocket-fin { fill: var(--color-action); }
+    .rocket-window { fill: var(--color-planet-4); }
+    .rocket-mail { fill: var(--color-paper-shade); }
+    .rocket-fold { fill: none; }
+    .rocket-flame { fill: var(--color-planet-3); }
   </style>
 </head>
 <body>
-  <svg class="paper" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-        <circle cx="5" cy="7" r="1" fill="#5A4A44" fill-opacity="0.12"/>
-        <circle cx="17" cy="18" r="1" fill="#5A4A44" fill-opacity="0.1"/>
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#paper-dots)"/>
-  </svg>
-  <main>
-    <section class="intro" aria-labelledby="map-title">
-      <h1 id="map-title">Комп'ютерне Місто</h1>
-      <p>Вдень Сарделя спить під ковдрою на дивані, а вночі стає космічною листоношею. Комп'ютерне Місто — це десять планет. Кожна глава — нова планета й одна доставка.</p>
-      <p>Рушай маршрутом зверху вниз: від планети 0 до планети 9. Пройдена глава дає штамп у паспорті мандрівниці.</p>
-    </section>
-    <section aria-labelledby="route-title">
-      <h2 id="route-title" class="visually-hidden">Маршрут доставки</h2>
-      <ol class="chapters">
-        <li class="chapter ready">
-          <div class="plaque">
-            <h2><span class="num">Глава 0.</span> <a class="chapter-link" data-chapter="0" href="chapter-0.html">Лапа в кіберпросторі</a></h2>
-            <p class="progress" data-progress></p>
-          </div>
-        </li>
-        <li class="chapter planned">
-          <div class="plaque">
-            <h2><span class="num">Глава 1.</span> Таємниця незмінної миски</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
-          </div>
-        </li>
-        <li class="chapter planned">
-          <div class="plaque">
-            <h2><span class="num">Глава 2.</span> Кіт-ворожка</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
-          </div>
-        </li>
-        <li class="chapter planned">
-          <div class="plaque">
-            <h2><span class="num">Глава 3.</span> Один господар, одна рибка</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
-          </div>
-        </li>
-        <li class="chapter planned">
-          <div class="plaque">
-            <h2><span class="num">Глава 4.</span> Оглядовий майданчик</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
-          </div>
-        </li>
-        <li class="chapter planned">
-          <div class="plaque">
-            <h2><span class="num">Глава 5.</span> Коробка Шредінгера</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
-          </div>
-        </li>
-        <li class="chapter planned">
-          <div class="plaque">
-            <h2><span class="num">Глава 6.</span> Паспорт пухнастого героя</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
-          </div>
-        </li>
-        <li class="chapter planned">
-          <div class="plaque">
-            <h2><span class="num">Глава 7.</span> Рюкзак без дна</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
-          </div>
-        </li>
-        <li class="chapter planned">
-          <div class="plaque">
-            <h2><span class="num">Глава 8.</span> Ой, розбилася ваза</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
-          </div>
-        </li>
-        <li class="chapter planned">
-          <div class="plaque">
-            <h2><span class="num">Глава 9.</span> Баг-Павук</h2>
-            <p class="status"><span aria-hidden="true">⏳</span> Заплановано</p>
-          </div>
-        </li>
+  <main class="map">
+    <h1 id="map-title">Космічна пошта</h1>
+    <p class="lead">Вдень Сарделя спить на дивані, а вночі розвозить листи планетами. Кожна планета — одна глава й одна доставка. Торкнися планети з прапорцем — і ракета полетить!</p>
+    <div class="map-hello">
+      <div class="map-cat">
+        <svg class="sardelya" id="map-cat" data-mood="calm" viewBox="0 0 400 450" role="img" aria-label="Сарделя спокійна">
+          <defs>
+            <clipPath id="map-cat-head"><path d="M200 62 C286 62 332 112 332 178 C332 248 276 284 200 284 C124 284 68 248 68 178 C68 112 114 62 200 62 Z"/></clipPath>
+            <clipPath id="map-cat-body"><path d="M200 236 C262 236 296 300 298 362 C300 408 262 424 200 424 C138 424 100 408 102 362 C104 300 138 236 200 236 Z"/></clipPath>
+          </defs>
+          <ellipse cx="200" cy="428" rx="126" ry="14" class="sardelya-ground"/>
+          <g class="sardelya-all">
+            <g class="sardelya-tail">
+              <g class="m-calm"><path d="M278 392 C342 404 372 366 352 322" class="tail-line"/><path d="M278 392 C342 404 372 366 352 322" class="tail-fur"/><path d="M278 392 C342 404 372 366 352 322" class="tail-rings"/></g><g class="m-happy"><path d="M280 384 C352 376 350 296 362 232" class="tail-line"/><path d="M280 384 C352 376 350 296 362 232" class="tail-fur"/><path d="M280 384 C352 376 350 296 362 232" class="tail-rings"/></g>
+            </g>
+            <g class="sardelya-body">
+              <path d="M200 236 C262 236 296 300 298 362 C300 408 262 424 200 424 C138 424 100 408 102 362 C104 300 138 236 200 236 Z" class="f-fur"/>
+              <g clip-path="url(#map-cat-body)">
+                <path d="M96 318 q30 4 46 20 M94 350 q28 0 44 14 M304 318 q-30 4 -46 20 M306 350 q-28 0 -44 14" class="stripes"/>
+                <ellipse cx="116" cy="392" rx="34" ry="30" class="f-rust"/>
+                <ellipse cx="286" cy="300" rx="36" ry="40" class="f-rust"/>
+                <path d="M200 248 C250 260 252 330 236 424 H164 C148 330 150 260 200 248 Z" class="f-white"/>
+              </g>
+              <path d="M200 236 C262 236 296 300 298 362 C300 408 262 424 200 424 C138 424 100 408 102 362 C104 300 138 236 200 236 Z" class="outline"/>
+              <path d="M150 404 q-4 -46 22 -50 q26 4 22 50 q-2 20 -22 20 q-20 0 -22 -20 Z M206 404 q-4 -46 22 -50 q26 4 22 50 q-2 20 -22 20 q-20 0 -22 -20 Z" class="f-white line"/>
+              <path d="M163 412 v10 M173 413 v10 M183 412 v10 M219 412 v10 M229 413 v10 M239 412 v10" class="stroke thin"/>
+            </g>
+            <g class="sardelya-bag">
+              <path d="M128 276 L292 370" class="strap"/>
+              <rect x="256" y="352" width="78" height="58" rx="14" class="f-bag line"/>
+              <path d="M258 362 q37 36 74 0" class="stroke thin"/>
+              <path d="M295 398 c-18 -12 -6 -28 0 -16 c6 -12 18 4 0 16 Z" class="f-pink line-thin"/>
+            </g>
+            <g class="sardelya-head">
+              
+          <g class="sardelya-ear sardelya-ear-left" >
+            <g class="sardelya-ear-flap">
+              <path d="M84 138 C74 82 80 34 92 26 C108 26 150 54 172 82 Z" class="f-fur line"/>
+              <path d="M100 108 C94 80 96 56 101 52 C112 56 132 70 144 85 Z" class="f-nose"/>
+            </g>
+          </g>
+          <g class="sardelya-ear sardelya-ear-right" transform="translate(400 0) scale(-1 1)">
+            <g class="sardelya-ear-flap">
+              <path d="M84 138 C74 82 80 34 92 26 C108 26 150 54 172 82 Z" class="f-rust line"/>
+              <path d="M100 108 C94 80 96 56 101 52 C112 56 132 70 144 85 Z" class="f-nose"/>
+            </g>
+          </g>
+              <path d="M200 62 C286 62 332 112 332 178 C332 248 276 284 200 284 C124 284 68 248 68 178 C68 112 114 62 200 62 Z" class="f-fur"/>
+              <g clip-path="url(#map-cat-head)">
+                <ellipse cx="108" cy="222" rx="54" ry="40" class="f-rust"/>
+                <ellipse cx="290" cy="124" rx="50" ry="42" class="f-rust"/>
+                <path d="M200 60 v40 M170 64 q2 22 12 36 M230 64 q-2 22 -12 36 M66 170 h36 M68 198 l32 -4 M334 170 h-36 M332 198 l-32 -4" class="stripes"/>
+                <path d="M200 120 C214 160 220 190 266 214 C300 232 280 290 200 290 C120 290 100 232 134 214 C180 190 186 160 200 120 Z" class="f-white"/>
+              </g>
+              <path d="M200 62 C286 62 332 112 332 178 C332 248 276 284 200 284 C124 284 68 248 68 178 C68 112 114 62 200 62 Z" class="outline"/>
+              <g class="sardelya-face">
+                <ellipse cx="106" cy="226" rx="17" ry="10" class="blush"/><ellipse cx="294" cy="226" rx="17" ry="10" class="blush"/>
+                <g class="m-calm">
+          <g class="sardelya-eye">
+            <ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/>
+            <ellipse cx="146" cy="178" rx="14" ry="24" class="f-line"/>
+            <circle cx="155" cy="164" r="8" class="f-white"/>
+            <circle cx="138" cy="190" r="4" class="f-white"/>
+          </g>
+          <g class="sardelya-eye">
+            <ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/>
+            <ellipse cx="254" cy="178" rx="14" ry="24" class="f-line"/>
+            <circle cx="263" cy="164" r="8" class="f-white"/>
+            <circle cx="246" cy="190" r="4" class="f-white"/>
+          </g></g><g class="m-happy"><path d="M120 178 q26 -28 52 0" class="stroke"/><path d="M228 178 q26 -28 52 0" class="stroke"/></g>
+                <path d="M188 208 Q200 202 212 208 Q208 222 200 224 Q192 222 188 208 Z" class="f-nose line-thin"/>
+                <g class="m-calm"><path d="M200 226 q-6 16 -24 8 M200 226 q6 16 24 8" class="stroke thin"/></g><g class="m-happy"><path d="M174 230 Q200 236 226 230 Q220 266 200 266 Q180 266 174 230 Z" class="f-line line"/><path d="M186 256 q14 -12 28 0 q-14 14 -28 0 Z" class="f-nose"/></g>
+                <path d="M112 232 l-70 -8 M114 246 l-66 12 M288 232 l70 -8 M286 246 l66 12" class="stroke whisker"/>
+              </g>
+              <g class="sardelya-crown">
+                <g transform="translate(128 90)"><circle cy="-11" r="8.8" transform="rotate(0)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(72)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(144)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(216)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(288)" class="f-lavender line-thin"/><circle r="6.050000000000001" class="f-star"/></g><g transform="translate(272 90)"><circle cy="-11" r="8.8" transform="rotate(0)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(72)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(144)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(216)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(288)" class="f-lavender line-thin"/><circle r="6.050000000000001" class="f-star"/></g><g transform="translate(160 72)"><circle cy="-13" r="10.4" transform="rotate(0)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(72)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(144)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(216)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(288)" class="f-pink line-thin"/><circle r="7.15" class="f-star"/></g><g transform="translate(240 72)"><circle cy="-13" r="10.4" transform="rotate(0)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(72)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(144)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(216)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(288)" class="f-pink line-thin"/><circle r="7.15" class="f-star"/></g><g transform="translate(200 64)"><circle cy="-17" r="13.600000000000001" transform="rotate(0)" class="f-white line-thin"/><circle cy="-17" r="13.600000000000001" transform="rotate(72)" class="f-white line-thin"/><circle cy="-17" r="13.600000000000001" transform="rotate(144)" class="f-white line-thin"/><circle cy="-17" r="13.600000000000001" transform="rotate(216)" class="f-white line-thin"/><circle cy="-17" r="13.600000000000001" transform="rotate(288)" class="f-white line-thin"/><circle r="9.350000000000001" class="f-star"/></g>
+              </g>
+            </g>
+          </g>
+          
+        </svg>
+      </div>
+      <div class="bubble"><b class="bubble-name">Сарделя</b><p data-greeting>Напарнице, торкнися планети з прапорцем — і летимо!</p></div>
+    </div>
+    <nav class="route" aria-labelledby="map-title">
+      <svg class="route-path" aria-hidden="true" focusable="false"><polyline/></svg>
+      <ol>
+        <li><a class="route-stop" href="chapter-0.html" data-chapter="0">
+          <figure class="planet" data-state="open" style="--planet: var(--color-planet-1)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-0"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-0)" class="surface"><circle cx="70" cy="76" r="14"/><circle cx="126" cy="120" r="20"/><circle cx="120" cy="66" r="8"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <g class="flag"><path d="M100 36 v-30" class="pole"/><path d="M100 7 h38 l-10 11 l10 11 h-38 Z" class="cloth"/></g>
+          <g class="seal-group"><circle cx="154" cy="46" r="28" class="seal"/><path d="M141 47 l10 10 l18 -20" class="tick"/></g>
+        </svg>
+        <figcaption><b>0. Лапа в кіберпросторі</b><span data-progress>Ще не почато</span></figcaption>
+      </figure>
+        </a></li>
+        <li><div class="route-stop">
+          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-2)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-1"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <path d="M22 112 C-6 140 60 148 120 130 C180 112 214 76 178 70" class="ring"/>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-1)" class="surface"><path d="M40 82 q60 24 122 -4 v18 q-60 28 -122 4 Z M50 126 q48 20 100 0 v12 q-48 24 -100 0 Z"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <path d="M22 112 C40 134 90 128 130 114 C170 98 196 80 178 70" class="ring"/>
+          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+        </svg>
+        <figcaption><b>1. Таємниця незмінної миски</b><span>Заплановано</span></figcaption>
+      </figure>
+        </div></li>
+        <li><div class="route-stop">
+          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-3)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-2"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-2)" class="surface"><path d="M58 62 q28 -16 40 6 q6 22 -22 24 q-30 0 -18 -30 Z M106 108 q36 -8 36 18 q-8 30 -34 16 q-20 -16 -2 -34 Z"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+        </svg>
+        <figcaption><b>2. Кіт-ворожка</b><span>Заплановано</span></figcaption>
+      </figure>
+        </div></li>
+        <li><div class="route-stop">
+          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-4)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-3"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-3)" class="surface"><path d="M44 100 q14 -20 28 0 t28 0 t28 0 t28 0 v14 q-14 -20 -28 0 t-28 0 t-28 0 t-28 0 Z"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+        </svg>
+        <figcaption><b>3. Один господар, одна рибка</b><span>Заплановано</span></figcaption>
+      </figure>
+        </div></li>
+        <li><div class="route-stop">
+          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-5)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-4"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <path d="M22 112 C-6 140 60 148 120 130 C180 112 214 76 178 70" class="ring"/>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-4)" class="surface"><circle cx="66" cy="96" r="7"/><circle cx="96" cy="70" r="7"/><circle cx="130" cy="92" r="7"/><circle cx="96" cy="126" r="7"/><circle cx="130" cy="132" r="7"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <path d="M22 112 C40 134 90 128 130 114 C170 98 196 80 178 70" class="ring"/>
+          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+        </svg>
+        <figcaption><b>4. Оглядовий майданчик</b><span>Заплановано</span></figcaption>
+      </figure>
+        </div></li>
+        <li><div class="route-stop">
+          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-1)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-5"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-5)" class="surface"><circle cx="70" cy="76" r="14"/><circle cx="126" cy="120" r="20"/><circle cx="120" cy="66" r="8"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+        </svg>
+        <figcaption><b>5. Коробка Шредінгера</b><span>Заплановано</span></figcaption>
+      </figure>
+        </div></li>
+        <li><div class="route-stop">
+          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-2)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-6"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <path d="M22 112 C-6 140 60 148 120 130 C180 112 214 76 178 70" class="ring"/>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-6)" class="surface"><path d="M40 82 q60 24 122 -4 v18 q-60 28 -122 4 Z M50 126 q48 20 100 0 v12 q-48 24 -100 0 Z"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <path d="M22 112 C40 134 90 128 130 114 C170 98 196 80 178 70" class="ring"/>
+          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+        </svg>
+        <figcaption><b>6. Паспорт пухнастого героя</b><span>Заплановано</span></figcaption>
+      </figure>
+        </div></li>
+        <li><div class="route-stop">
+          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-3)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-7"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-7)" class="surface"><path d="M58 62 q28 -16 40 6 q6 22 -22 24 q-30 0 -18 -30 Z M106 108 q36 -8 36 18 q-8 30 -34 16 q-20 -16 -2 -34 Z"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+        </svg>
+        <figcaption><b>7. Рюкзак без дна</b><span>Заплановано</span></figcaption>
+      </figure>
+        </div></li>
+        <li><div class="route-stop">
+          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-4)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-8"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-8)" class="surface"><path d="M44 100 q14 -20 28 0 t28 0 t28 0 t28 0 v14 q-14 -20 -28 0 t-28 0 t-28 0 t-28 0 Z"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+        </svg>
+        <figcaption><b>8. Ой, розбилася ваза</b><span>Заплановано</span></figcaption>
+      </figure>
+        </div></li>
+        <li><div class="route-stop">
+          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-5)">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><clipPath id="planet-clip-9"><circle cx="100" cy="100" r="68"/></clipPath></defs>
+          <path d="M22 112 C-6 140 60 148 120 130 C180 112 214 76 178 70" class="ring"/>
+          <circle cx="100" cy="100" r="68" class="globe"/>
+          <g clip-path="url(#planet-clip-9)" class="surface"><circle cx="66" cy="96" r="7"/><circle cx="96" cy="70" r="7"/><circle cx="130" cy="92" r="7"/><circle cx="96" cy="126" r="7"/><circle cx="130" cy="132" r="7"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
+          <circle cx="100" cy="100" r="68" class="rim"/>
+          <path d="M22 112 C40 134 90 128 130 114 C170 98 196 80 178 70" class="ring"/>
+          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+        </svg>
+        <figcaption><b>9. Баг-Павук</b><span>Заплановано</span></figcaption>
+      </figure>
+        </div></li>
       </ol>
-    </section>
+      <span class="route-rocket">
+        <svg class="rocket" viewBox="0 0 100 160" aria-hidden="true" focusable="false">
+          <path d="M34 120 Q50 168 66 120 Z" class="rocket-flame"/>
+          <path d="M26 86 L6 126 L32 116 Z M74 86 L94 126 L68 116 Z" class="rocket-fin"/>
+          <path d="M50 4 C80 30 82 80 70 120 H30 C18 80 20 30 50 4 Z" class="rocket-body"/>
+          <circle cx="50" cy="56" r="17" class="rocket-window"/>
+          <rect x="34" y="86" width="32" height="22" rx="4" class="rocket-mail"/>
+          <path d="M34 90 l16 11 l16 -11" class="rocket-fold"/>
+        </svg>
+      </span>
+      <p class="route-status" role="status"></p>
+    </nav>
     <section class="passport" aria-labelledby="passport-title">
       <h2 id="passport-title">Паспорт мандрівниці</h2>
-      <p class="passport-empty" data-passport-empty>Штампів ще немає. Пройди першу главу до кінця — і тут з'явиться твій перший штамп!</p>
-      <ol class="stamps" data-stamps></ol>
+      <p data-passport-note>Штампів ще немає. Пройди першу главу до кінця — і тут з'явиться твій перший штамп!</p>
+      <ol data-passport></ol>
+    </section>
+    <section class="glossary" aria-labelledby="glossary-title">
+      <h2 id="glossary-title">Словничок листоноші</h2>
+      <dl>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="22" y="10" width="56" height="80" rx="8"/><path d="M34 32h32M34 50h32M34 68h20"/></svg><dt>програма</dt><dd>Список того, що комп'ютеру треба зробити. Як рецепт: крок за кроком.</dd></div>
+        <div><svg class="parrot" data-mood="checking" viewBox="0 0 400 450" role="img" aria-label="Папуга-Компілятор перевіряє лист">
+  <ellipse cx="200" cy="428" rx="110" ry="14" class="parrot-ground"/>
+  <g class="parrot-all">
+    <path d="M160 350 L112 436 L156 420 L170 444 L214 360 Z" class="f-wing line"/>
+    <path d="M200 70 C290 70 308 160 304 250 C302 340 262 396 200 396 C138 396 98 340 96 250 C92 160 110 70 200 70 Z" class="f-body line"/>
+    <path d="M200 220 C254 220 262 300 248 344 C236 378 222 388 200 388 C178 388 164 378 152 344 C138 300 146 220 200 220 Z" class="f-belly"/>
+    <g class="parrot-crest"><path d="M190 76 C168 40 176 16 196 12 C190 34 204 48 210 72 Z M208 72 C214 36 240 24 262 34 C236 40 230 58 228 80 Z" class="f-crest line"/></g>
+    <path d="M104 214 C60 250 66 322 114 352 C140 316 142 258 128 218 Z" class="f-wing line parrot-wing-left"/>
+    <path d="M296 214 C340 250 334 322 286 352 C260 316 258 258 272 218 Z" class="f-wing line parrot-wing-right"/>
+    <g class="parrot-eye"><circle cx="158" cy="146" r="22" class="f-white line"/><circle cx="158" cy="149" r="12" class="f-line"/><circle cx="162" cy="144" r="4" class="f-white"/></g><g class="parrot-eye"><circle cx="242" cy="146" r="22" class="f-white line"/><circle cx="242" cy="149" r="12" class="f-line"/><circle cx="246" cy="144" r="4" class="f-white"/></g>
+    <path d="M200 160 C236 160 246 184 232 208 C222 228 208 244 196 250 C200 232 194 226 184 222 C164 210 164 160 200 160 Z" class="f-beak line"/>
+    <path d="M178 196 q24 14 52 6" class="stroke thin"/>
+    <path d="M168 394 v26 m-16 4 l16 -8 l16 8 M232 394 v26 m-16 4 l16 -8 l16 8" class="stroke thin"/>
+  </g>
+  <g class="parrot-glass"><path d="M296 298 l34 46" class="handle"/><circle cx="272" cy="262" r="44" class="glass line"/></g>
+</svg><dt>компілятор</dt><dd>Перевіряльник. Він читає програму перед запуском і каже, де помилка. У нас це Папуга.</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="8" y="16" width="84" height="68" rx="10"/><path d="M22 36l16 14l-16 14M46 66h26"/></svg><dt>термінал</dt><dd>Віконце, де комп'ютеру пишуть команди, а він відповідає.</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M50 10l38 20v42L50 92L12 72V30ZM12 30l38 20l38-20M50 50v42"/></svg><dt>Cargo</dt><dd>Помічник-вантажник. Одна команда — і він готує програму та запускає її.</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M50 8l12 27l30 3l-23 20l7 30l-26-16l-26 16l7-30L8 38l30-3Z"/></svg><dt>макрос</dt><dd>Коротка чарівна команда. Її видно за знаком оклику: println!</dd></div>
+      </dl>
     </section>
   </main>
   <script>
@@ -151,7 +435,25 @@
       var PREFIX = 'irzhava-sardelya.chapter.';
       var LABELS = { 'in-progress': 'У процесі', 'done': 'Пройдено' };
       var DEFAULT_LABEL = 'Ще не почато';
+      var STATES = { 'in-progress': 'progress', 'done': 'done' };
+      var TITLES = [
+        'Лапа в кіберпросторі', 'Таємниця незмінної миски', 'Кіт-ворожка', 'Один господар, одна рибка', 'Оглядовий майданчик',
+        'Коробка Шредінгера', 'Паспорт пухнастого героя', 'Рюкзак без дна', 'Ой, розбилася ваза', 'Баг-Павук'
+      ];
 
+      var route = document.querySelector('.route');
+      var rocket = route.querySelector('.route-rocket');
+      var statusLine = route.querySelector('.route-status');
+      var items = route.querySelectorAll('li');
+      var at = 'start';
+      var flying = false;
+      var timer = 0;
+      var stamps = 0;
+      var cat = document.getElementById('map-cat');
+      var greeting = document.querySelector('[data-greeting]');
+      var MOODS = { calm: 'спокійна', happy: 'радіє' };
+
+      // Мапа лише читає сховище: недоступне, відсутнє чи невідоме значення дає «Ще не почато».
       function readState(num) {
         try {
           var value = window.localStorage.getItem(PREFIX + num);
@@ -160,45 +462,122 @@
         return '';
       }
 
-      // HTML-розбір сам ставить простір імен SVG, тож xmlns не потрібен.
-      var STAMP_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
-        '<circle cx="32" cy="32" r="28" fill="#FFEBB5" stroke="#B7410E" stroke-width="3"/>' +
-        '<circle cx="32" cy="32" r="22" fill="none" stroke="#5A4A44" stroke-width="1.5" stroke-dasharray="3 3"/>' +
-        '<text x="32" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#2B2118"></text></svg>';
+      function globe(index) { return items[index].querySelector('.planet svg'); }
+      function center(index) {
+        var box = globe(index).getBoundingClientRect();
+        var own = route.getBoundingClientRect();
+        return [box.left - own.left + box.width / 2, box.top - own.top + box.height / 2];
+      }
+      function point(where) {
+        if (where === 'start') { return [route.getBoundingClientRect().width - 40, 28]; }
+        var c = center(where);
+        return [c[0] + globe(where).getBoundingClientRect().width / 2, c[1]];
+      }
+      function place() {
+        var pts = [];
+        for (var i = 0; i < items.length; i++) { pts.push(center(i).join(',')); }
+        route.querySelector('polyline').setAttribute('points', pts.join(' '));
+        var p = point(at);
+        rocket.style.transform = 'translate(' + p[0] + 'px, ' + p[1] + 'px) translate(-50%, -50%) rotate(24deg)';
+      }
 
+      function resetFlight() {
+        clearTimeout(timer);
+        flying = false;
+        at = 'start';
+        statusLine.textContent = '';
+        rocket.style.transition = 'none';
+        place();
+        void rocket.offsetWidth;
+        rocket.style.transition = '';
+      }
+
+      // HTML-розбір сам ставить простір імен SVG, тож xmlns не потрібен.
       function makeStamp(num, title) {
+        var id = 'stamp-arc-' + (++stamps);
         var li = document.createElement('li');
-        li.className = 'stamp';
-        li.innerHTML = STAMP_SVG + '<p class="stamp-text"></p>';
-        li.querySelector('text').textContent = num;
-        li.querySelector('p').textContent = 'Штамп: глава ' + num + '. ' + title;
+        li.innerHTML = '<svg class="stamp" viewBox="0 0 200 200" role="img">' +
+          '<circle cx="100" cy="100" r="94" class="stamp-paper"/>' +
+          '<circle cx="100" cy="100" r="86" class="stamp-dash"/>' +
+          '<circle cx="100" cy="100" r="52" class="stamp-ring"/>' +
+          '<path id="' + id + '" d="M32 100 a68 68 0 1 1 136 0" fill="none"/>' +
+          '<text class="stamp-arc"><textPath href="#' + id + '" startOffset="50%">КОСМІЧНА ПОШТА</textPath></text>' +
+          '<text x="100" y="122" class="stamp-number"></text>' +
+          '<path id="' + id + '-low" d="M24 100 a76 76 0 0 0 152 0" fill="none"/>' +
+          '<text class="stamp-arc"><textPath href="#' + id + '-low" startOffset="50%">★ ДОСТАВЛЕНО ★</textPath></text></svg>' +
+          '<b></b><span>Доставлено</span>';
+        li.querySelector('svg').setAttribute('aria-label', 'Штамп: планета ' + num + ', ' + title);
+        li.querySelector('.stamp-number').textContent = num;
+        li.querySelector('b').textContent = title;
+        return li;
+      }
+
+      function makeSlot(num, title) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="passport-slot" aria-hidden="true"></span><b></b><span>Ще чекає</span>';
+        li.querySelector('.passport-slot').textContent = num;
+        li.querySelector('b').textContent = title;
         return li;
       }
 
       function render() {
-        var stamps = document.querySelector('[data-stamps]');
-        var empty = document.querySelector('[data-passport-empty]');
-        var fresh = document.createDocumentFragment();
-        var count = 0;
+        var done = {};
+        var states = {};
         var links = document.querySelectorAll('a[data-chapter][href]');
         for (var i = 0; i < links.length; i++) {
           var num = links[i].getAttribute('data-chapter');
+          // Запис запланованої глави ігнорується: читаємо лише готові позначені посилання.
           if (!/^[0-9]$/.test(num)) { continue; }
-          var card = links[i].closest('.chapter');
-          var out = card && card.querySelector('[data-progress]');
           var state = readState(num);
+          states[num] = state;
+          var fig = links[i].querySelector('.planet');
+          var out = links[i].querySelector('[data-progress]');
+          if (fig) { fig.setAttribute('data-state', STATES[state] || 'open'); }
           if (out) { out.textContent = LABELS[state] || DEFAULT_LABEL; }
-          if (state === 'done') {
-            fresh.appendChild(makeStamp(num, links[i].textContent.trim()));
-            count++;
-          }
+          if (state === 'done') { done[num] = true; }
         }
-        // Щоразу замінюємо вміст, тож повторний показ не дублює штампи.
-        stamps.textContent = '';
-        stamps.appendChild(fresh);
-        empty.hidden = count > 0;
+        // Щоразу будуємо паспорт заново, тож повторний показ не дублює штампи й не повторює id.
+        var list = document.querySelector('[data-passport]');
+        var fresh = document.createDocumentFragment();
+        var count = 0;
+        for (var n = 0; n < TITLES.length; n++) {
+          if (done[n]) { fresh.appendChild(makeStamp(n, TITLES[n])); count++; } else { fresh.appendChild(makeSlot(n, TITLES[n])); }
+        }
+        list.textContent = '';
+        list.appendChild(fresh);
+        document.querySelector('[data-passport-note]').textContent = count
+          ? 'Доставлено листів: ' + count + ' з ' + TITLES.length
+          : 'Штампів ще немає. Пройди першу главу до кінця — і тут з\'явиться твій перший штамп!';
+        // Привітання залежить лише від прочитаного стану готових глав.
+        var started = false;
+        for (var k in states) { if (states[k] === 'in-progress') { started = true; } }
+        var mood = count ? 'happy' : 'calm';
+        greeting.textContent = count
+          ? 'Перший лист доставлено! Дякую, напарнице.'
+          : started ? 'Напарнице, лист чекає — повернімося до планети з прапорцем!' : 'Напарнице, торкнися планети з прапорцем — і летимо!';
+        cat.setAttribute('data-mood', mood);
+        cat.setAttribute('aria-label', 'Сарделя ' + MOODS[mood]);
+        resetFlight();
       }
 
+      // Звичайний клік (миша, дотик, Enter) спершу запускає політ; дії з модифікаторами лишаються браузеру.
+      var ready = route.querySelectorAll('a.route-stop[data-chapter]');
+      Array.prototype.forEach.call(ready, function (link) {
+        link.addEventListener('click', function (event) {
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+          event.preventDefault();
+          if (flying) { return; }
+          flying = true;
+          var num = link.getAttribute('data-chapter');
+          at = Array.prototype.indexOf.call(items, link.parentNode);
+          statusLine.textContent = 'Летимо на планету ' + num + '!';
+          place();
+          var go = function () { window.location.href = link.href; };
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); } else { timer = setTimeout(go, 900); }
+        });
+      });
+
+      if (window.ResizeObserver) { new ResizeObserver(place).observe(route); } else { window.addEventListener('resize', place); }
       // pageshow спрацьовує і за відновлення сторінки з історії браузера.
       window.addEventListener('pageshow', render);
       render();

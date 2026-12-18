@@ -24,6 +24,24 @@ const BACKDROPS: Record<Scene, string> = {
   planet: `<span class="panel-far panel-far-1" aria-hidden="true"></span><span class="panel-ground" aria-hidden="true"></span>`,
 };
 
+const blanket = `
+<svg class="panel-blanket" viewBox="0 0 300 120" aria-hidden="true">
+  <path d="M10 118 C6 60 40 22 110 22 C190 22 250 50 292 118 Z" class="blanket-body"/>
+  <path d="M60 118 C70 70 100 48 130 44 M130 118 C140 76 160 58 190 52 M200 118 C210 86 226 70 250 64" class="blanket-fold"/>
+</svg>`;
+
+export function sleepScene(): HTMLElement {
+  const root = document.createElement("div");
+  root.className = "panel panel-sleep";
+  root.innerHTML = `
+    <div class="panel-stage" data-scene="room" role="img" aria-label="Сарделя спить на дивані під ковдрою">
+      <div class="panel-backdrop">${BACKDROPS.room}</div>
+      <div class="panel-cat">${sardelyaSvg("sleepy")}</div>
+      ${blanket}
+    </div>`;
+  return root;
+}
+
 /** Комікс-кадр: репліки з'являються по черзі, на екрані лишаються дві останні. */
 export function comicPanel(beats: Beat[], onDone?: () => void): HTMLElement {
   const root = document.createElement("section");
@@ -62,7 +80,12 @@ export function comicPanel(beats: Beat[], onDone?: () => void): HTMLElement {
     next.textContent = index === beats.length - 1 ? "Готово!" : "Далі";
   }
 
-  back.addEventListener("click", () => { index = Math.max(0, index - 1); show(); });
+  back.addEventListener("click", () => {
+    index = Math.max(0, index - 1);
+    show();
+    // Вимкнена кнопка втрачає фокус, тож на першій репліці він переходить на «Далі».
+    if (back.disabled) next.focus();
+  });
   next.addEventListener("click", () => {
     if (index === beats.length - 1) { onDone?.(); return; }
     index += 1;

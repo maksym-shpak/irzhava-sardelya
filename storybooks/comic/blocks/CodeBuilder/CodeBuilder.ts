@@ -17,11 +17,11 @@ export function codeBuilder(task: Task, onSolved?: () => void, onChecked?: () =>
     <div class="builder-code" role="group" aria-label="Твоя програма"><code>fn main() {</code><ol></ol><code>}</code></div>
     <div class="builder-tray" role="group" aria-label="Рядки, з яких можна складати"></div>
     <div class="builder-actions">${button("Спочатку", "secondary")}${button("Перевірити")}</div>
-    <div class="builder-result" aria-live="polite"></div>`;
+    <div class="builder-result" aria-live="polite" tabindex="-1"></div>`;
   const [reset, check] = root.querySelectorAll<HTMLButtonElement>(".builder-actions button") as unknown as [HTMLButtonElement, HTMLButtonElement];
   const program = root.querySelector("ol")!;
   const tray = root.querySelector(".builder-tray")!;
-  const result = root.querySelector(".builder-result")!;
+  const result = root.querySelector<HTMLElement>(".builder-result")!;
   let chosen: CodeBlock[] = [];
 
   function line(block: CodeBlock, inProgram: boolean) {
@@ -29,12 +29,14 @@ export function codeBuilder(task: Task, onSolved?: () => void, onChecked?: () =>
     element.type = "button";
     element.className = "builder-line";
     element.textContent = block.code;
+    element.dataset.id = block.id;
     element.setAttribute("aria-label", `${inProgram ? "Прибрати" : "Додати"} рядок: ${block.code}`);
     element.addEventListener("click", () => {
       chosen = inProgram ? chosen.filter((other) => other !== block) : [...chosen, block];
       result.innerHTML = "";
       render();
-      (inProgram ? tray : program).querySelector("button")?.focus();
+      // Рядок перебудовано в іншому місці: фокус іде саме до нього.
+      root.querySelector<HTMLElement>(`.builder-line[data-id="${block.id}"]`)?.focus();
     });
     return element;
   }
@@ -52,6 +54,7 @@ export function codeBuilder(task: Task, onSolved?: () => void, onChecked?: () =>
       <div class="builder-judge"><div class="builder-parrot">${parrotSvg(mood)}</div>${bubble("parrot", say)}</div>
       ${screen ? `<pre class="builder-screen" role="group" aria-label="Екран">${screen.map((text, i) => `<span style="--i: ${i}">${escapeHtml(text)}</span>`).join("")}</pre>` : ""}
       <p class="builder-verdict" data-ok="${ok}">${ok ? "✓ Вірно!" : "↻ Ще не те — спробуй ще"}</p>`;
+    result.focus();
   }
 
   check.addEventListener("click", () => {
@@ -64,7 +67,13 @@ export function codeBuilder(task: Task, onSolved?: () => void, onChecked?: () =>
     verdict(ok ? "approves" : "checking", ok ? "Чудовий лист! Відправляємо." : "Помилок немає, але на екрані вийшло не те. Глянь на порядок.", screen, ok);
     if (ok) onSolved?.();
   });
-  reset.addEventListener("click", () => { chosen = []; result.innerHTML = ""; render(); });
+  reset.addEventListener("click", () => {
+    chosen = [];
+    result.innerHTML = "";
+    render();
+    // «Спочатку» і «Перевірити» стали вимкненими: фокус іде до першого рядка набору.
+    tray.querySelector<HTMLElement>("button")?.focus();
+  });
   render();
   return root;
 }

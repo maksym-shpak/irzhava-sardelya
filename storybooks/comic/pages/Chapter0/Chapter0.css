@@ -1,6 +1,6 @@
 .chapter { max-width: 680px; margin: 0 auto; padding: 16px 20px 40px; }
 .chapter [hidden] { display: none; }
-.chapter h1 { margin: 16px 0 0; font-size: 32px; line-height: 1.2; text-align: center; }
+.chapter h1 { margin: 16px 0 0; font-size: 36px; line-height: 1.2; text-align: center; }
 .chapter h2 { margin: 8px 0 16px; font-size: 22px; text-align: center; }
 .chapter-top { display: flex; align-items: center; gap: 16px; }
 .chapter-top progress { flex: 1; height: 16px; border: 2px solid var(--color-line); border-radius: 999px; overflow: hidden; background: var(--color-paper); appearance: none; }
@@ -15,4 +15,5 @@
 .chapter-card ul { display: grid; gap: 12px; padding: 0; list-style: none; font-size: 22px; font-weight: 700; }
 .chapter-done { display: grid; justify-items: center; gap: 16px; }
 .chapter-done .stamp { width: 180px; }
-.chapter-sleepy { width: 220px; }
+.chapter-sleepy { width: 100%; max-width: 480px; }
+.chapter-note { margin: 0; padding: 12px 16px; border: 3px solid var(--color-line); border-radius: 16px; background: var(--color-paper-shade); color: var(--color-ink); font-size: 18px; line-height: 1.5; text-align: center; }

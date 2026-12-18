@@ -14,7 +14,7 @@ export function guess(task: Question, onAnswer?: (right: boolean) => void): HTML
     <div class="guess-head"><div class="guess-cat"></div><p class="guess-question">${escapeHtml(task.question)}</p></div>
     ${task.code ? `<pre class="guess-code" role="group" aria-label="Програма"><code>${escapeHtml(task.code)}</code></pre>` : ""}
     <div class="guess-choices" role="group" aria-label="Твоя здогадка"></div>
-    <div class="guess-answer" aria-live="polite"></div>`;
+    <div class="guess-answer" aria-live="polite" tabindex="-1"></div>`;
   const cat = root.querySelector(".guess-cat")!;
   const choices = root.querySelector(".guess-choices")!;
   const answer = root.querySelector(".guess-answer")!;
@@ -45,6 +45,8 @@ export function guess(task: Question, onAnswer?: (right: boolean) => void): HTML
         buttons.forEach((other, i) => { other.disabled = false; delete other.dataset.chosen; other.textContent = task.choices[i]!.label; });
         buttons[0]!.focus();
       });
+      // Вибрана кнопка тепер вимкнена, тож фокус іде до пояснення.
+      (answer as HTMLElement).focus();
       onAnswer?.(right);
     });
     return element;
