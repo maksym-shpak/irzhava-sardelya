@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    "types": ["vite/client"]
+  },
+  "include": ["styles/**/*.ts", ".storybook/**/*.ts", "foundations/**/*.ts", "primitives/**/*.ts", "blocks/**/*.ts", "pages/**/*.ts"]
+}

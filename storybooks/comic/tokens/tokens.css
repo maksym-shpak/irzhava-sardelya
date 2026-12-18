@@ -1,0 +1,67 @@
+/* Єдине джерело кольорів: палітра «Зоряна карамель» космічної пошти. Група починається з
+   `@group Назва: пояснення.` і закінчується порожнім рядком: сторінка кольорів читає цей файл, тому кожне
+   оголошення пишіть в окремому рядку. */
+:root {
+  /* @group Космос: небо за всім, його дальній шар, зорі й текст прямо на небі. */
+  --color-space: #4b2a86;
+  --color-space-deep: #341a63;
+  --color-star: #fff3a8;
+  --color-on-space: #ffffff;
+
+  /* @group Папір: листи, картки й репліки, їхній текст і контур. */
+  --color-paper: #ffffff;
+  --color-paper-shade: #f0e8ff;
+  --color-ink: #2c1452;
+  --color-ink-muted: #5f4a86;
+  --color-line: #2c1452;
+
+  /* @group Дії: головна кнопка, другорядна кнопка, посилання й рамка фокуса. */
+  --color-action: #ff5fa2;
+  --color-on-action: #2c0a1c;
+  --color-action-alt: #0f766e;
+  --color-on-action-alt: #ffffff;
+  --color-link: #7a22c9;
+  --color-focus: #0098b4;
+
+  /* @group Відповіді: «вірно» й «спробуй ще». Значення завжди названо й словами. */
+  --color-ok: #0f6a3d;
+  --color-ok-bg: #cdf7dd;
+  --color-oops: #8c3a0a;
+  --color-oops-bg: #ffe4c7;
+
+  /* @group Код: екран комп'ютера й підсвічені слова. */
+  --color-code-bg: #25104a;
+  --color-code-text: #ffffff;
+  --color-code-word: #6ff0e0;
+  --color-code-string: #ffd86b;
+
+  /* @group Голоси: своє тло репліки для кожного героя. Ім'я також написано над реплікою. */
+  --color-voice-cat: #ffe0ee;
+  --color-voice-parrot: #d2faf0;
+
+  /* @group Планети: прикраса маршруту; текст лежить на папері, а не на планеті. */
+  --color-planet-1: #ff7d9c;
+  --color-planet-2: #3fe0c5;
+  --color-planet-3: #ffc94d;
+  --color-planet-4: #66c3ff;
+  --color-planet-5: #c58bff;
+
+  /* @group Сарделя: фарби лише для малюнка, не для тексту чи інтерфейсу. */
+  --color-cat-fur: #7d6a63;
+  --color-cat-stripe: #463833;
+  --color-cat-rust: #e08a3c;
+  --color-cat-white: #fffdf8;
+  --color-cat-eye: #b9cf4a;
+  --color-cat-nose: #f08fa0;
+  --color-cat-flower-pink: #ffb3cf;
+  --color-cat-flower-lavender: #c9b5ff;
+  --color-cat-bag: #3f8f86;
+  --color-cat-line: #2b1d18;
+
+  /* @group Папуга: фарби лише для малюнка; контур той самий, що в Сарделі. */
+  --color-parrot-body: #2fbf9b;
+  --color-parrot-wing: #168a86;
+  --color-parrot-belly: #d8f7c9;
+  --color-parrot-beak: #ffc233;
+  --color-parrot-crest: #ff6b5e;
+}

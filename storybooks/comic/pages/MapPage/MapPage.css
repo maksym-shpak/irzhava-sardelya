@@ -1,0 +1,6 @@
+.map { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
+.map h1 { margin: 0 0 8px; font-size: 40px; text-align: center; }
+.map-hello { display: flex; justify-content: center; align-items: center; gap: 16px; }
+.map-cat { flex: 0 0 160px; }
+.map .passport { margin-top: 32px; }
+.map .glossary { margin-top: 32px; }

@@ -1,0 +1,13 @@
+.rocket { display: block; width: 100%; height: auto; overflow: visible; }
+.rocket path, .rocket circle, .rocket rect { stroke: var(--color-line); stroke-width: 4; stroke-linejoin: round; }
+.rocket-body { fill: var(--color-paper); }
+.rocket-fin { fill: var(--color-action); }
+.rocket-window { fill: var(--color-planet-4); }
+.rocket-mail { fill: var(--color-paper-shade); }
+.rocket-fold { fill: none; }
+.rocket-flame { fill: var(--color-planet-3); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rocket-flame { animation: rocket-flame .25s ease-in-out infinite alternate; transform-origin: 50px 120px; }
+}
+@keyframes rocket-flame { to { transform: scaleY(1.3); } }

@@ -1,0 +1,8 @@
+.button { min-width: 48px; min-height: 56px; padding: 0 24px; border: 3px solid var(--color-line); border-radius: 18px;
+  box-shadow: 0 5px 0 var(--color-line); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; }
+.button[data-kind="primary"] { background: var(--color-action); color: var(--color-on-action); }
+.button[data-kind="secondary"] { background: var(--color-action-alt); color: var(--color-on-action-alt); }
+.button:hover:not(:disabled) { border-style: dashed; }
+.button:active:not(:disabled) { box-shadow: 0 1px 0 var(--color-line); transform: translateY(4px); }
+.button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.button:disabled { border-style: dashed; box-shadow: none; background: var(--color-paper-shade); color: var(--color-ink-muted); cursor: default; }

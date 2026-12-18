@@ -1,0 +1,11 @@
+.stamp { display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto; transform: rotate(-8deg); }
+.stamp-paper { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 4; }
+.stamp-dash, .stamp-ring { fill: none; stroke: var(--color-link); stroke-width: 4; }
+.stamp-dash { stroke-dasharray: 4 7; }
+.stamp-arc { fill: var(--color-link); font-size: 15px; font-weight: 800; text-anchor: middle; }
+.stamp-number { fill: var(--color-link); font-size: 64px; font-weight: 800; text-anchor: middle; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp { animation: stamp-slam .45s ease-in; }
+}
+@keyframes stamp-slam { from { transform: scale(2.2) rotate(14deg); opacity: 0; } }
