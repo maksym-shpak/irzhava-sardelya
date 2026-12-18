@@ -141,9 +141,49 @@
     .result { padding: 10px 16px; border-radius: 14px; font-weight: 700; }
     .feedback.ok .result { background: var(--color-ok-bg); color: var(--color-ok); }
     .feedback.retry .result { background: var(--color-oops-bg); color: var(--color-oops); }
+    .builder-verdict { margin: 12px 0 0; }
+    .builder-verdict.ok { background: var(--color-ok-bg); color: var(--color-ok); }
+    .builder-verdict.retry { background: var(--color-oops-bg); color: var(--color-oops); }
     .feedback .bubble { margin-bottom: 18px; }
     .terminal .line { display: block; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear; transition-delay: calc(var(--i) * .7s); }
     .terminal.shown .line { opacity: 1; visibility: visible; }
+
+    /* Нові слова: нативні картки popover, як у словничку мапи. */
+    .chapter-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 0; font-size: 20px; line-height: 1.5; text-align: center; }
+    .term { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; border: 2px dashed var(--color-link); border-radius: 14px;
+      background: var(--color-paper); color: var(--color-link); font: inherit; font-weight: 700; cursor: pointer; }
+    .term > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-link); color: var(--color-paper); font-size: 16px; line-height: 1; }
+    .term:focus-visible, .term-close:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .term-card { width: min(360px, 90vw); padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); text-align: center; line-height: 1.5; }
+    .term-card:popover-open { display: grid; justify-items: center; gap: 12px; }
+    .term-card::backdrop { background: var(--color-space-deep); opacity: .7; }
+    .term-card b { font-size: 26px; line-height: 1.2; }
+    .term-card .parrot { width: 120px; }
+    .term-icon { width: 96px; height: 96px; fill: var(--color-paper-shade); stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+    .term-close { min-height: 48px; padding: 0 24px; border: 3px solid var(--color-line); border-radius: 16px; background: var(--color-action); color: var(--color-on-action); font: inherit; font-weight: 700; cursor: pointer; }
+
+    /* Склади лист: рядок належить лише програмі або набору. */
+    .builder { max-width: 640px; margin: 0 auto; padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); }
+    .builder-goal { margin: 0 0 12px; font-weight: 700; max-width: 70ch; }
+    .builder-code { margin: 0 0 16px; padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text); font-size: 18px; line-height: 1.5; }
+    .builder-code ol { display: grid; gap: 12px; margin: 12px 0; padding-left: 36px; }
+    .builder-empty { padding: 10px; border: 2px dashed var(--color-code-word); border-radius: 12px; }
+    .builder-tray { display: flex; flex-wrap: wrap; gap: 12px; min-height: 56px; margin: 0 0 16px; }
+    .builder-line { min-height: 48px; max-width: 100%; padding: 8px 14px; border: 3px solid var(--color-line); border-radius: 14px; box-shadow: 0 4px 0 var(--color-line);
+      background: var(--color-paper-shade); color: var(--color-ink); font: 18px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+    .builder-code .builder-line { box-shadow: none; }
+    .builder-line:hover { border-style: dashed; }
+    .builder-line:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .builder-actions { display: flex; justify-content: space-between; gap: 12px; }
+    .builder-result:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: 8px; }
+    .builder-result { margin-top: 20px; }
+    .builder-judge { display: flex; align-items: center; gap: 16px; }
+    .builder-parrot { flex: 0 0 120px; }
+    .builder-judge .bubble { margin: 0; }
+    .builder-judge .bubble::after { display: none; }
+    .builder-result .out-label { margin-top: 16px; }
+    .builder-result .terminal { margin-bottom: 0; }
+    .builder-result p.builder-note { margin: 12px 0 0; max-width: 70ch; }
 
     /* Повторення і фінал */
     .card ul { display: grid; gap: 12px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 22px; font-weight: 700; text-align: center; }
@@ -381,6 +421,7 @@
           </button>
           <div class="letter-sheet" tabindex="-1" hidden><p>Дорога Сарделе! Наш комп'ютер мовчить. Напиши йому лист, щоб він привітався!</p><p class="letter-sign">— від планети 0</p></div>
         </div>
+        <p class="chapter-words" data-words="program"></p>
       </section>
 
       <!-- 3. Здогадка про екран -->
@@ -402,12 +443,12 @@
           </div>
           <div class="feedback" role="status" tabindex="-1" hidden>
             <p class="result"><span aria-hidden="true" data-icon></span> <span data-text></span></p>
-            <p data-explain="a" hidden>Це типова помилка: здається, що другий рядок затирає перший. Але кожен <code>println!</code> додає повідомлення на окремому рядку, тож привітання лишається.</p>
-            <p data-explain="b" hidden>Саме так! Комп'ютер виконує інструкції по черзі: спершу привітання, потім «Мяу!».</p>
-            <p data-explain="c" hidden>Це типова помилка: здається, що комп'ютер читає з кінця. У цьому прикладі він починає з першої інструкції й переходить до наступної.</p>
+            <p data-explain="a" hidden>Здається, що другий рядок затирає перший. Але кожен <code>println!</code> пише з нового рядка, тож привітання лишається.</p>
+            <p data-explain="b" hidden>Комп'ютер іде по цих рядках зверху вниз, один за одним.</p>
+            <p data-explain="c" hidden>Здається, що комп'ютер читає з кінця. Але тут він починає з першого рядка.</p>
             <p class="out-label">Що показав екран</p>
             <pre class="terminal" role="group" aria-label="Екран"><span class="line" style="--i:0">Привіт, Сарделю!</span><span class="line" style="--i:1">Мяу!</span></pre>
-            <p>Виконання програми починається з <code>fn main</code>. А <code>println!</code> показує повідомлення й переходить на новий рядок.</p>
+            <p><code>fn main</code> — звідси програма починається. <code>println!</code> — показує напис на екрані.</p>
             <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
           </div>
         </div>
@@ -426,6 +467,7 @@
           </div>
           <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
         </div>
+        <p class="chapter-words" data-words="compiler"></p>
       </section>
 
       <!-- 5. Здогадка про Папугу -->
@@ -441,39 +483,41 @@
     printn!("Мяу!");
 }</code></pre>
           <div class="choices" role="group" aria-labelledby="h-b">
-            <button type="button" class="choice" data-answer="a">Запустить програму й зупиниться на помилці</button>
-            <button type="button" class="choice" data-answer="b">Не пропустить програму й підкаже</button>
-            <button type="button" class="choice" data-answer="c">Тихо виправить помилку сам</button>
+            <button type="button" class="choice" data-answer="a">Покаже перший рядок і зупиниться</button>
+            <button type="button" class="choice" data-answer="b">Не пропустить увесь лист і покаже помилку</button>
+            <button type="button" class="choice" data-answer="c">Сам тихенько виправить</button>
           </div>
           <div class="feedback" role="status" tabindex="-1" hidden>
             <p class="result"><span aria-hidden="true" data-icon></span> <span data-text></span></p>
-            <p data-explain="a" hidden>Це типова помилка: здається, що помилку помітять під час роботи. Але перевірка відбувається до запуску, тож навіть перше привітання не з'явилося.</p>
-            <p data-explain="b" hidden>Саме так! Компілятор виявив невідомий макрос і повідомив про помилку, а програма не запустилася.</p>
-            <p data-explain="c" hidden>Це типова помилка: здається, що компілятор сам виправляє. Він лише вказує на проблему, а виправлення треба внести в програму.</p>
+            <p data-explain="a" hidden>Здається, що помилку помітять під час роботи. Але Папуга перевіряє весь лист ще до запуску.</p>
+            <p data-explain="b" hidden>У другому рядку бракує літери l: <code>printn!</code> замість <code>println!</code>. Такої команди Папуга не знає.</p>
+            <p data-explain="c" hidden>Здається, що комп'ютер і сам здогадається. Але Папуга лише показує помилку, а виправляєш ти.</p>
             <p class="out-label">Що показав компілятор</p>
-            <pre class="terminal" role="group" aria-label="Повідомлення компілятора"><span class="line" style="--i:0">error: cannot find macro `printn` in this scope</span><span class="line" style="--i:1"> --&gt; src/main.rs:3:5</span><span class="line" style="--i:2">error: could not compile `lyst` (bin "lyst") due to 1 previous error</span></pre>
-            <p>Програма не запустилася, тому її власних рядків на екрані немає.</p>
+            <pre class="terminal" role="group" aria-label="Повідомлення компілятора"><span class="line" style="--i:0">error: cannot find macro `printn` in this scope</span><span class="line" style="--i:1"> --&gt; src/main.rs:3:5</span></pre>
+            <p>Так пише справжній компілятор: англійською. «cannot find macro» означає «не знаходжу такої команди», а 3:5 — це третій рядок. Через помилку програма не запускається, тож жодного її повідомлення на екрані немає — навіть «Привіт, Сарделю!».</p>
             <div class="bubble" data-speaker="parrot"><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Дозвольте порадити, напарнице: для нового рядка тут потрібен <code>println!</code>.</p></div>
             <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
           </div>
         </div>
+        <p class="chapter-words" data-words="macro"></p>
       </section>
 
-      <!-- 6. Як запустити -->
-      <section data-step hidden aria-labelledby="h-run">
-        <h2 id="h-run" tabindex="-1">Як запустити програму?</h2>
-        <div class="card">
-          <div class="guess-head">
-            <div class="guess-cat" data-cat></div>
-            <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Я виправила лист, напарнице! Тепер програма готова. Але як її запустити?</p></div>
+      <!-- 6. Склади лист -->
+      <section data-step data-gate="builder" hidden aria-labelledby="h-run">
+        <h2 id="h-run" tabindex="-1">Тепер ти: склади лист</h2>
+        <div class="builder">
+          <p class="builder-goal">Склади лист без помилок: спершу «Привіт, Сарделю!», потім «Мяу!».</p>
+          <div class="builder-code" role="group" aria-label="Твоя програма"><code>fn main() {</code><ol></ol><code>}</code></div>
+          <div class="builder-tray" role="group" aria-label="Рядки, з яких можна складати"></div>
+          <div class="builder-actions">
+            <button type="button" class="button" data-kind="secondary" data-reset>Спочатку</button>
+            <button type="button" class="button" data-kind="primary" data-check>Перевірити</button>
           </div>
-          <p>Тут допоможе Cargo. Він схожий на вантажника: бере готову програму й везе її на запуск.</p>
+          <div class="builder-result" role="status" tabindex="-1" hidden></div>
         </div>
-      </section>
-
       <!-- 7. Запускаємо -->
       <section data-step data-gate="guess" data-ex="c" data-correct="b" hidden aria-labelledby="h-c">
-        <h2 id="h-c" tabindex="-1">Здогадка В: яку команду набрати?</h2>
+        <h2 id="h-c" tabindex="-1">Запускаємо!</h2>
         <div class="guess">
           <div class="guess-head">
             <div class="guess-cat" data-cat></div>
@@ -490,15 +534,16 @@
           </div>
           <div class="feedback" role="status" tabindex="-1" hidden>
             <p class="result"><span aria-hidden="true" data-icon></span> <span data-text></span></p>
-            <p data-explain="a" hidden>Це типова помилка: здається, що це команда. Але цей виклик лише показує рядок усередині програми.</p>
-            <p data-explain="b" hidden>Саме так! Команда <code>cargo run</code> готує програму й запускає її.</p>
-            <p data-explain="c" hidden>Це типова помилка: здається, що це команда. Але <code>fn main</code> — початок опису головної функції програми, а команду запуску вводять у терміналі.</p>
+            <p data-explain="a" hidden>Це рядок усередині програми: він показує напис, але нічого не запускає.</p>
+            <p data-explain="b" hidden><code>cargo run</code> готує програму й запускає її. Дорогою він сам кличе Папугу на перевірку.</p>
+            <p data-explain="c" hidden>Це початок головної частини програми, а не команда запуску.</p>
             <p class="out-label">Що показав термінал</p>
-            <pre class="terminal" role="group" aria-label="Термінал"><span class="line" style="--i:0">$ cargo run</span><span class="line" style="--i:1">   Compiling lyst v0.1.0</span><span class="line" style="--i:2">    Running `target/debug/lyst`</span><span class="line" style="--i:3">Привіт, Сарделю!</span><span class="line" style="--i:4">Мяу!</span></pre>
-            <p>Команда <code>cargo run</code> сама кличе компілятор, щоб зібрати програму. Службові рядки збірки тут скорочено.</p>
+            <pre class="terminal" role="group" aria-label="Термінал"><span class="line" style="--i:0">$ cargo run</span><span class="line" style="--i:1">Привіт, Сарделю!</span><span class="line" style="--i:2">Мяу!</span></pre>
+            <p>Службові рядки, які Cargo пише під час роботи, тут пропущено.</p>
             <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
           </div>
         </div>
+        <p class="chapter-words" data-words="terminal cargo"></p>
       </section>
 
       <!-- 8. Що ми дізналися -->
@@ -562,6 +607,7 @@
         comic: 'Дочитай репліки й натисни «Готово!».',
         letter: 'Відкрий лист, щоб іти далі.',
         guess: 'Спершу зроби здогадку — тоді відкриється відповідь.',
+        builder: 'Склади лист і натисни «Перевірити»: Папуга подивиться.',
         complete: 'Заверши главу кнопкою «Завершити главу».'
       };
 
@@ -688,6 +734,193 @@
           ready[steps.indexOf(sec)] = true;
           paintNav();
         });
+      })();
+
+      // Слова словничка: ті самі значення й малюнки, що в словничку мапи.
+      function icon(paths) { return '<svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + paths + '</svg>'; }
+      var TERMS = {
+        program: { word: 'програма', text: 'Список того, що комп\'ютеру треба зробити. Як рецепт: крок за кроком.', picture: icon('<rect x="22" y="10" width="56" height="80" rx="8"/><path d="M34 32h32M34 50h32M34 68h20"/>') },
+        compiler: { word: 'компілятор', text: 'Перевіряльник. Він читає програму перед запуском і каже, де помилка. У нас це Папуга.', picture: '' },
+        terminal: { word: 'термінал', text: 'Віконце, де комп\'ютеру пишуть команди, а він відповідає.', picture: icon('<rect x="8" y="16" width="84" height="68" rx="10"/><path d="M22 36l16 14l-16 14M46 66h26"/>') },
+        cargo: { word: 'Cargo', text: 'Помічник-вантажник. Одна команда — і він готує програму та запускає її.', picture: icon('<path d="M50 10l38 20v42L50 92L12 72V30ZM12 30l38 20l38-20M50 50v42"/>') },
+        macro: { word: 'макрос', text: 'Коротка чарівна команда. Її видно за знаком оклику: println!', picture: icon('<path d="M50 8l12 27l30 3l-23 20l7 30l-26-16l-26 16l7-30L8 38l30-3Z"/>') }
+      };
+
+      // Картка — нативний popover: Esc і «Зрозуміло» закривають її, а фокус повертається до слова. Крок і вправа лишаються як були.
+      function wordCard(id) {
+        var t = TERMS[id];
+        var open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'term';
+        open.setAttribute('popovertarget', 'term-' + id);
+        open.appendChild(document.createTextNode(t.word));
+        var mark = document.createElement('span');
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = '?';
+        open.appendChild(mark);
+        var card = document.createElement('span');
+        card.id = 'term-' + id;
+        card.className = 'term-card';
+        card.setAttribute('popover', '');
+        card.setAttribute('role', 'dialog');
+        card.setAttribute('aria-label', 'Словничок: ' + t.word);
+        card.innerHTML = '<span class="term-picture"></span><b></b><span class="term-text"></span>';
+        $('b', card).textContent = t.word;
+        $('.term-text', card).textContent = t.text;
+        var picture = $('.term-picture', card);
+        if (id === 'compiler') {
+          var parrot = copy('tpl-parrot');
+          mood(parrot, 'checking', PARROT_MOODS, 'Папуга-Компілятор');
+          picture.replaceWith(parrot);
+        } else { picture.innerHTML = t.picture; }
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'term-close';
+        close.setAttribute('popovertarget', 'term-' + id);
+        close.setAttribute('popovertargetaction', 'hide');
+        close.textContent = 'Зрозуміло';
+        card.appendChild(close);
+        card.addEventListener('toggle', function (e) {
+          if (e.newState !== 'closed') { return; }
+          var active = document.activeElement;
+          if (!active || active === document.body || card.contains(active)) { open.focus({ preventScroll: true }); }
+        });
+        return [open, card];
+      }
+      all('[data-words]').forEach(function (host) {
+        host.appendChild(document.createTextNode('Нові слова: '));
+        host.getAttribute('data-words').split(' ').forEach(function (id) {
+          wordCard(id).forEach(function (node) { host.appendChild(node); });
+        });
+      });
+
+      // Склади лист: кожен рядок лежить або в наборі, або в програмі. Перевірка лише зображена на підготовлених прикладах.
+      (function () {
+        var sec = $('[data-gate="builder"]');
+        var program = $('ol', sec);
+        var tray = $('.builder-tray', sec);
+        var result = $('.builder-result', sec);
+        var reset = $('[data-reset]', sec);
+        var check = $('[data-check]', sec);
+        var BLOCKS = [
+          { id: 'meow', code: 'println!("Мяу!");', output: 'Мяу!' },
+          { id: 'typo', code: 'printn!("Мяу!");', error: true },
+          { id: 'hello', code: 'println!("Привіт, Сарделю!");', output: 'Привіт, Сарделю!' }
+        ];
+        var EXPECTED = ['Привіт, Сарделю!', 'Мяу!'];
+        var chosen = [];
+
+        function line(block, inProgram) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'builder-line';
+          b.textContent = block.code;
+          b.setAttribute('data-id', block.id);
+          b.setAttribute('aria-label', (inProgram ? 'Прибрати' : 'Додати') + ' рядок: ' + block.code);
+          b.addEventListener('click', function () {
+            chosen = inProgram ? chosen.filter(function (o) { return o !== block; }) : chosen.concat([block]);
+            clearResult();
+            render();
+            // Рядок перебудовано в іншому місці: фокус іде саме до нього.
+            var moved = $('.builder-line[data-id="' + block.id + '"]', sec);
+            if (moved) { moved.focus(); }
+          });
+          return b;
+        }
+        function clearResult() { result.hidden = true; result.replaceChildren(); }
+        function render() {
+          program.replaceChildren();
+          if (!chosen.length) {
+            var empty = document.createElement('li');
+            empty.className = 'builder-empty';
+            empty.textContent = 'Торкнися рядка внизу';
+            program.appendChild(empty);
+          }
+          chosen.forEach(function (block) {
+            var li = document.createElement('li');
+            li.appendChild(line(block, true));
+            program.appendChild(li);
+          });
+          tray.replaceChildren();
+          BLOCKS.filter(function (b) { return chosen.indexOf(b) < 0; }).forEach(function (b) { tray.appendChild(line(b, false)); });
+          check.disabled = !chosen.length;
+          reset.disabled = !chosen.length;
+        }
+        function screen(label, lines) {
+          var p = document.createElement('p');
+          p.className = 'out-label';
+          p.textContent = label;
+          var pre = document.createElement('pre');
+          pre.className = 'terminal';
+          pre.setAttribute('role', 'group');
+          pre.setAttribute('aria-label', label);
+          lines.forEach(function (text, i) {
+            var span = document.createElement('span');
+            span.className = 'line';
+            span.style.setProperty('--i', i);
+            span.textContent = text;
+            pre.appendChild(span);
+          });
+          return [p, pre];
+        }
+        function verdict(parrotMood, say, ok, extra) {
+          var judge = document.createElement('div');
+          judge.className = 'builder-judge';
+          var holder = document.createElement('div');
+          holder.className = 'builder-parrot';
+          var parrot = copy('tpl-parrot');
+          mood(parrot, parrotMood, PARROT_MOODS, 'Папуга-Компілятор');
+          holder.appendChild(parrot);
+          var bubble = document.createElement('div');
+          bubble.className = 'bubble';
+          bubble.setAttribute('data-speaker', 'parrot');
+          bubble.innerHTML = '<b class="bubble-name">Папуга-Компілятор</b><p></p>';
+          $('p', bubble).textContent = say;
+          judge.appendChild(holder);
+          judge.appendChild(bubble);
+          var res = document.createElement('p');
+          res.className = 'result builder-verdict ' + (ok ? 'ok' : 'retry');
+          res.textContent = ok ? '✓ Вірно!' : '↻ Ще не те — спробуй ще';
+          result.replaceChildren(judge);
+          extra.forEach(function (node) { result.appendChild(node); });
+          result.appendChild(res);
+          result.hidden = false;
+          var term = $('.terminal', result);
+          if (term) { void term.offsetWidth; term.classList.add('shown'); }
+          result.focus();
+        }
+
+        check.addEventListener('click', function () {
+          if (!chosen.length) { return; }
+          // Будь-яка перевірка рахується спробою: правильність не обов'язкова, щоб іти далі.
+          ready[steps.indexOf(sec)] = true;
+          paintNav();
+          var at = -1;
+          chosen.forEach(function (b, i) { if (at < 0 && b.error) { at = i; } });
+          if (at >= 0) {
+            // Діагностика компілятора окремо від поради Папуги; програма не запускається, тож її рядків немає.
+            var note = document.createElement('p');
+            note.className = 'builder-note';
+            note.textContent = 'Так пише компілятор: англійською. Програма не запустилася, тому її власних рядків на екрані немає.';
+            var diag = screen('Що показав компілятор', ['error: cannot find macro `printn` in this scope', ' --> src/main.rs:' + (at + 2) + ':5']);
+            verdict('checking', 'Стоп! Я не знаю команди «printn!». Для нового рядка тут потрібна «println!».', false, diag.concat([note]));
+            return;
+          }
+          var out = chosen.map(function (b) { return b.output; });
+          var ok = out.length === EXPECTED.length && out.every(function (t, i) { return t === EXPECTED[i]; });
+          verdict(ok ? 'approves' : 'checking',
+            ok ? 'Чудовий лист! Відправляємо.' : 'Помилок немає, але на екрані вийшло не те. Глянь на порядок.',
+            ok, screen('Що показав екран', out));
+        });
+        reset.addEventListener('click', function () {
+          chosen = [];
+          clearResult();
+          render();
+          // «Спочатку» і «Перевірити» стали вимкненими: фокус іде до першого рядка набору.
+          var first = $('button', tray);
+          if (first) { first.focus(); }
+        });
+        render();
       })();
 
       // Фінальна сцена: кімната, диван, сонна Сарделя й ковдра.
