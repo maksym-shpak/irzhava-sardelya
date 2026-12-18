@@ -39,6 +39,7 @@
 - [Навчальна програма](product/curriculum.md)
 - [Педагогіка](product/pedagogy.md)
 - [Стиль коміксу](product/style.md)
+- [Ліцензії та повторне використання](product/licensing.md)
 - [Огляд потоку](architecture/overview.md)
 - [ADR-0001: Самодостатній HTML на главу](architecture/decisions/0001-self-contained-html.md)
 - [ADR-0002: GitHub Pages з гілки main](architecture/decisions/0002-github-pages.md)
