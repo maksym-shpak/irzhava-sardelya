@@ -30,7 +30,6 @@ const blanket = `
   <path d="M60 118 C70 70 100 48 130 44 M130 118 C140 76 160 58 190 52 M200 118 C210 86 226 70 250 64" class="blanket-fold"/>
 </svg>`;
 
-/** Нерухомий кадр фіналу: Сарделя спить на дивані під ковдрою. */
 export function sleepScene(): HTMLElement {
   const root = document.createElement("div");
   root.className = "panel panel-sleep";
