@@ -1,0 +1,65 @@
+.sardelya { display: block; width: 100%; height: auto; overflow: visible; }
+
+.sardelya .f-fur { fill: var(--color-cat-fur); }
+.sardelya .f-rust { fill: var(--color-cat-rust); }
+.sardelya .f-white { fill: var(--color-cat-white); }
+.sardelya .f-eye { fill: var(--color-cat-eye); }
+.sardelya .f-nose { fill: var(--color-cat-nose); }
+.sardelya .f-pink { fill: var(--color-cat-flower-pink); }
+.sardelya .f-lavender { fill: var(--color-cat-flower-lavender); }
+.sardelya .f-bag { fill: var(--color-cat-bag); }
+.sardelya .f-line { fill: var(--color-cat-line); }
+.sardelya .f-star { fill: var(--color-star); }
+.sardelya .blush { fill: var(--color-cat-nose); opacity: .55; }
+.sardelya-ground { fill: var(--color-space-deep); opacity: .5; }
+
+.sardelya .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+.sardelya .line-thin { stroke: var(--color-cat-line); stroke-width: 2.5; }
+.sardelya .outline { fill: none; stroke: var(--color-cat-line); stroke-width: 5; }
+.sardelya .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; }
+.sardelya .thin { stroke-width: 4; }
+.sardelya .whisker { stroke-width: 2.5; }
+.sardelya .stripes { fill: none; stroke: var(--color-cat-stripe); stroke-width: 12; stroke-linecap: round; }
+.sardelya .strap { fill: none; stroke: var(--color-cat-bag); stroke-width: 11; stroke-linecap: round; }
+
+.sardelya .tail-line, .sardelya .tail-fur, .sardelya .tail-rings { fill: none; stroke-linecap: round; }
+.sardelya .tail-line { stroke: var(--color-cat-line); stroke-width: 46; }
+.sardelya .tail-fur { stroke: var(--color-cat-fur); stroke-width: 36; }
+.sardelya .tail-rings { stroke: var(--color-cat-stripe); stroke-width: 36; stroke-linecap: butt; stroke-dasharray: 16 26; }
+
+.sardelya[data-mood="worried"] .sardelya-ear-left .sardelya-ear-flap,
+.sardelya[data-mood="worried"] .sardelya-ear-right .sardelya-ear-flap { transform: rotate(-34deg); transform-origin: 128px 110px; }
+.sardelya[data-mood="surprised"] .sardelya-all { transform: translate(-10px, -14px) rotate(-4deg); transform-origin: 200px 420px; }
+.sardelya[data-mood="sleepy"] .sardelya-head { transform: translateY(12px) rotate(7deg); transform-origin: 200px 270px; }
+
+.sardelya-zzz { fill: var(--color-star); font: 700 34px system-ui, sans-serif; }
+
+.sardelya-button { display: block; width: 100%; padding: 0; border: 0; border-radius: 24px; background: none; cursor: pointer; }
+.sardelya-button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* Життя: дихання, кліпання, хвіст і вухо. Змісту рух не несе, тому все це вимикається, коли читачка просить
+   менше руху. */
+@media (prefers-reduced-motion: no-preference) {
+  .sardelya-body, .sardelya-bag { animation: sardelya-breathe 3.4s ease-in-out infinite; transform-origin: 200px 424px; }
+  .sardelya-eye { animation: sardelya-blink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+  .sardelya-tail { animation: sardelya-sway 2.8s ease-in-out infinite alternate; transform-origin: 278px 390px; }
+  .sardelya[data-mood="happy"] .sardelya-tail { animation-duration: .9s; }
+  .sardelya[data-mood="sleepy"] .sardelya-tail { animation: none; }
+  .sardelya[data-mood="sleepy"] .sardelya-body { animation-duration: 5s; }
+  .sardelya-ear-left { animation: sardelya-twitch 6s infinite; transform-origin: 128px 110px; }
+  .sardelya-zzz text { animation: sardelya-float 2.4s ease-in-out infinite alternate; }
+  .sardelya-zzz text:nth-child(2) { animation-delay: .4s; }
+  .sardelya-zzz text:nth-child(3) { animation-delay: .8s; }
+  .sardelya-button.hop .sardelya { animation: sardelya-hop .6s ease-out; transform-origin: 50% 95%; }
+}
+
+@keyframes sardelya-breathe { 50% { transform: scale(1.015, .985); } }
+@keyframes sardelya-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes sardelya-sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes sardelya-twitch { 0%, 88%, 96%, 100% { transform: rotate(0); } 92% { transform: rotate(-8deg); } }
+@keyframes sardelya-float { to { transform: translateY(-9px); opacity: .5; } }
+@keyframes sardelya-hop {
+  20% { transform: scale(1.08, .9); }
+  55% { transform: translateY(-12%) scale(.95, 1.06); }
+  80% { transform: scale(1.04, .96); }
+}

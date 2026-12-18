@@ -1,0 +1,36 @@
+.parrot { display: block; width: 100%; height: auto; overflow: visible; }
+.parrot .f-body { fill: var(--color-parrot-body); }
+.parrot .f-wing { fill: var(--color-parrot-wing); }
+.parrot .f-belly { fill: var(--color-parrot-belly); }
+.parrot .f-beak { fill: var(--color-parrot-beak); }
+.parrot .f-crest { fill: var(--color-parrot-crest); }
+.parrot .f-white { fill: var(--color-cat-white); }
+.parrot .f-line { fill: var(--color-cat-line); }
+.parrot .f-ok { fill: var(--color-ok-bg); }
+.parrot .f-oops { fill: var(--color-oops-bg); }
+.parrot-ground { fill: var(--color-space-deep); opacity: .5; }
+.parrot .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+.parrot .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.parrot .thin { stroke-width: 4; }
+.parrot .glass { fill: var(--color-paper); fill-opacity: .35; }
+.parrot .handle { stroke: var(--color-cat-line); stroke-width: 16; stroke-linecap: round; }
+.parrot .mark-ok, .parrot .mark-oops { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.parrot .mark-ok { stroke: var(--color-ok); }
+.parrot .mark-oops { stroke: var(--color-oops); }
+
+.parrot[data-mood="stops"] .parrot-wing-right { transform: rotate(-105deg); transform-origin: 280px 228px; }
+.parrot[data-mood="approves"] .parrot-wing-left { transform: rotate(60deg); transform-origin: 122px 228px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .parrot-all { animation: parrot-bob 3s ease-in-out infinite; transform-origin: 200px 424px; }
+  .parrot-eye { animation: parrot-blink 5.2s infinite; transform-box: fill-box; transform-origin: center; }
+  .parrot-crest { animation: parrot-crest 2.4s ease-in-out infinite alternate; transform-origin: 205px 78px; }
+  .parrot-glass { animation: parrot-scan 2.6s ease-in-out infinite alternate; }
+  .parrot-badge { animation: parrot-pop .5s ease-out; transform-origin: 330px 110px; }
+}
+
+@keyframes parrot-bob { 50% { transform: scale(.985, 1.015); } }
+@keyframes parrot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes parrot-crest { to { transform: rotate(8deg); } }
+@keyframes parrot-scan { from { transform: translate(8px, 8px); } to { transform: translate(-90px, -22px); } }
+@keyframes parrot-pop { from { transform: scale(0); } 70% { transform: scale(1.2); } }

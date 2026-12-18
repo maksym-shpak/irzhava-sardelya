@@ -1,0 +1,3 @@
+// Спільні стилі в порядку каскаду.
+import "../tokens/tokens.css";
+import "./base.css";

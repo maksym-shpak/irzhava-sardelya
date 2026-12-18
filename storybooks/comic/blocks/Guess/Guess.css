@@ -1,0 +1,20 @@
+.guess { max-width: 640px; margin: 0 auto; padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); }
+.guess-head { display: flex; align-items: center; gap: 16px; }
+.guess-cat { flex: 0 0 120px; }
+.guess-question { margin: 0; font-size: 22px; font-weight: 700; }
+.guess-code, .guess-screen { padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text); font-size: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.guess-screen { display: grid; margin: 8px 0; color: var(--color-code-string); }
+.guess-choices { display: grid; gap: 12px; margin-top: 16px; }
+.guess-choice { min-height: 56px; padding: 8px 16px; border: 3px solid var(--color-line); border-radius: 18px; background: var(--color-paper-shade); color: var(--color-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.guess-choice:hover:not(:disabled) { border-style: dashed; }
+.guess-choice:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.guess-choice:disabled { border-style: dashed; color: var(--color-ink-muted); cursor: default; }
+.guess-choice[data-chosen] { border-style: solid; border-width: 5px; color: var(--color-ink); }
+.guess-verdict { padding: 10px 16px; border-radius: 14px; font-weight: 700; }
+.guess-verdict[data-ok="true"] { background: var(--color-ok-bg); color: var(--color-ok); }
+.guess-verdict[data-ok="false"] { background: var(--color-oops-bg); color: var(--color-oops); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .guess-screen span { animation: guess-type .3s ease-out both; animation-delay: calc(var(--i) * .5s); }
+}
+@keyframes guess-type { from { transform: translateX(-16px); opacity: 0; } }

@@ -1,0 +1,24 @@
+.letter { max-width: 340px; color: var(--color-ink); }
+.letter [hidden] { display: none; }
+.letter-envelope { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 100%;
+  aspect-ratio: 3 / 2; padding: 20px; overflow: hidden; border: 4px solid var(--color-line); border-radius: 16px;
+  background: var(--color-paper); color: inherit; font: inherit; cursor: pointer; }
+/* Кант авіапошти по краю конверта. */
+.letter-envelope::before { content: ""; position: absolute; inset: 0; border: 10px solid transparent;
+  border-image: repeating-linear-gradient(45deg, var(--color-action) 0 12px, var(--color-paper) 12px 22px, var(--color-action-alt) 22px 34px, var(--color-paper) 34px 44px) 10; }
+.letter-envelope:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.letter-flap { position: absolute; top: 0; left: 0; width: 100%; height: 52%; background: var(--color-paper-shade);
+  clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.letter-wax { position: absolute; top: 40%; display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid var(--color-line);
+  border-radius: 50%; background: var(--color-action); color: var(--color-on-action); font-size: 24px; }
+.letter-from { font-weight: 700; }
+.letter-hint { color: var(--color-ink-muted); font-size: 16px; }
+.letter-sign { text-align: right; font-weight: 700; }
+.letter-sheet { padding: 1px 24px; border: 4px solid var(--color-line); border-radius: 8px; background: var(--color-paper); font-size: 20px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter-wax { animation: letter-beat 1.6s ease-in-out infinite; }
+  .letter-sheet { animation: letter-rise .45s ease-out; }
+}
+@keyframes letter-beat { 50% { transform: scale(1.12); } }
+@keyframes letter-rise { from { transform: translateY(32px) scaleY(.6); opacity: 0; } }

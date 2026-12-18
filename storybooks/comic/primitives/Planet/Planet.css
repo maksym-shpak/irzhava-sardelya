@@ -1,0 +1,22 @@
+.planet { margin: 0; text-align: center; }
+.planet svg { display: block; width: 100%; max-width: 200px; margin: 0 auto; overflow: visible; }
+.planet .globe { fill: var(--planet); }
+.planet .surface { fill: var(--color-ink); fill-opacity: .18; }
+.planet .shade { fill-opacity: .2; }
+.planet .rim { fill: none; stroke: var(--color-line); stroke-width: 5; }
+.planet .ring { fill: none; stroke: var(--color-star); stroke-width: 7; stroke-linecap: round; }
+.planet .pole { stroke: var(--color-on-space); stroke-width: 5; stroke-linecap: round; }
+.planet .cloth { fill: var(--color-action); stroke: var(--color-line); stroke-width: 4; stroke-linejoin: round; }
+.planet .seal { fill: var(--color-ok-bg); stroke: var(--color-line); stroke-width: 5; }
+.planet .tick { fill: none; stroke: var(--color-ok); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.planet .lock rect { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 5; }
+.planet .shackle { fill: none; stroke: var(--color-paper); stroke-width: 8; }
+.planet[data-state="planned"] .rim { stroke: var(--color-on-space); stroke-dasharray: 12 10; }
+.planet[data-state="planned"] .globe, .planet[data-state="planned"] .surface, .planet[data-state="planned"] .ring { opacity: .45; }
+.planet figcaption { display: grid; justify-items: center; gap: 4px; margin-top: 8px; }
+.planet figcaption span { padding: 0 12px; border-radius: 999px; background: var(--color-paper); color: var(--color-ink); font-size: 16px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .planet[data-state="open"] svg { animation: planet-float 3s ease-in-out infinite alternate; }
+}
+@keyframes planet-float { to { transform: translateY(-8px); } }

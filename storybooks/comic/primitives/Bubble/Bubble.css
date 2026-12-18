@@ -1,0 +1,10 @@
+.bubble { position: relative; max-width: 34em; margin-bottom: 18px; padding: 12px 20px; border: 3px solid var(--color-line);
+  border-radius: 24px; color: var(--color-ink); font-size: 20px; text-align: left; }
+.bubble p { margin: 0; }
+.bubble-name { display: block; font-size: 16px; }
+.bubble[data-speaker="cat"] { background: var(--color-voice-cat); }
+.bubble[data-speaker="parrot"] { background: var(--color-voice-parrot); }
+.bubble[data-speaker="narrator"] { border-radius: 8px; background: var(--color-paper-shade); }
+.bubble:not([data-speaker="narrator"])::after { content: ""; position: absolute; bottom: -11px; left: 32px; width: 18px; height: 18px;
+  border: solid var(--color-line); border-width: 0 3px 3px 0; background: inherit; transform: rotate(45deg); }
+.bubble[data-speaker="parrot"]::after { left: auto; right: 32px; }
