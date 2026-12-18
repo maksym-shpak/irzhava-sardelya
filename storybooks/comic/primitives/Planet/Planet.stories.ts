@@ -8,12 +8,11 @@ export default meta;
 const ROUTE: [string, PlanetState][] = [
   ["Лапа в кіберпросторі", "done"],
   ["Таємниця незмінної миски", "open"],
-  ["Кіт-ворожка", "planned"],
+  ["Кіт-ворожка", "progress"],
   ["Один господар, одна рибка", "planned"],
-  ["Оглядовий майданчик", "planned"],
 ];
 
 export const States: StoryObj = {
-  name: "Стани й поверхні",
+  name: "Чотири стани й поверхні",
   render: () => gallery(ROUTE.map(([title, state], number) => planet(number, title, state)), 180),
 };

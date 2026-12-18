@@ -20,7 +20,10 @@ export function route(stops: Stop[], onArrive?: (number: number) => void): HTMLE
     <p class="route-status" role="status"></p>`;
   const items = [...root.querySelectorAll("li")];
   const rocket = root.querySelector<HTMLElement>(".route-rocket")!;
-  let here = Math.max(0, stops.findIndex((stop) => stop.state === "open"));
+  const status = root.querySelector(".route-status")!;
+  // Ракета стартує окремо від планет, тож перший політ видно навіть із єдиною відкритою планетою.
+  let at: number | "start" = "start";
+  let flying = false;
 
   const globe = (index: number) => items[index]!.querySelector<SVGElement>(".planet svg")!;
   /** Центр планети відносно маршруту. */
@@ -30,21 +33,42 @@ export function route(stops: Stop[], onArrive?: (number: number) => void): HTMLE
     return [box.left - own.left + box.width / 2, box.top - own.top + box.height / 2];
   }
 
+  function point(where: number | "start"): [number, number] {
+    if (where === "start") return [root.getBoundingClientRect().width - 40, 28];
+    const [x, y] = center(where);
+    return [x + globe(where).getBoundingClientRect().width / 2, y];
+  }
+
   function place() {
     if (!root.isConnected) return;
     root.querySelector("polyline")!.setAttribute("points", stops.map((_, i) => center(i).join(",")).join(" "));
-    const [x, y] = center(here);
-    rocket.style.transform = `translate(${x + globe(here).getBoundingClientRect().width / 2}px, ${y}px) translate(-50%, -50%) rotate(24deg)`;
+    const [x, y] = point(at);
+    rocket.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(24deg)`;
+  }
+
+  function arrive(number: number) {
+    flying = false;
+    status.textContent = "";
+    onArrive?.(number);
+    // Історія може лишити маршрут на сторінці: ракета знову чекає на старті.
+    if (!root.isConnected) return;
+    rocket.style.transition = "none";
+    at = "start";
+    place();
+    void rocket.offsetWidth;
+    rocket.style.transition = "";
   }
 
   root.querySelectorAll<HTMLAnchorElement>("a.route-stop").forEach((link) => link.addEventListener("click", (event) => {
     event.preventDefault();
+    if (flying) return;
     const number = Number(link.dataset.number);
-    here = stops.findIndex((stop) => stop.number === number);
-    root.querySelector(".route-status")!.textContent = `Летимо на планету ${number}!`;
+    flying = true;
+    at = stops.findIndex((stop) => stop.number === number);
+    status.textContent = `Летимо на планету ${number}!`;
     place();
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(() => onArrive?.(number), still ? 0 : 900);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) arrive(number);
+    else setTimeout(() => arrive(number), 900);
   }));
   new ResizeObserver(place).observe(root);
   return root;
