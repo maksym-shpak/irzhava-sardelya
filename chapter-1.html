@@ -942,7 +942,8 @@ For more information about this error, try `rustc --explain E0384`.</pre>
         $('#progress').value = current + 1;
         $('#count').textContent = 'Крок ' + (current + 1) + ' з ' + TOTAL;
         back.hidden = current === 0 || current === TOTAL - 1;
-        forward.hidden = !ready[current];
+        // У комікс-кадрах далі веде лише «Готово!» в самому кадрі, щоб не пропустити репліки.
+        forward.hidden = !ready[current] || steps[current].getAttribute('data-gate') === 'comic';
       }
 
       function show(index, focus) {
@@ -1023,7 +1024,7 @@ For more information about this error, try `rustc --explain E0384`.</pre>
           if (prev.disabled) { next.focus(); }
         });
         next.addEventListener('click', function () {
-          if (at === beats.length - 1) { ready[index] = true; show(index + 1); return; }
+          if (at === beats.length - 1) { show(index + 1); return; }
           at += 1;
           paint();
         });
