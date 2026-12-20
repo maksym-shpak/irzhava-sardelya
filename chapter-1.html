@@ -14,6 +14,9 @@
       --color-ok: #0f6a3d; --color-ok-bg: #cdf7dd; --color-oops: #8c3a0a; --color-oops-bg: #ffe4c7;
       --color-code-bg: #25104a; --color-code-text: #ffffff; --color-code-word: #6ff0e0; --color-code-string: #ffd86b;
       --color-voice-cat: #ffe0ee; --color-voice-parrot: #d2faf0;
+      --color-voice-chef: #ffedc2;
+      --color-kryhta-fur: #f4b366; --color-kryhta-stripe: #d9853c; --color-kryhta-muzzle: #fff0d6; --color-kryhta-apron: #66c3ff; --color-kryhta-pocket: #b8e4ff;
+      --color-parrot-body: #2fbf9b; --color-parrot-wing: #168a86; --color-parrot-belly: #d8f7c9; --color-parrot-beak: #ffc233; --color-parrot-crest: #ff6b5e;
       --color-planet-1: #ff7d9c; --color-planet-2: #3fe0c5; --color-planet-3: #ffc94d; --color-planet-4: #66c3ff; --color-planet-5: #c58bff;
       --color-cat-fur: #7d6a63; --color-cat-stripe: #463833; --color-cat-rust: #e08a3c; --color-cat-white: #fffdf8; --color-cat-eye: #b9cf4a;
       --color-cat-nose: #f08fa0; --color-cat-flower-pink: #ffb3cf; --color-cat-flower-lavender: #c9b5ff; --color-cat-bag: #3f8f86; --color-cat-line: #2b1d18;
@@ -187,6 +190,136 @@
     .guess-verdict[data-ok="false"] { background: var(--color-oops-bg); color: var(--color-oops); }
     .guess .bubble { max-width: none; }
     .guess [hidden] { display: none; }
+    /* Глава 1: планета Мисок, Крихта, Папуга, миска, картки слів і програми. */
+    .bubble[data-speaker="chef"] { background: var(--color-voice-chef); align-self: flex-end; }
+    .bubble[data-speaker="parrot"]::after, .bubble[data-speaker="chef"]::after { left: auto; right: 32px; }
+    .panel-parrot, .panel-chef, .panel-bowl, .panel-sign { position: absolute; }
+    .panel-parrot { bottom: 4%; right: 6%; width: 30%; }
+    .panel-stage[data-scene="bowls"] .panel-ground { background: var(--color-planet-5); }
+    .panel-stage[data-scene="bowls"] .panel-cat { left: 1%; width: 30%; }
+    .panel-stage[data-scene="bowls"] .panel-parrot { top: 3%; right: 2%; bottom: auto; width: 17%; }
+    .panel-chef { right: 1%; bottom: 4%; width: 29%; }
+    .panel-bowl { left: 34%; bottom: 3%; width: 30%; }
+    .panel-sign { left: 60%; top: 35%; width: 14%; }
+    .panel-table { bottom: -2%; left: 30%; width: 38%; height: 19%; border: 4px solid var(--color-line); border-radius: 14px 14px 0 0; background: var(--color-planet-3); }
+    .panel-rocket-landed { top: 7%; left: 7%; right: auto; width: 11%; transform: none; }
+    .panel-stage[data-scene="bowls"] .panel-rocket { animation: none; }
+    .panel-far-bowl { fill: var(--color-planet-1); stroke: var(--color-line); stroke-width: 4; }
+    .panel-far-bowl-1 { top: 16%; left: 24%; width: 10%; }
+    .panel-far-bowl-2 { top: 7%; left: 66%; width: 8%; }
+
+    .sardelya .m-proud { display: none; }
+    .sardelya[data-mood="proud"] .m-proud { display: inline; }
+    .kryhta, .parrot { display: block; width: 100%; height: auto; overflow: visible; }
+    .kryhta .f-fur { fill: var(--color-kryhta-fur); }
+    .kryhta .f-muzzle { fill: var(--color-kryhta-muzzle); }
+    .kryhta .f-apron { fill: var(--color-kryhta-apron); }
+    .kryhta .f-pocket { fill: var(--color-kryhta-pocket); }
+    .kryhta .f-pencil { fill: var(--color-star); }
+    .kryhta .f-white, .parrot .f-white { fill: var(--color-cat-white); }
+    .kryhta .f-nose { fill: var(--color-cat-nose); }
+    .kryhta .f-line, .parrot .f-line { fill: var(--color-cat-line); }
+    .kryhta .blush { fill: var(--color-cat-nose); opacity: .55; }
+    .kryhta-ground, .parrot-ground { fill: var(--color-space-deep); opacity: .5; }
+    .kryhta .line, .parrot .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+    .kryhta .line-thin { stroke: var(--color-cat-line); stroke-width: 2.5; stroke-linejoin: round; }
+    .kryhta .outline { fill: none; stroke: var(--color-cat-line); stroke-width: 5; }
+    .kryhta .stroke, .parrot .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .kryhta .thin, .parrot .thin { stroke-width: 4; }
+    .kryhta .hair, .kryhta .whisker { stroke-width: 2.5; }
+    .kryhta .stripes { fill: none; stroke: var(--color-kryhta-stripe); stroke-width: 12; stroke-linecap: round; }
+    .kryhta .lens { fill: var(--color-paper); fill-opacity: .18; stroke: var(--color-cat-line); stroke-width: 7; }
+    .kryhta .tail-line, .kryhta .tail-fur, .kryhta .arm-line, .kryhta .arm-fur { fill: none; stroke-linecap: round; }
+    .kryhta .tail-line { stroke: var(--color-cat-line); stroke-width: 42; }
+    .kryhta .tail-fur { stroke: var(--color-kryhta-fur); stroke-width: 32; }
+    .kryhta .arm-line { stroke: var(--color-cat-line); stroke-width: 34; }
+    .kryhta .arm-fur { stroke: var(--color-kryhta-fur); stroke-width: 24; }
+    .kryhta[data-mood="surprised"] .kryhta-glasses { transform: translate(6px, 26px) rotate(9deg); transform-origin: 200px 172px; }
+    .kryhta[data-mood="surprised"] .kryhta-ear-flap { transform: translateY(-20px); }
+    .kryhta[data-mood="happy"] .kryhta-ear-flap { transform: translateY(-6px); }
+    .kryhta[data-mood="proud"] .kryhta-head { transform: rotate(-6deg); transform-origin: 200px 270px; }
+    .parrot .f-body { fill: var(--color-parrot-body); }
+    .parrot .f-wing { fill: var(--color-parrot-wing); }
+    .parrot .f-belly { fill: var(--color-parrot-belly); }
+    .parrot .f-beak { fill: var(--color-parrot-beak); }
+    .parrot .f-crest { fill: var(--color-parrot-crest); }
+    .parrot .f-ok, .bowl .f-ok { fill: var(--color-ok-bg); }
+    .parrot .f-oops, .bowl .f-oops { fill: var(--color-oops-bg); }
+    .parrot .glass { fill: var(--color-paper); fill-opacity: .35; }
+    .parrot .handle { stroke: var(--color-cat-line); stroke-width: 16; stroke-linecap: round; }
+    .parrot .mark-ok, .parrot .mark-oops { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+    .parrot .mark-ok { stroke: var(--color-ok); }
+    .parrot .mark-oops { stroke: var(--color-oops); }
+    .parrot[data-mood="stops"] .parrot-wing-right { transform: rotate(-105deg); transform-origin: 280px 228px; }
+    .parrot[data-mood="approves"] .parrot-wing-left { transform: rotate(60deg); transform-origin: 122px 228px; }
+
+    .bowl { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; margin: 0; }
+    .bowl svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .bowl figcaption { padding: 4px 14px; border: 3px solid var(--color-line); border-radius: 999px; background: var(--color-paper); color: var(--color-ink); font-size: 16px; font-weight: 700; text-align: center; white-space: nowrap; }
+    .bowl .line { stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; }
+    .bowl-ground { fill: var(--color-space-deep); opacity: .5; }
+    .bowl-body { fill: var(--color-planet-4); }
+    .bowl-rim, .bowl-plate, .bowl-counter { fill: var(--color-paper); }
+    .bowl-candy { stroke: var(--color-line); stroke-width: 3.5; stroke-linejoin: round; }
+    .bowl-candy-a { fill: var(--color-planet-1); }
+    .bowl-candy-b { fill: var(--color-planet-3); }
+    .bowl-candy-c { fill: var(--color-planet-2); }
+    .bowl-dome { fill: var(--color-paper); fill-opacity: .15; }
+    .bowl-bow { fill: var(--color-action); }
+    .bowl-lock { fill: var(--color-paper); }
+    .bowl-shackle { fill: none; stroke: var(--color-ink); stroke-width: 4; }
+    .bowl-shackle-body { fill: var(--color-ink); }
+    .bowl-stem { stroke: var(--color-line); stroke-width: 10; }
+    .bowl-digit, .bowl-name { fill: var(--color-ink); text-anchor: middle; dominant-baseline: central; }
+    .bowl-digit { font: 800 72px system-ui, sans-serif; }
+    .bowl-digit.small { font-size: 40px; fill: var(--color-ink-muted); }
+    .bowl-name { font: 700 28px ui-monospace, Consolas, monospace; }
+    .bowl-cross { stroke: var(--color-oops); stroke-width: 7; stroke-linecap: round; }
+    .bowl-arrow { fill: none; stroke: var(--color-star); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .bowl[data-state="stale"] .bowl-counter { stroke-dasharray: 14 10; }
+    .bowl .mark-ok, .bowl .mark-oops { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .bowl .mark-ok { stroke: var(--color-ok); }
+    .bowl .mark-oops { stroke: var(--color-oops); }
+    .bowl-ring { fill: none; stroke: var(--color-star); stroke-width: 6; stroke-dasharray: 2 14; stroke-linecap: round; }
+
+    .chapter-code { margin: 16px auto 0; max-width: 640px; padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text); font-size: 18px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .guess-picture { display: flex; justify-content: center; align-items: flex-end; gap: 16px; margin-top: 16px; padding: 12px; border-radius: 16px; background: var(--color-space); }
+    .guess-picture > .bowl { width: 190px; }
+    .guess-error { font-size: 16px; }
+    .guess-error:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .guess-result > .bubble { margin-bottom: 18px; }
+    .chapter-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 0; font-size: 20px; line-height: 1.5; text-align: center; }
+    .term { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; border: 2px dashed var(--color-link); border-radius: 14px; background: var(--color-paper); color: var(--color-link); font: inherit; font-weight: 700; cursor: pointer; }
+    .term > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-link); color: var(--color-paper); font-size: 16px; line-height: 1; }
+    .term:focus-visible, .term-close:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .term-card { width: min(360px, 90vw); padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); text-align: center; line-height: 1.5; }
+    .term-card:popover-open { display: grid; justify-items: center; gap: 12px; }
+    .term-card::backdrop { background: var(--color-space-deep); opacity: .7; }
+    .term-card b { font-size: 26px; line-height: 1.2; }
+    .term-icon { width: 96px; height: 96px; fill: var(--color-paper-shade); stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+    .term-close { min-height: 48px; padding: 0 24px; border: 3px solid var(--color-line); border-radius: 16px; background: var(--color-action); color: var(--color-on-action); font: inherit; font-weight: 700; cursor: pointer; }
+    @media (prefers-reduced-motion: no-preference) {
+      .kryhta-body { animation: kryhta-breathe 2.8s ease-in-out infinite; transform-origin: 200px 424px; }
+      .kryhta-eye { animation: kryhta-blink 3.8s infinite; transform-box: fill-box; transform-origin: center; }
+      .kryhta-tail { animation: kryhta-sway 2.2s ease-in-out infinite alternate; transform-origin: 278px 390px; }
+      .kryhta[data-mood="happy"] .kryhta-tail { animation-duration: .8s; }
+      .parrot-all { animation: parrot-bob 3s ease-in-out infinite; transform-origin: 200px 424px; }
+      .parrot-eye { animation: parrot-blink 5.2s infinite; transform-box: fill-box; transform-origin: center; }
+      .parrot-crest { animation: parrot-crest 2.4s ease-in-out infinite alternate; transform-origin: 205px 78px; }
+      .parrot-glass { animation: parrot-scan 2.6s ease-in-out infinite alternate; }
+      .parrot-badge, .bowl-badge { animation: pop .5s ease-out; }
+      .parrot-badge { transform-origin: 330px 110px; }
+      .bowl-badge { transform-origin: 220px 36px; }
+      .sardelya[data-mood="proud"] .sardelya-tail { animation-duration: 1.8s; }
+    }
+    @keyframes kryhta-breathe { 50% { transform: scale(1.015, .985); } }
+    @keyframes kryhta-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+    @keyframes kryhta-sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+    @keyframes parrot-bob { 50% { transform: scale(.985, 1.015); } }
+    @keyframes parrot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+    @keyframes parrot-crest { to { transform: rotate(8deg); } }
+    @keyframes parrot-scan { from { transform: translate(8px, 8px); } to { transform: translate(-90px, -22px); } }
+    @keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.2); } }
     code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
   </style>
 </head>
@@ -195,6 +328,7 @@
   <svg class="shared-defs" aria-hidden="true" focusable="false">
     <defs>
       <clipPath id="cat-head-clip"><path d="M200 62 C286 62 332 112 332 178 C332 248 276 284 200 284 C124 284 68 248 68 178 C68 112 114 62 200 62 Z"/></clipPath>
+      <clipPath id="kryhta-head-clip"><path d="M200 74 C278 74 338 118 338 180 C338 244 282 278 200 278 C118 278 62 244 62 180 C62 118 122 74 200 74 Z"/></clipPath>
       <clipPath id="cat-body-clip"><path d="M200 236 C262 236 296 300 298 362 C300 408 262 424 200 424 C138 424 100 408 102 362 C104 300 138 236 200 236 Z"/></clipPath>
     </defs>
   </svg>
@@ -203,7 +337,7 @@
 <svg class="sardelya" data-mood="calm" viewBox="0 0 400 450" role="img" aria-label="Сарделя спокійна">
   <ellipse cx="200" cy="428" rx="126" ry="14" class="sardelya-ground"/>
   <g class="sardelya-all">
-    <g class="sardelya-tail"><g class="m-calm"><path d="M278 392 C342 404 372 366 352 322" class="tail-line"/><path d="M278 392 C342 404 372 366 352 322" class="tail-fur"/><path d="M278 392 C342 404 372 366 352 322" class="tail-rings"/></g><g class="m-happy"><path d="M280 384 C352 376 350 296 362 232" class="tail-line"/><path d="M280 384 C352 376 350 296 362 232" class="tail-fur"/><path d="M280 384 C352 376 350 296 362 232" class="tail-rings"/></g><g class="m-surprised"><path d="M280 372 C356 346 320 290 372 252" class="tail-line"/><path d="M280 372 C356 346 320 290 372 252" class="tail-fur"/><path d="M280 372 C356 346 320 290 372 252" class="tail-rings"/></g><g class="m-worried"><path d="M278 402 C326 428 300 436 232 424" class="tail-line"/><path d="M278 402 C326 428 300 436 232 424" class="tail-fur"/><path d="M278 402 C326 428 300 436 232 424" class="tail-rings"/></g><g class="m-sleepy"><path d="M282 392 C340 420 270 440 178 426" class="tail-line"/><path d="M282 392 C340 420 270 440 178 426" class="tail-fur"/><path d="M282 392 C340 420 270 440 178 426" class="tail-rings"/></g></g>
+    <g class="sardelya-tail"><g class="m-calm"><path d="M278 392 C342 404 372 366 352 322" class="tail-line"/><path d="M278 392 C342 404 372 366 352 322" class="tail-fur"/><path d="M278 392 C342 404 372 366 352 322" class="tail-rings"/></g><g class="m-happy"><path d="M280 384 C352 376 350 296 362 232" class="tail-line"/><path d="M280 384 C352 376 350 296 362 232" class="tail-fur"/><path d="M280 384 C352 376 350 296 362 232" class="tail-rings"/></g><g class="m-surprised"><path d="M280 372 C356 346 320 290 372 252" class="tail-line"/><path d="M280 372 C356 346 320 290 372 252" class="tail-fur"/><path d="M280 372 C356 346 320 290 372 252" class="tail-rings"/></g><g class="m-worried"><path d="M278 402 C326 428 300 436 232 424" class="tail-line"/><path d="M278 402 C326 428 300 436 232 424" class="tail-fur"/><path d="M278 402 C326 428 300 436 232 424" class="tail-rings"/></g><g class="m-proud"><path d="M278 390 C350 400 376 340 340 306" class="tail-line"/><path d="M278 390 C350 400 376 340 340 306" class="tail-fur"/><path d="M278 390 C350 400 376 340 340 306" class="tail-rings"/></g><g class="m-sleepy"><path d="M282 392 C340 420 270 440 178 426" class="tail-line"/><path d="M282 392 C340 420 270 440 178 426" class="tail-fur"/><path d="M282 392 C340 420 270 440 178 426" class="tail-rings"/></g></g>
     <g class="sardelya-body">
       <path d="M200 236 C262 236 296 300 298 362 C300 408 262 424 200 424 C138 424 100 408 102 362 C104 300 138 236 200 236 Z" class="f-fur"/>
       <g clip-path="url(#cat-body-clip)">
@@ -234,9 +368,9 @@
       <path d="M200 62 C286 62 332 112 332 178 C332 248 276 284 200 284 C124 284 68 248 68 178 C68 112 114 62 200 62 Z" class="outline"/>
       <g class="sardelya-face">
         <ellipse cx="106" cy="226" rx="17" ry="10" class="blush"/><ellipse cx="294" cy="226" rx="17" ry="10" class="blush"/>
-        <g class="m-calm"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="14" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><g class="sardelya-eye"><ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="254" cy="178" rx="14" ry="24" class="f-line"/><circle cx="263" cy="164" r="8" class="f-white"/><circle cx="246" cy="190" r="4" class="f-white"/></g></g><g class="m-happy"><path d="M120 178 q26 -28 52 0" class="stroke"/><path d="M228 178 q26 -28 52 0" class="stroke"/></g><g class="m-surprised"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="20" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><g class="sardelya-eye"><ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="254" cy="178" rx="20" ry="24" class="f-line"/><circle cx="263" cy="164" r="8" class="f-white"/><circle cx="246" cy="190" r="4" class="f-white"/></g></g><g class="m-worried"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="18" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><g class="sardelya-eye"><ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="254" cy="178" rx="18" ry="24" class="f-line"/><circle cx="263" cy="164" r="8" class="f-white"/><circle cx="246" cy="190" r="4" class="f-white"/></g><path d="M118 138 l48 -14 M282 138 l-48 -14" class="stroke"/></g><g class="m-sleepy"><path d="M120 178 q26 22 52 0" class="stroke"/><path d="M228 178 q26 22 52 0" class="stroke"/></g>
+        <g class="m-calm"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="14" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><g class="sardelya-eye"><ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="254" cy="178" rx="14" ry="24" class="f-line"/><circle cx="263" cy="164" r="8" class="f-white"/><circle cx="246" cy="190" r="4" class="f-white"/></g></g><g class="m-happy"><path d="M120 178 q26 -28 52 0" class="stroke"/><path d="M228 178 q26 -28 52 0" class="stroke"/></g><g class="m-surprised"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="20" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><g class="sardelya-eye"><ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="254" cy="178" rx="20" ry="24" class="f-line"/><circle cx="263" cy="164" r="8" class="f-white"/><circle cx="246" cy="190" r="4" class="f-white"/></g></g><g class="m-worried"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="18" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><g class="sardelya-eye"><ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="254" cy="178" rx="18" ry="24" class="f-line"/><circle cx="263" cy="164" r="8" class="f-white"/><circle cx="246" cy="190" r="4" class="f-white"/></g><path d="M118 138 l48 -14 M282 138 l-48 -14" class="stroke"/></g><g class="m-proud"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="12" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><path d="M228 178 q26 -20 52 0" class="stroke"/></g><g class="m-sleepy"><path d="M120 178 q26 22 52 0" class="stroke"/><path d="M228 178 q26 22 52 0" class="stroke"/></g>
         <path d="M188 208 Q200 202 212 208 Q208 222 200 224 Q192 222 188 208 Z" class="f-nose line-thin"/>
-        <g class="m-calm"><path d="M200 226 q-6 16 -24 8 M200 226 q6 16 24 8" class="stroke thin"/></g><g class="m-happy"><path d="M174 230 Q200 236 226 230 Q220 266 200 266 Q180 266 174 230 Z" class="f-line line"/><path d="M186 256 q14 -12 28 0 q-14 14 -28 0 Z" class="f-nose"/></g><g class="m-surprised"><ellipse cx="200" cy="244" rx="12" ry="15" class="f-line"/></g><g class="m-worried"><path d="M180 244 q10 -12 20 0 q10 12 20 0" class="stroke thin"/></g><g class="m-sleepy"><path d="M188 234 q12 10 24 0" class="stroke thin"/></g>
+        <g class="m-calm"><path d="M200 226 q-6 16 -24 8 M200 226 q6 16 24 8" class="stroke thin"/></g><g class="m-happy"><path d="M174 230 Q200 236 226 230 Q220 266 200 266 Q180 266 174 230 Z" class="f-line line"/><path d="M186 256 q14 -12 28 0 q-14 14 -28 0 Z" class="f-nose"/></g><g class="m-surprised"><ellipse cx="200" cy="244" rx="12" ry="15" class="f-line"/></g><g class="m-worried"><path d="M180 244 q10 -12 20 0 q10 12 20 0" class="stroke thin"/></g><g class="m-proud"><path d="M172 230 q14 16 28 -2 q14 18 28 2" class="stroke thin"/></g><g class="m-sleepy"><path d="M188 234 q12 10 24 0" class="stroke thin"/></g>
         <path d="M112 232 l-70 -8 M114 246 l-66 12 M288 232 l70 -8 M286 246 l66 12" class="stroke whisker"/>
       </g>
       <g class="sardelya-crown"><g transform="translate(128 90)"><circle cy="-11" r="8.8" transform="rotate(0)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(72)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(144)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(216)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(288)" class="f-lavender line-thin"/><circle r="6.1" class="f-star"/></g><g transform="translate(272 90)"><circle cy="-11" r="8.8" transform="rotate(0)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(72)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(144)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(216)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(288)" class="f-lavender line-thin"/><circle r="6.1" class="f-star"/></g><g transform="translate(160 72)"><circle cy="-13" r="10.4" transform="rotate(0)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(72)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(144)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(216)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(288)" class="f-pink line-thin"/><circle r="7.2" class="f-star"/></g><g transform="translate(240 72)"><circle cy="-13" r="10.4" transform="rotate(0)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(72)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(144)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(216)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(288)" class="f-pink line-thin"/><circle r="7.2" class="f-star"/></g><g transform="translate(200 64)"><circle cy="-17" r="13.6" transform="rotate(0)" class="f-white line-thin"/><circle cy="-17" r="13.6" transform="rotate(72)" class="f-white line-thin"/><circle cy="-17" r="13.6" transform="rotate(144)" class="f-white line-thin"/><circle cy="-17" r="13.6" transform="rotate(216)" class="f-white line-thin"/><circle cy="-17" r="13.6" transform="rotate(288)" class="f-white line-thin"/><circle r="9.4" class="f-star"/></g></g>
@@ -247,6 +381,7 @@
   </template>
   <template id="tpl-room"><span class="panel-window" aria-hidden="true"><i></i></span><svg class="panel-sofa" viewBox="0 0 400 150" aria-hidden="true" focusable="false"><rect x="30" y="10" width="340" height="100" rx="30" class="sofa-back"/><rect x="6" y="56" width="60" height="80" rx="24" class="sofa-arm"/><rect x="334" y="56" width="60" height="80" rx="24" class="sofa-arm"/><rect x="46" y="82" width="308" height="52" rx="18" class="sofa-seat"/></svg></template>
   <template id="tpl-space"><span class="panel-far panel-far-1" aria-hidden="true"></span><span class="panel-far panel-far-2" aria-hidden="true"></span><span class="panel-rocket"><svg class="rocket" viewBox="0 0 100 160" aria-hidden="true" focusable="false"><path d="M34 120 Q50 168 66 120 Z" class="rocket-flame"/><path d="M26 86 L6 126 L32 116 Z M74 86 L94 126 L68 116 Z" class="rocket-fin"/><path d="M50 4 C80 30 82 80 70 120 H30 C18 80 20 30 50 4 Z" class="rocket-body"/><circle cx="50" cy="56" r="17" class="rocket-window"/><rect x="34" y="86" width="32" height="22" rx="4" class="rocket-mail"/><path d="M34 90 l16 11 l16 -11" class="rocket-fold"/></svg></span></template>
+  <template id="tpl-bowls"><span class="panel-rocket panel-rocket-landed"><svg class="rocket" viewBox="0 0 100 160" aria-hidden="true" focusable="false"><path d="M34 120 Q50 168 66 120 Z" class="rocket-flame"/><path d="M26 86 L6 126 L32 116 Z M74 86 L94 126 L68 116 Z" class="rocket-fin"/><path d="M50 4 C80 30 82 80 70 120 H30 C18 80 20 30 50 4 Z" class="rocket-body"/><circle cx="50" cy="56" r="17" class="rocket-window"/><rect x="34" y="86" width="32" height="22" rx="4" class="rocket-mail"/><path d="M34 90 l16 11 l16 -11" class="rocket-fold"/></svg></span><svg class="panel-far-bowl panel-far-bowl-1" viewBox="0 0 100 60" aria-hidden="true" focusable="false"><path d="M8 18 H92 C88 46 70 56 50 56 C30 56 12 46 8 18 Z"/><rect x="3" y="10" width="94" height="12" rx="6"/></svg><svg class="panel-far-bowl panel-far-bowl-2" viewBox="0 0 100 60" aria-hidden="true" focusable="false"><path d="M8 18 H92 C88 46 70 56 50 56 C30 56 12 46 8 18 Z"/><rect x="3" y="10" width="94" height="12" rx="6"/></svg><span class="panel-ground" aria-hidden="true"></span><span class="panel-table" aria-hidden="true"></span></template>
 
   <main class="chapter">
     <header class="chapter-top">
@@ -311,6 +446,131 @@
           <div class="letter-sheet" tabindex="-1" hidden><p>Дорога Сарделе! Я Крихта. Поклади в мою миску 3 цукерки. Потім зроби, щоб їх стало 5. А ще познач, коли все готово.</p><p class="letter-sign">— від Крихти</p></div>
         </div>
       </section>
+
+      <section data-step data-gate="comic" hidden aria-labelledby="h-bowl">
+        <h2 id="h-bowl" tabindex="-1">Миска Крихти</h2>
+        <p class="chapter-words" data-words="value variable"></p>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-chef"></div><div class="panel-bowl"></div><div class="panel-sign"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="narrator" data-scene="bowls" data-cat="happy" data-chef="calm" data-bowl='{"value":3}'><p data-replica>Ракета сідає на планеті Мисок. Тут повсюди миски й таблички.</p></div>
+            <div class="bubble" data-speaker="chef" data-bowl='{"value":3,"highlight":"value"}'><b class="bubble-name">Крихта</b><p data-replica>Привіт! Я Крихта. Це моя миска, у ній 3 цукерки. Число 3 — це значення.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="surprised"><b class="bubble-name">Сарделя</b><p data-replica>А на мисці написано candies?</p></div>
+            <div class="bubble" data-speaker="chef" data-chef="happy"><b class="bubble-name">Крихта</b><p data-replica>Так! Англійською candies — «цукерки». У коді імена пишемо англійською.</p></div>
+            <div class="bubble" data-speaker="chef" data-chef="calm" data-bowl='{"value":3,"highlight":"name"}'><b class="bubble-name">Крихта</b><p data-replica>Миска з іменем і значенням усередині — це змінна.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="proud"><b class="bubble-name">Сарделя</b><p data-replica>Ага! Змінна — це підписана миска зі значенням. Запишемо її в код!</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+      </section>
+
+      <section data-step data-gate="guess" data-ex="first-let" data-correct="b" hidden aria-labelledby="h-first-let">
+        <h2 id="h-first-let" tabindex="-1">Здогадка про let</h2>
+        <p class="chapter-words" data-words="let"></p>
+        <div class="guess">
+          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Слово let каже: зроби миску з іменем, поклади значення й запакуй. У println! ім'я в {} замінюється значенням.</p></div>
+          <div class="guess-head">
+            <div class="guess-cat" data-cat></div>
+            <p class="guess-question">Ось запис для миски Крихти. Що з'явиться на екрані?</p>
+          </div>
+          <pre class="guess-code" role="group" aria-label="Програма"><code>fn main() {
+    let candies = 3;
+    println!("Цукерок: {candies}");
+}</code></pre>
+          <div class="guess-choices" role="group" aria-label="Твоя здогадка">
+            <button type="button" class="guess-choice" data-answer="a">Цукерок: candies</button>
+            <button type="button" class="guess-choice" data-answer="b">Цукерок: 3</button>
+            <button type="button" class="guess-choice" data-answer="c">Нічого</button>
+          </div>
+          <div class="guess-answer" aria-live="polite" tabindex="-1">
+            <div class="guess-result" hidden>
+              <p class="guess-verdict" data-verdict></p>
+              <p data-explain="a" hidden>Здається, що все в лапках — просто текст. Але ім'я у фігурних дужках println! замінює значенням.</p>
+              <p data-explain="b" hidden>Так. let створив миску candies зі значенням 3, а {candies} дістало це значення.</p>
+              <p data-explain="c" hidden>Здається, що let лише записує. Це правда, але наступний рядок із println! показує значення.</p>
+              <b>Що на екрані:</b>
+              <pre class="guess-screen"><span style="--i: 0">Цукерок: 3</span></pre>
+              <p>let створює змінну: даєш ім'я й перше значення. Миска запакована, у ній 3 цукерки.</p>
+              <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-step data-gate="comic" hidden aria-labelledby="h-order">
+        <h2 id="h-order" tabindex="-1">Замовлення змінилося</h2>
+        <p class="chapter-words" data-words="assign"></p>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-chef"></div><div class="panel-bowl"></div><div class="panel-sign"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="chef" data-scene="bowls" data-cat="calm" data-chef="surprised" data-bowl='{"value":3,"sealed":true}'><b class="bubble-name">Крихта</b><p data-replica>Ой! До мене йдуть гості. Треба, щоб цукерок стало 5!</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="worried"><b class="bubble-name">Сарделя</b><p data-replica>Миска запакована. Як зробити, щоб у ній стало 5?</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="happy" data-parrot="checking"><b class="bubble-name">Сарделя</b><p data-replica>Знаю! Напишу просто candies = 5; — без let, бо миска вже є.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="calm"><b class="bubble-name">Сарделя</b><p data-replica>Нове значення для миски, яка вже є, — це присвоєння.</p></div>
+            <div class="bubble" data-speaker="chef" data-chef="calm"><b class="bubble-name">Крихта</b><p data-replica>Це не ще 5 зверху. Треба, щоб у мисці було рівно 5.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="proud"><b class="bubble-name">Сарделя</b><p data-replica>Зараз перевіримо, чи Папуга пропустить такий лист.</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+        <pre class="chapter-code" role="group" aria-label="Новий запис">candies = 5;</pre>
+      </section>
+
+      <section data-step data-gate="guess" data-ex="no-mut" data-correct="c" data-host="parrot" data-picture="bowl" hidden aria-labelledby="h-no-mut">
+        <h2 id="h-no-mut" tabindex="-1">Змінити без mut</h2>
+        <div class="guess">
+          <div class="guess-head">
+            <div class="guess-cat"></div>
+            <p class="guess-question">Папуга читає цей лист ще до запуску. Що буде?</p>
+          </div>
+          <pre class="guess-code" role="group" aria-label="Програма"><code>fn main() {
+    let candies = 3;
+    println!("Цукерок: {candies}");
+    candies = 5;
+    println!("Цукерок: {candies}");
+}</code></pre>
+          <div class="guess-picture"></div>
+          <div class="guess-choices" role="group" aria-label="Твоя здогадка">
+            <button type="button" class="guess-choice" data-answer="a">Екран покаже 3, потім 5</button>
+            <button type="button" class="guess-choice" data-answer="b">Екран покаже 3, а далі буде помилка</button>
+            <button type="button" class="guess-choice" data-answer="c">Папуга зупинить запуск, екран порожній</button>
+          </div>
+          <div class="guess-answer" aria-live="polite" tabindex="-1">
+            <div class="guess-result" hidden>
+              <p class="guess-verdict" data-verdict></p>
+              <p data-explain="a" hidden>Здається, що рядки йдуть по черзі й змінюють миску. Але Папуга перевіряє весь лист до запуску, тож він не запуститься.</p>
+              <p data-explain="b" hidden>Здається, що помилка з'явиться лише на своєму рядку. Але перевірка зупиняє запуск, тож навіть «Цукерок: 3» не з'явиться.</p>
+              <p data-explain="c" hidden>Так. Без mut миска запакована: міняти в ній не можна. Тому Папуга зупиняє запуск ще до першого рядка.</p>
+              <pre class="guess-code guess-error" role="group" aria-label="Повідомлення компілятора" tabindex="0" lang="en">error[E0384]: cannot assign twice to immutable variable `candies`
+ --> src/main.rs:4:5
+  |
+2 |     let candies = 3;
+  |         ------- first assignment to `candies`
+3 |     println!("Цукерок: {candies}");
+4 |     candies = 5;
+  |     ^^^^^^^^^^^ cannot assign twice to immutable variable
+  |
+help: consider making this binding mutable
+  |
+2 |     let mut candies = 3;
+  |         +++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0384`.</pre>
+              <b>Українською:</b>
+              <ul>
+                <li>Не можна присвоїти двічі: змінна candies незмінна.</li>
+                <li>Четвертий рядок: тут candies хоче дістати нове значення 5.</li>
+                <li>Перевірка зупинила запуск усієї програми, тож навіть перше число 3 не з'явилося.</li>
+              </ul>
+              <div class="bubble" data-speaker="parrot"><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Миска запакована. Напиши mut після let — тоді вийде відкрита, і її можна змінювати.</p></div>
+              <p>Папуга сам нічого не виправляє: він показує місце й підказує, а виправляєш ти.</p>
+              <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
+            </div>
+          </div>
+        </div>
+        <p class="chapter-words" data-words="mut" data-reveal hidden></p>
+      </section>
     </div>
 
     <nav class="chapter-nav" aria-label="Кроки">
@@ -322,16 +582,130 @@
   <script>
     (function () {
       var TOTAL = 13;
-      var CAT_MOODS = { calm: 'спокійна', happy: 'радіє', surprised: 'дивується', worried: 'хвилюється', sleepy: 'спить' };
-      var SCENES = { room: 'кімната вночі', space: 'політ' };
+      var CAT_MOODS = { calm: 'спокійна', happy: 'радіє', surprised: 'дивується', worried: 'хвилюється', proud: 'задоволено мружиться', sleepy: 'спить' };
+      var KRYHTA_MOODS = { calm: 'спокійний', happy: 'радіє', surprised: 'дивується', proud: 'задоволено мружиться' };
+      var PARROT_MOODS = { calm: 'спокійний', checking: 'перевіряє лист', approves: 'схвалює', stops: 'зупиняє' };
+      var SCENES = { room: 'кімната вночі', space: 'політ', bowls: 'планета Мисок' };
       var VERDICTS = { yes: '✓ Вірно!', no: '↻ Ще не те, але спроба чудова' };
 
       function $(sel, root) { return (root || document).querySelector(sel); }
       function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+      function esc(text) { return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
       function cat(host, value) {
         var svg = $('svg', host) || host.appendChild(document.getElementById('tpl-cat').content.firstElementChild.cloneNode(true));
         svg.setAttribute('data-mood', value);
         svg.setAttribute('aria-label', 'Сарделя ' + CAT_MOODS[value]);
+      }
+
+      // Крихта: контур голови оголошено один раз у спільних визначеннях, тож копії не повторюють ідентифікаторів.
+      var KRYHTA_TAILS = { calm: 'M278 394 C330 412 364 420 368 384', happy: 'M278 382 C356 372 338 290 360 228', surprised: 'M280 372 C352 356 318 296 364 262', proud: 'M278 392 C344 410 380 376 346 340' };
+      function kOpen(x, pupil) {
+        return '<g class="kryhta-eye"><circle cx="' + x + '" cy="172" r="21" class="f-white line-thin"/><circle cx="' + x + '" cy="174" r="' + pupil + '" class="f-line"/><circle cx="' + (x + 5) + '" cy="168" r="4" class="f-white"/></g>';
+      }
+      function kArc(x, bend) { return '<path d="M' + (x - 22) + ' 176 q22 ' + bend + ' 44 0" class="stroke"/>'; }
+      var KRYHTA_EYES = {
+        calm: kOpen(142, 11) + kOpen(258, 11), happy: kArc(142, -26) + kArc(258, -26),
+        surprised: kOpen(142, 15) + kOpen(258, 15), proud: kArc(142, 16) + kArc(258, 16)
+      };
+      var KRYHTA_MOUTHS = {
+        calm: '<path d="M200 222 q-4 14 -22 8 M200 222 q4 14 22 8" class="stroke thin"/>',
+        happy: '<path d="M176 226 Q200 232 224 226 Q218 260 200 260 Q182 260 176 226 Z" class="f-line line"/><path d="M188 251 q12 -10 24 0 q-12 12 -24 0 Z" class="f-nose"/>',
+        surprised: '<ellipse cx="200" cy="240" rx="11" ry="14" class="f-line"/>',
+        proud: '<path d="M174 226 q13 15 26 -1 q13 16 26 1" class="stroke thin"/>'
+      };
+      function kEar(side) {
+        return '<g class="kryhta-ear kryhta-ear-' + side + '"' + (side === 'right' ? ' transform="translate(400 0) scale(-1 1)"' : '') + '><g class="kryhta-ear-flap">' +
+          '<path d="M80 148 C70 100 78 56 92 48 C112 50 150 74 170 92 Z" class="f-fur line"/><path d="M96 118 C92 96 94 76 100 72 C112 78 128 88 140 100 Z" class="f-nose"/></g></g>';
+      }
+      function kPaw(x, y) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="24" ry="18" class="f-muzzle line"/>'; }
+      function kArm(d) { return '<path d="' + d + '" class="arm-line"/><path d="' + d + '" class="arm-fur"/>'; }
+      function kryhtaSvg(mood) {
+        var tail = KRYHTA_TAILS[mood];
+        var paws = mood === 'proud'
+          ? kArm('M142 286 C118 326 146 330 180 300') + kArm('M258 286 C282 326 254 330 220 300') + kPaw(184, 296) + kPaw(216, 296)
+          : kArm('M150 280 C126 294 118 314 122 336') + kArm('M250 280 C274 294 282 314 278 336') + kPaw(124, 340) + kPaw(276, 340);
+        return '<svg class="kryhta" data-mood="' + mood + '" viewBox="0 0 400 450" role="img" aria-label="Крихта ' + KRYHTA_MOODS[mood] + '">' +
+          '<ellipse cx="200" cy="428" rx="120" ry="14" class="kryhta-ground"/><g class="kryhta-all">' +
+          '<g class="kryhta-tail"><path d="' + tail + '" class="tail-line"/><path d="' + tail + '" class="tail-fur"/></g>' +
+          '<g class="kryhta-body"><path d="M200 236 C256 236 288 298 292 362 C296 408 258 424 200 424 C142 424 104 408 108 362 C112 298 144 236 200 236 Z" class="f-fur line"/>' +
+          '<ellipse cx="160" cy="420" rx="30" ry="14" class="f-muzzle line"/><ellipse cx="240" cy="420" rx="30" ry="14" class="f-muzzle line"/>' +
+          '<path d="M164 268 L150 312 C140 318 132 330 130 346 L124 404 C170 420 230 420 276 404 L270 346 C268 330 260 318 250 312 L236 268 Z" class="f-apron line"/>' +
+          '<path d="M232 352 l8 -36 l12 3 l-8 36 Z" class="f-pencil line-thin"/><path d="M182 354 l-4 -30 l38 -5 l4 32 Z" class="f-white line-thin"/>' +
+          '<path d="M186 334 l24 -3 M188 343 l18 -2" class="stroke hair"/><path d="M160 348 h96 v26 q0 20 -20 20 h-56 q-20 0 -20 -20 Z" class="f-pocket line"/></g>' +
+          '<g class="kryhta-head">' + kEar('left') + kEar('right') +
+          '<path d="M200 74 C278 74 338 118 338 180 C338 244 282 278 200 278 C118 278 62 244 62 180 C62 118 122 74 200 74 Z" class="f-fur"/>' +
+          '<g clip-path="url(#kryhta-head-clip)"><path d="M200 76 v36 M168 80 q2 18 12 30 M232 80 q-2 18 -12 30 M62 182 h30 M338 182 h-30" class="stripes"/><ellipse cx="200" cy="238" rx="74" ry="46" class="f-muzzle"/></g>' +
+          '<path d="M200 74 C278 74 338 118 338 180 C338 244 282 278 200 278 C118 278 62 244 62 180 C62 118 122 74 200 74 Z" class="outline"/>' +
+          '<g class="kryhta-face"><ellipse cx="98" cy="222" rx="17" ry="10" class="blush"/><ellipse cx="302" cy="222" rx="17" ry="10" class="blush"/>' + KRYHTA_EYES[mood] +
+          '<g class="kryhta-glasses"><circle cx="142" cy="172" r="40" class="lens"/><circle cx="258" cy="172" r="40" class="lens"/><path d="M182 168 q18 -14 36 0 M102 166 l-38 -8 M298 166 l38 -8" class="stroke"/></g>' +
+          '<path d="M186 204 q14 -16 28 0 q-6 12 -14 12 q-8 0 -14 -12 Z" class="f-nose line-thin"/>' + KRYHTA_MOUTHS[mood] +
+          '<path d="M118 234 l-60 -4 M120 248 l-54 14 M282 234 l60 -4 M280 248 l54 14" class="stroke whisker"/></g></g>' +
+          '<g class="kryhta-paws">' + paws + '</g></g></svg>';
+      }
+
+      function pEye(x, happy) {
+        return happy
+          ? '<path d="M' + (x - 16) + ' 150 q16 -22 32 0" class="stroke"/>'
+          : '<g class="parrot-eye"><circle cx="' + x + '" cy="146" r="22" class="f-white line"/><circle cx="' + x + '" cy="149" r="12" class="f-line"/><circle cx="' + (x + 4) + '" cy="144" r="4" class="f-white"/></g>';
+      }
+      var PARROT_EXTRAS = {
+        calm: '',
+        checking: '<g class="parrot-glass"><path d="M296 298 l34 46" class="handle"/><circle cx="272" cy="262" r="44" class="glass line"/></g>',
+        approves: '<g class="parrot-badge"><circle cx="330" cy="110" r="34" class="f-ok line"/><path d="M314 111 l12 13 l22 -26" class="mark-ok"/></g>',
+        stops: '<g class="parrot-badge"><circle cx="330" cy="110" r="34" class="f-oops line"/><path d="M330 90 v24 M330 128 v2" class="mark-oops"/></g>'
+      };
+      function parrotSvg(mood) {
+        var happy = mood === 'approves';
+        return '<svg class="parrot" data-mood="' + mood + '" viewBox="0 0 400 450" role="img" aria-label="Папуга-Компілятор ' + PARROT_MOODS[mood] + '">' +
+          '<ellipse cx="200" cy="428" rx="110" ry="14" class="parrot-ground"/><g class="parrot-all">' +
+          '<path d="M160 350 L112 436 L156 420 L170 444 L214 360 Z" class="f-wing line"/>' +
+          '<path d="M200 70 C290 70 308 160 304 250 C302 340 262 396 200 396 C138 396 98 340 96 250 C92 160 110 70 200 70 Z" class="f-body line"/>' +
+          '<path d="M200 220 C254 220 262 300 248 344 C236 378 222 388 200 388 C178 388 164 378 152 344 C138 300 146 220 200 220 Z" class="f-belly"/>' +
+          '<g class="parrot-crest"><path d="M190 76 C168 40 176 16 196 12 C190 34 204 48 210 72 Z M208 72 C214 36 240 24 262 34 C236 40 230 58 228 80 Z" class="f-crest line"/></g>' +
+          '<path d="M104 214 C60 250 66 322 114 352 C140 316 142 258 128 218 Z" class="f-wing line parrot-wing-left"/>' +
+          '<path d="M296 214 C340 250 334 322 286 352 C260 316 258 258 272 218 Z" class="f-wing line parrot-wing-right"/>' +
+          pEye(158, happy) + pEye(242, happy) +
+          '<path d="M200 160 C236 160 246 184 232 208 C222 228 208 244 196 250 C200 232 194 226 184 222 C164 210 164 160 200 160 Z" class="f-beak line"/>' +
+          '<path d="M178 196 q24 14 52 6" class="stroke thin"/>' +
+          '<path d="M168 394 v26 m-16 4 l16 -8 l16 8 M232 394 v26 m-16 4 l16 -8 l16 8" class="stroke thin"/></g>' + PARROT_EXTRAS[mood] + '</svg>';
+      }
+
+      // Миска: кожну цукерку видно окремо, кришка з бантиком і замочком — лише в запакованої (без mut).
+      function bowlCaption(o) {
+        if (o.before !== undefined) { return 'було ' + o.before + ', стало ' + o.value; }
+        if (o.state === 'stale') { return 'у мисці: ' + o.value + ', не змінилось'; }
+        return o.sealed ? 'у мисці: ' + o.value + ', запаковано' : 'у мисці: ' + o.value;
+      }
+      var BADGES = {
+        plain: '',
+        stale: '<g class="bowl-badge"><circle cx="220" cy="36" r="24" class="f-oops line"/><path d="M220 22 v18 M220 50 v1" class="mark-oops"/></g>',
+        updated: '<g class="bowl-badge"><circle cx="220" cy="36" r="24" class="f-ok line"/><path d="M208 37 l9 10 l16 -19" class="mark-ok"/></g>'
+      };
+      var LID = '<g class="bowl-lid"><path d="M36 180 C44 134 98 128 160 128 C222 128 276 134 284 180 Z" class="bowl-dome line"/><path d="M160 130 l-24 -12 v22 Z M160 130 l24 -12 v22 Z" class="bowl-bow line"/><circle cx="270" cy="140" r="22" class="bowl-lock line"/><path d="M262 140 v-5 a8 8 0 0 1 16 0 v5" class="bowl-shackle"/><rect x="259" y="139" width="22" height="15" rx="3" class="bowl-shackle-body"/></g>';
+      function candies(count) {
+        var out = '';
+        for (var i = 0; i < count; i++) {
+          var x = 160 + (i - (count - 1) / 2) * 40;
+          out += '<g transform="translate(' + x + ' ' + (i % 2 ? 150 : 160) + ')" class="bowl-candy bowl-candy-' + 'abc'.charAt(i % 3) + '"><path d="M-14 0 l-11 -9 v18 Z M14 0 l11 -9 v18 Z"/><ellipse rx="18" ry="15"/></g>';
+        }
+        return out;
+      }
+      function bowlSvg(o) {
+        var name = 'candies';
+        var state = o.state || 'plain';
+        var caption = bowlCaption(o);
+        var old = o.before === undefined ? '' :
+          '<g class="bowl-before"><circle cx="46" cy="76" r="34" class="bowl-counter line"/><text x="46" y="78" class="bowl-digit small">' + o.before + '</text><path d="M22 100 L70 52" class="bowl-cross"/></g>' +
+          '<path d="M84 76 h12 m-8 -9 l9 9 l-9 9" class="bowl-arrow"/>';
+        var ring = o.highlight === 'value' ? '<circle cx="160" cy="76" r="70" class="bowl-ring"/>'
+          : o.highlight === 'name' ? '<rect x="80" y="220" width="160" height="62" rx="20" class="bowl-ring"/>' : '';
+        return '<figure class="bowl" data-state="' + state + '"><svg viewBox="0 0 320 320" role="img" aria-label="Миска ' + name + ', ' + esc(caption) + '">' +
+          '<ellipse cx="160" cy="304" rx="140" ry="12" class="bowl-ground"/><path d="M160 134 v34" class="bowl-stem"/>' + old +
+          '<circle cx="160" cy="76" r="58" class="bowl-counter line"/><text x="160" y="78" class="bowl-digit">' + o.value + '</text>' +
+          BADGES[state] + candies(o.value) + (o.sealed ? LID : '') +
+          '<path d="M32 188 H288 C284 262 242 300 160 300 C78 300 36 262 32 188 Z" class="bowl-body line"/>' +
+          '<rect x="22" y="176" width="276" height="24" rx="12" class="bowl-rim line"/><rect x="90" y="230" width="140" height="42" rx="10" class="bowl-plate line"/>' +
+          '<text x="160" y="252" class="bowl-name">' + name + '</text>' + ring + '</svg><figcaption>' + esc(caption) + '</figcaption></figure>';
       }
 
       var steps = all('[data-step]');
@@ -360,11 +734,14 @@
         }
       }
 
-      // Комікс-кадр: репліки з'являються по черзі, на екрані лишаються дві останні; сцена й настрої тримаються до наступної зміни.
+      // Комікс-кадр: репліки з'являються по черзі, на екрані лишаються дві останні; сцена, настрої, миска й герої тримаються до наступної зміни.
       function panel(root, index) {
         var stage = $('.panel-stage', root);
         var backdrop = $('.panel-backdrop', root);
-        var catHost = $('[data-cat]', root);
+        var catHost = $('.panel-cat', root);
+        var parrotHost = $('.panel-parrot', root);
+        var chefHost = $('.panel-chef', root);
+        var bowlHost = $('.panel-bowl', root);
         var beats = all('.bubble', root);
         var prev = $('[data-back]', root);
         var next = $('[data-next]', root);
@@ -378,13 +755,26 @@
           }
           return null;
         }
+        // Перемальовуємо лише змінене, щоб анімації не починалися щоразу спочатку.
+        function put(host, key, make) {
+          if (!host || host.getAttribute('data-key') === key) { return; }
+          host.setAttribute('data-key', key);
+          host.innerHTML = make();
+        }
 
         function paint() {
           var scene = latest('scene') || 'room';
+          var parrot = latest('parrot');
+          var chef = latest('chef');
+          var dish = latest('bowl');
+          dish = dish && dish !== 'hidden' ? JSON.parse(dish) : null;
           stage.setAttribute('data-scene', scene);
-          stage.setAttribute('aria-label', 'Сцена: ' + SCENES[scene]);
+          stage.setAttribute('aria-label', 'Сцена: ' + SCENES[scene] + (dish ? ', ' + bowlCaption(dish) : ''));
           if (scene !== shown) { backdrop.replaceChildren(document.getElementById('tpl-' + scene).content.cloneNode(true)); shown = scene; }
           cat(catHost, latest('cat') || 'calm');
+          put(parrotHost, parrot || 'hidden', function () { return parrot && parrot !== 'hidden' ? parrotSvg(parrot) : ''; });
+          put(chefHost, chef || 'hidden', function () { return chef && chef !== 'hidden' ? kryhtaSvg(chef) : ''; });
+          put(bowlHost, JSON.stringify(dish), function () { return dish ? bowlSvg(dish) : ''; });
           beats.forEach(function (b, i) {
             b.hidden = !(i === at || i === at - 1);
             b.classList.toggle('is-new', i === at);
@@ -424,13 +814,85 @@
         });
       })();
 
-      // Здогадка: результат прихований до вибору; повтор очищає лише її саму, а відкритий перехід лишається.
+      // Слова словничка: ті самі значення й малюнки, що в словничку мапи.
+      function icon(paths) { return '<svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + paths + '</svg>'; }
+      var TERMS = {
+        value: { word: 'значення', text: 'Число чи інша відповідь, яку програма запам\'ятала. Наприклад, 3 цукерки.', picture: icon('<circle cx="50" cy="50" r="40"/><path d="M38 34q24 -10 20 8q-4 8 -12 8q20 0 14 16q-8 14 -24 4" fill="none"/>') },
+        variable: { word: 'змінна', text: 'Підписана миска, у якій лежить значення. Ім\'я — на табличці.', picture: icon('<circle cx="50" cy="24" r="18"/><path d="M10 50h80q-4 40 -40 40T10 50Z"/><path d="M32 62h36v14H32Z"/>') },
+        let: { word: 'let', text: 'Слово, яке створює змінну: даєш ім\'я й перше значення.', picture: icon('<path d="M14 56h72q-4 34 -36 34T14 56ZM50 8v32M34 24h32"/>') },
+        assign: { word: 'присвоєння', text: 'Нове значення для миски, яка вже є. Пишеться без let.', picture: icon('<circle cx="24" cy="50" r="18"/><path d="M10 66L38 34M46 50h12M52 42l8 8l-8 8"/><circle cx="78" cy="50" r="18"/>') },
+        mut: { word: 'mut', text: 'Слово-дозвіл: з ним миска відкрита, і її можна змінювати. Без нього — запакована.', picture: icon('<rect x="22" y="46" width="48" height="40" rx="8"/><path d="M34 46V30q0 -18 18 -18t18 14M46 60v12"/>') }
+      };
+
+      // Картка — нативний popover: Esc, «Зрозуміло» і дотик поза нею закривають її. Esc повертає фокус до слова, навіть якщо Tab уже вивів фокус із картки.
+      var escaped = null;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') { return; }
+        escaped = document.querySelector('.term-card:popover-open');
+        if (escaped) { setTimeout(function () { escaped = null; }, 300); }
+      }, true);
+      function wordCard(id) {
+        var t = TERMS[id];
+        var open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'term';
+        open.setAttribute('popovertarget', 'term-' + id);
+        open.appendChild(document.createTextNode(t.word));
+        var mark = document.createElement('span');
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = '?';
+        open.appendChild(mark);
+        var card = document.createElement('span');
+        card.id = 'term-' + id;
+        card.className = 'term-card';
+        card.setAttribute('popover', '');
+        card.setAttribute('role', 'dialog');
+        card.setAttribute('aria-label', 'Словничок: ' + t.word);
+        card.innerHTML = t.picture + '<b></b><span class="term-text"></span>';
+        $('b', card).textContent = t.word;
+        $('.term-text', card).textContent = t.text;
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'term-close';
+        close.setAttribute('popovertarget', 'term-' + id);
+        close.setAttribute('popovertargetaction', 'hide');
+        close.textContent = 'Зрозуміло';
+        card.appendChild(close);
+        card.addEventListener('toggle', function (e) {
+          if (e.newState !== 'closed') { return; }
+          var active = document.activeElement;
+          if (escaped === card || !active || active === document.body || card.contains(active)) { open.focus({ preventScroll: true }); }
+          escaped = null;
+        });
+        return [open, card];
+      }
+      all('[data-words]').forEach(function (host) {
+        host.appendChild(document.createTextNode('Нові слова: '));
+        host.getAttribute('data-words').split(' ').forEach(function (id) {
+          wordCard(id).forEach(function (node) { host.appendChild(node); });
+        });
+      });
+
+      // Здогадка: результат прихований до вибору; повтор очищає лише її саму, а відкритий перехід і картка слова лишаються.
       all('[data-ex]').forEach(function (sec) {
         var choices = all('[data-answer]', sec);
         var labels = choices.map(function (b) { return b.textContent; });
         var answer = $('.guess-answer', sec);
         var result = $('.guess-result', sec);
-        var host = $('[data-cat]', sec);
+        var host = $('.guess-cat', sec);
+        var parrotHost = sec.getAttribute('data-host') === 'parrot';
+        var withError = !!$('.guess-error', sec);
+        var picture = $('.guess-picture', sec);
+        var reveal = $('[data-reveal]', sec);
+
+        // Папуга перевіряє, доки читачка думає, а після вибору зупиняє (помилка) чи схвалює.
+        function setHost(value) {
+          if (parrotHost) { host.innerHTML = parrotSvg(value === 'calm' ? 'checking' : withError ? 'stops' : 'approves'); }
+          else { cat(host, value); }
+        }
+        function setPicture(answered) {
+          if (picture) { picture.innerHTML = bowlSvg({ value: 3, sealed: true, state: answered ? 'stale' : 'plain' }); }
+        }
 
         choices.forEach(function (b, i) {
           b.addEventListener('click', function () {
@@ -440,12 +902,14 @@
             b.setAttribute('data-chosen', '');
             b.textContent = 'Обрано: ' + labels[i];
             // Помилка викликає в Сарделі цікавість, а не страх.
-            cat(host, right ? 'happy' : 'surprised');
+            setHost(right ? 'happy' : 'surprised');
             var verdict = $('[data-verdict]', sec);
             verdict.textContent = right ? VERDICTS.yes : VERDICTS.no;
             verdict.setAttribute('data-ok', String(right));
             all('[data-explain]', sec).forEach(function (p) { p.hidden = p.getAttribute('data-explain') !== id; });
             result.hidden = false;
+            setPicture(true);
+            if (reveal) { reveal.hidden = false; }
             ready[steps.indexOf(sec)] = true;
             paintNav();
             // Вибрана кнопка вимкнена, тож фокус іде до пояснення.
@@ -454,11 +918,13 @@
         });
         $('[data-retry]', sec).addEventListener('click', function () {
           result.hidden = true;
-          cat(host, 'calm');
+          setHost('calm');
+          setPicture(false);
           choices.forEach(function (other, i) { other.disabled = false; other.removeAttribute('data-chosen'); other.textContent = labels[i]; });
           choices[0].focus();
         });
-        cat(host, 'calm');
+        setHost('calm');
+        setPicture(false);
       });
 
       // Перемикання кроків не додає записів до історії браузера: «Назад» браузера веде на мапу.
