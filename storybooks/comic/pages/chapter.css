@@ -24,4 +24,4 @@
 .chapter-code small { color: var(--color-code-word); font-size: 16px; font-weight: 700; }
 .chapter-result { display: flex; justify-content: center; align-items: flex-end; gap: 16px; }
 .chapter-result > .bowl { width: 190px; }
-.chapter-result > .sign { width: 120px; }
+.chapter-result > .sign { width: 170px; }

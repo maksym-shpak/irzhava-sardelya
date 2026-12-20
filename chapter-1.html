@@ -198,7 +198,7 @@
     .panel-stage[data-scene="bowls"] .panel-parrot { top: 3%; right: 2%; bottom: auto; width: 17%; }
     .panel-chef { right: 1%; bottom: 4%; width: 29%; }
     .panel-bowl { left: 34%; bottom: 3%; width: 30%; }
-    .panel-sign { left: 60%; top: 35%; width: 14%; }
+    .panel-sign { left: 41%; top: 20%; width: 24%; }
     .panel-table { bottom: -2%; left: 30%; width: 38%; height: 19%; border: 4px solid var(--color-line); border-radius: 14px 14px 0 0; background: var(--color-planet-3); }
     .panel-rocket-landed { top: 7%; left: 7%; right: auto; width: 11%; transform: none; }
     .panel-stage[data-scene="bowls"] .panel-rocket { animation: none; }
@@ -327,16 +327,16 @@
     .blanket-body { fill: var(--color-planet-4); stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; }
     .blanket-fold { fill: none; stroke: var(--color-line); stroke-width: 4; stroke-linecap: round; opacity: .5; }
     .sign { display: block; width: 100%; height: auto; overflow: visible; }
-    .sign-board { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 6; }
-    .sign-stand { fill: none; stroke: var(--color-line); stroke-width: 12; stroke-linecap: round; }
-    .sign-box { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 6; stroke-dasharray: 16 10; }
-    .sign-mark { fill: none; stroke: var(--color-oops); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
-    .sign[data-value="yes"] .sign-box { fill: var(--color-ok-bg); stroke: var(--color-ok); stroke-dasharray: none; }
+    .sign-rim { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 6; }
+    .sign-well { fill: none; stroke: var(--color-line); stroke-width: 3; }
+    .sign-card { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 4; stroke-dasharray: 10 6; }
+    .sign-mark { fill: none; stroke: var(--color-oops); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .sign[data-value="yes"] .sign-card { fill: var(--color-ok-bg); stroke: var(--color-ok); stroke-width: 5; stroke-dasharray: none; }
     .sign[data-value="yes"] .sign-mark { stroke: var(--color-ok); }
-    .sign-title, .sign-value { fill: var(--color-ink); text-anchor: middle; dominant-baseline: central; }
-    .sign-title { font: 800 40px system-ui, sans-serif; }
-    .sign-value { font: 800 48px system-ui, sans-serif; }
-    .guess-picture > .sign, .chapter-result > .sign { width: 120px; }
+    .sign-word, .sign-name { fill: var(--color-ink); text-anchor: middle; dominant-baseline: central; }
+    .sign-word { font: 800 28px system-ui, sans-serif; }
+    .sign-name { font: 700 26px ui-monospace, Consolas, monospace; }
+    .guess-picture > .sign, .chapter-result > .sign { width: 170px; }
     .chapter-code.screen { color: var(--color-code-string); }
     .chapter-code small { color: var(--color-code-word); font-size: 16px; font-weight: 700; }
     .chapter-card { padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); text-align: center; }
@@ -772,7 +772,7 @@ For more information about this error, try `rustc --explain E0384`.</pre>
             </div>
           </div>
           <div class="chapter-result"></div>
-          <div class="bubble" data-speaker="narrator"><p data-replica>Крихта дістав замовлення: у мисці 5 цукерок, а табличка «Готово» показує «так».</p></div>
+          <div class="bubble" data-speaker="narrator"><p data-replica>Крихта дістав замовлення: у мисці 5 цукерок, а на тарілці ready лежить картка «так».</p></div>
           <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Замовлення доставлено, напарнице! Миска змінилась, а тип — ні. Тепер сплю під ковдрою. Добраніч!</p></div>
           <p class="chapter-note" id="save-note" role="status"></p>
           <a class="button" data-kind="primary" href="index.html">Повернутися на мапу</a>
@@ -917,19 +917,18 @@ For more information about this error, try `rustc --explain E0384`.</pre>
           '<text x="160" y="252" class="bowl-name">' + name + '</text>' + ring + '</svg><figcaption>' + esc(caption) + '</figcaption></figure>';
       }
 
-      // Табличка «Готово»: стани різняться формою рамки, значком і словом, а не лише кольором.
+      // Тарілка ready: стани різняться формою й рамкою картки, значком і словом, а не лише кольором.
       var SIGN_MARKS = {
-        no: '<rect x="30" y="64" width="140" height="116" rx="16" class="sign-box"/><path d="M82 84 l36 36 m0 -36 l-36 36" class="sign-mark"/>',
-        yes: '<circle cx="100" cy="126" r="60" class="sign-box"/><path d="M76 106 l16 18 l32 -36" class="sign-mark"/>'
+        no: '<rect x="62" y="40" width="116" height="60" rx="8" class="sign-card"/><path d="M74 62 l16 16 m0 -16 l-16 16" class="sign-mark"/>',
+        yes: '<rect x="62" y="40" width="116" height="60" rx="30" class="sign-card"/><path d="M72 70 l9 10 l17 -20" class="sign-mark"/>'
       };
       function readySvg(value) {
-        return '<svg class="sign" data-value="' + value + '" viewBox="0 0 200 230" role="img" aria-label="Готово: ' + READY_WORDS[value] + '">' +
-          '<path d="M100 190 v34 M70 224 h60" class="sign-stand"/><rect x="6" y="6" width="188" height="188" rx="22" class="sign-board"/>' +
-          '<text x="100" y="36" class="sign-title">Готово</text>' + SIGN_MARKS[value] +
-          '<text x="100" y="155" class="sign-value">' + READY_WORDS[value] + '</text></svg>';
+        return '<svg class="sign" data-value="' + value + '" viewBox="0 0 240 150" role="img" aria-label="Тарілка ready, значення ' + (value === 'yes' ? 'true' : 'false') + ': картка «' + READY_WORDS[value] + '»">' +
+          '<ellipse cx="120" cy="70" rx="112" ry="56" class="sign-rim"/><ellipse cx="120" cy="70" rx="90" ry="42" class="sign-well"/>' +
+          SIGN_MARKS[value] + '<text x="146" y="70" class="sign-word">' + READY_WORDS[value] + '</text>' +
+          '<text x="120" y="136" class="sign-name">ready</text></svg>';
       }
 
-      var steps = all('[data-step]');
       var ready = {};   // індекс кроку → перехід далі відкрито; повтор здогадки його не закриває
       var panels = {};  
       var solved = false; // читачка хоча б раз перевірила програму з mut; живе лише в цьому документі
@@ -1000,7 +999,7 @@ For more information about this error, try `rustc --explain E0384`.</pre>
           var sign = latest('ready');
           dish = dish && dish !== 'hidden' ? JSON.parse(dish) : null;
           stage.setAttribute('data-scene', scene);
-          stage.setAttribute('aria-label', 'Сцена: ' + SCENES[scene] + (dish ? ', ' + bowlCaption(dish) : '') + (sign && sign !== 'hidden' ? ', готово: ' + READY_WORDS[sign] : ''));
+          stage.setAttribute('aria-label', 'Сцена: ' + SCENES[scene] + (dish ? ', ' + bowlCaption(dish) : '') + (sign && sign !== 'hidden' ? ', тарілка ready: ' + (sign === 'yes' ? 'true' : 'false') + ', картка «' + READY_WORDS[sign] + '»' : ''));
           if (scene !== shown) { backdrop.replaceChildren(document.getElementById('tpl-' + scene).content.cloneNode(true)); shown = scene; }
           cat(catHost, latest('cat') || 'calm');
           put(parrotHost, parrot || 'hidden', function () { return parrot && parrot !== 'hidden' ? parrotSvg(parrot) : ''; });

@@ -3,20 +3,20 @@ import "./ReadySign.css";
 export const READY = { no: "ні", yes: "так" } as const;
 export type Ready = keyof typeof READY;
 
-// Стани різняться формою рамки, значком і словом, а не лише кольором.
+// Стани різняться формою й рамкою картки, значком і словом, а не лише кольором.
 const MARKS: Record<Ready, string> = {
-  no: `<rect x="30" y="64" width="140" height="116" rx="16" class="sign-box"/><path d="M82 84 l36 36 m0 -36 l-36 36" class="sign-mark"/>`,
-  yes: `<circle cx="100" cy="126" r="60" class="sign-box"/><path d="M76 106 l16 18 l32 -36" class="sign-mark"/>`,
+  no: `<rect x="62" y="40" width="116" height="60" rx="8" class="sign-card"/><path d="M74 62 l16 16 m0 -16 l-16 16" class="sign-mark"/>`,
+  yes: `<rect x="62" y="40" width="116" height="60" rx="30" class="sign-card"/><path d="M72 70 l9 10 l17 -20" class="sign-mark"/>`,
 };
 
-/** Табличка «Готово»: значення «так чи ні». */
+/** Пласка тарілка `ready` з однією карткою: значення «так чи ні». */
 export function readySign(value: Ready): string {
   return `
-<svg class="sign" data-value="${value}" viewBox="0 0 200 230" role="img" aria-label="Готово: ${READY[value]}">
-  <path d="M100 190 v34 M70 224 h60" class="sign-stand"/>
-  <rect x="6" y="6" width="188" height="188" rx="22" class="sign-board"/>
-  <text x="100" y="36" class="sign-title">Готово</text>
+<svg class="sign" data-value="${value}" viewBox="0 0 240 150" role="img" aria-label="Тарілка ready, значення ${value === "yes" ? "true" : "false"}: картка «${READY[value]}»">
+  <ellipse cx="120" cy="70" rx="112" ry="56" class="sign-rim"/>
+  <ellipse cx="120" cy="70" rx="90" ry="42" class="sign-well"/>
   ${MARKS[value]}
-  <text x="100" y="155" class="sign-value">${READY[value]}</text>
+  <text x="146" y="70" class="sign-word">${READY[value]}</text>
+  <text x="120" y="136" class="sign-name">ready</text>
 </svg>`;
 }
