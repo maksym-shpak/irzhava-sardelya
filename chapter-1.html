@@ -320,6 +320,70 @@
     @keyframes parrot-crest { to { transform: rotate(8deg); } }
     @keyframes parrot-scan { from { transform: translate(8px, 8px); } to { transform: translate(-90px, -22px); } }
     @keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.2); } }
+    .panel-sleep .panel-stage { border-bottom: 0; }
+    .panel-sleep .panel-cat { z-index: 0; }
+    .panel-sleep .panel-blanket { z-index: 1; }
+    .panel-blanket { position: absolute; bottom: 7%; left: 9%; width: 46%; }
+    .blanket-body { fill: var(--color-planet-4); stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; }
+    .blanket-fold { fill: none; stroke: var(--color-line); stroke-width: 4; stroke-linecap: round; opacity: .5; }
+    .sign { display: block; width: 100%; height: auto; overflow: visible; }
+    .sign-board { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 6; }
+    .sign-stand { fill: none; stroke: var(--color-line); stroke-width: 12; stroke-linecap: round; }
+    .sign-box { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 6; stroke-dasharray: 16 10; }
+    .sign-mark { fill: none; stroke: var(--color-oops); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+    .sign[data-value="yes"] .sign-box { fill: var(--color-ok-bg); stroke: var(--color-ok); stroke-dasharray: none; }
+    .sign[data-value="yes"] .sign-mark { stroke: var(--color-ok); }
+    .sign-title, .sign-value { fill: var(--color-ink); text-anchor: middle; dominant-baseline: central; }
+    .sign-title { font: 800 40px system-ui, sans-serif; }
+    .sign-value { font: 800 48px system-ui, sans-serif; }
+    .guess-picture > .sign, .chapter-result > .sign { width: 120px; }
+    .chapter-code.screen { color: var(--color-code-string); }
+    .chapter-code small { color: var(--color-code-word); font-size: 16px; font-weight: 700; }
+    .chapter-card { padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); text-align: center; }
+    .chapter-card ul { display: grid; gap: 12px; padding: 0; list-style: none; font-size: 22px; font-weight: 700; }
+    .chapter-done { display: grid; justify-items: center; gap: 16px; }
+    .chapter-done .stamp { width: 180px; }
+    .chapter-sleepy { width: 100%; max-width: 480px; }
+    .chapter-note { margin: 0; padding: 12px 16px; border: 3px solid var(--color-line); border-radius: 16px; background: var(--color-paper-shade); color: var(--color-ink); font-size: 18px; line-height: 1.5; text-align: center; }
+    .chapter-done .bubble { margin-bottom: 0; }
+    .chapter-done .bubble::after { display: none; }
+    .chapter-result { display: flex; justify-content: center; align-items: flex-end; gap: 16px; }
+    .chapter-result > .bowl { width: 190px; }
+    .stamp { display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto; transform: rotate(-8deg); }
+    .stamp-paper { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 4; }
+    .stamp-dash, .stamp-ring { fill: none; stroke: var(--color-link); stroke-width: 4; }
+    .stamp-dash { stroke-dasharray: 4 7; }
+    .stamp-arc { fill: var(--color-link); font-size: 20px; font-weight: 800; text-anchor: middle; }
+    .stamp-number { fill: var(--color-link); font-size: 64px; font-weight: 800; text-anchor: middle; }
+    .allow { max-width: 640px; margin: 0 auto; padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); container-type: inline-size; }
+    .allow-desk { display: grid; gap: 16px; }
+    .allow-code, .allow-screen, .allow-error { margin: 0; padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text); font-family: ui-monospace, Consolas, monospace; line-height: 1.5; overflow-x: auto; }
+    .allow-code { font-size: 18px; }
+    /* Вставлене слово видно з рамки, а не лише з кольору. */
+    .allow-code mark { border-bottom: 3px solid var(--color-code-word); background: none; color: var(--color-code-word); font-weight: 700; }
+    .allow-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .allow-view { display: flex; align-items: flex-end; justify-content: center; gap: 16px; padding: 12px; border-radius: 16px; background: var(--color-space); }
+    .allow-bowl { width: 190px; }
+    .allow-parrot { width: 120px; }
+    .allow-result { margin-top: 16px; }
+    .allow-hint { margin: 0; padding: 12px 16px; border: 2px dashed var(--color-line); border-radius: 14px; }
+    .allow-verdict { margin: 0 0 12px; padding: 10px 16px; border-radius: 14px; font-weight: 700; }
+    .allow-verdict[data-ok="true"] { background: var(--color-ok-bg); color: var(--color-ok); }
+    .allow-verdict[data-ok="false"] { background: var(--color-oops-bg); color: var(--color-oops); }
+    .allow-screen { display: grid; margin-bottom: 16px; color: var(--color-code-string); font-size: 18px; }
+    .allow-error { margin-bottom: 12px; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .allow-error:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .allow-result ul { margin: 4px 0 12px; padding-left: 24px; }
+    .allow .bubble { max-width: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .sign[data-value="yes"] { animation: sign-pop .5s ease-out; }
+      .stamp { animation: stamp-slam .45s ease-in; }
+      .allow-code mark { animation: allow-insert .35s ease-out; display: inline-block; }
+      .allow-screen span { animation: guess-type .3s ease-out both; animation-delay: calc(var(--i) * .5s); }
+    }
+    @keyframes sign-pop { from { transform: scale(.6); } 70% { transform: scale(1.1); } }
+    @keyframes stamp-slam { from { transform: scale(2.2) rotate(14deg); opacity: 0; } }
+    @keyframes allow-insert { from { transform: translateY(-14px); opacity: 0; } }
     code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
   </style>
 </head>
@@ -571,6 +635,149 @@ For more information about this error, try `rustc --explain E0384`.</pre>
         </div>
         <p class="chapter-words" data-words="mut" data-reveal hidden></p>
       </section>
+
+      <section data-step data-gate="allow" hidden aria-labelledby="h-allow">
+        <h2 id="h-allow" tabindex="-1">Дозволь змінювати</h2>
+        <div class="allow">
+          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Допоможи Крихті: візьми відкриту миску й перевір лист.</p></div>
+          <div class="allow-desk">
+            <div class="allow-program">
+              <pre class="allow-code" role="group" aria-label="Твоя програма"><code></code></pre>
+              <div class="allow-actions"><button type="button" class="button" data-kind="secondary" data-add>Додати mut</button><button type="button" class="button" data-kind="secondary" data-remove disabled>Прибрати mut</button><button type="button" class="button" data-kind="primary" data-check>Перевірити</button></div>
+            </div>
+            <div class="allow-view"><div class="allow-bowl"></div><div class="allow-parrot"></div></div>
+          </div>
+          <div class="allow-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section data-step data-gate="comic" data-branching hidden aria-labelledby="h-changed">
+        <h2 id="h-changed" tabindex="-1">Миска після змін</h2>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-chef"></div><div class="panel-bowl"></div><div class="panel-sign"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="chef" data-branch="solved" data-scene="bowls" data-cat="proud" data-chef="happy" data-parrot="approves" data-bowl='{"value":5,"before":3,"state":"updated"}'><b class="bubble-name">Крихта</b><p data-replica>Бачу 5! Було 3 цукерки, а тепер 5. Ти допомогла, напарнице!</p></div>
+            <div class="bubble" data-speaker="parrot" data-branch="shown" data-scene="bowls" data-cat="proud" data-chef="happy" data-parrot="approves" data-bowl='{"value":5,"before":3,"state":"updated"}'><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Ось виправлений лист. Слово mut після let робить миску відкритою.</p></div>
+            <div class="bubble" data-speaker="chef" data-branch="shown"><b class="bubble-name">Крихта</b><p data-replica>З таким листом було 3 цукерки, а стало 5!</p></div>
+            <div class="bubble" data-speaker="cat" data-branch="end"><b class="bubble-name">Сарделя</b><p data-replica>Було 3, стало 5. Не 8, а рівно 5!</p></div>
+            <div class="bubble" data-speaker="parrot" data-branch="end"><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Усе зійшлося: спершу 3, потім 5. Із mut змінювати можна.</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+        <pre class="chapter-code" role="group" aria-label="Програма з mut">fn main() {
+    let mut candies = 3;
+    println!("Цукерок: {candies}");
+    candies = 5;
+    println!("Цукерок: {candies}");
+}</pre>
+        <pre class="chapter-code screen" role="group" aria-label="Екран">Цукерок: 3
+Цукерок: 5</pre>
+      </section>
+
+      <section data-step data-gate="comic" hidden aria-labelledby="h-kinds">
+        <h2 id="h-kinds" tabindex="-1">Два види записок</h2>
+        <p class="chapter-words" data-words="type integer boolean"></p>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-chef"></div><div class="panel-bowl"></div><div class="panel-sign"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="chef" data-scene="bowls" data-cat="calm" data-chef="calm" data-parrot="calm" data-bowl='{"value":5,"sealed":true}' data-ready="no"><b class="bubble-name">Крихта</b><p data-replica>Ще одне прохання: познач, чи замовлення готове. Відповідь «так» або «ні».</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="surprised"><b class="bubble-name">Сарделя</b><p data-replica>Це ж не цукерки! Це зовсім інша записка.</p></div>
+            <div class="bubble" data-speaker="chef"><b class="bubble-name">Крихта</b><p data-replica>Саме так. У кожного значення є тип: це його вид.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="happy"><b class="bubble-name">Сарделя</b><p data-replica>Число 5 — ціле число. А «так чи ні» — це true або false.</p></div>
+            <div class="bubble" data-speaker="parrot"><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Типи я бачу сам. Бачу 5 — ціле число, бачу false — «так чи ні».</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+        <pre class="chapter-code" role="group" aria-label="Програма">fn main() {
+    <small>ціле число</small>
+    let candies = 5;
+    <small>так чи ні</small>
+    let mut ready = false;
+    println!("Цукерок: {candies}, готово: {ready}");
+}</pre>
+      </section>
+
+      <section data-step data-gate="guess" data-ex="mark-ready" data-correct="c" data-picture="ready" hidden aria-labelledby="h-mark-ready">
+        <h2 id="h-mark-ready" tabindex="-1">Здогадка про типи</h2>
+        <div class="guess">
+          <div class="guess-head">
+            <div class="guess-cat" data-cat></div>
+            <p class="guess-question">Крихта записав let mut ready = false;. Яким рядком показати, що замовлення готове?</p>
+          </div>
+          <pre class="guess-code" role="group" aria-label="Програма"><code>fn main() {
+    let candies = 5;
+    let mut ready = false;
+    println!("Цукерок: {candies}, готово: {ready}");
+}</code></pre>
+          <div class="guess-picture"></div>
+          <div class="guess-choices" role="group" aria-label="Твоя здогадка">
+            <button type="button" class="guess-choice" data-answer="a">ready = 7;</button>
+            <button type="button" class="guess-choice" data-answer="b">ready = "так";</button>
+            <button type="button" class="guess-choice" data-answer="c">ready = true;</button>
+          </div>
+          <div class="guess-answer" aria-live="polite" tabindex="-1">
+            <div class="guess-result" hidden>
+              <p class="guess-verdict" data-verdict></p>
+              <p data-explain="a" hidden>Здається, що mut дозволяє будь-яке нове значення. Але ready — «так чи ні», а 7 — число, і Папуга зупинить запуск.</p>
+              <p data-explain="b" hidden>Це схоже на правду, але «так» у лапках — текст, інший тип. Для «так чи ні» є лише true і false.</p>
+              <p data-explain="c" hidden>Так. true — того самого типу, що й false. Тож mut дозволяє таку заміну.</p>
+              <pre class="guess-code" role="group" aria-label="Виправлена програма"><code>fn main() {
+    let candies = 5;
+    let mut ready = false;
+    println!("Цукерок: {candies}, готово: {ready}");
+    ready = true;
+    println!("Цукерок: {candies}, готово: {ready}");
+}</code></pre>
+              <b>Що на екрані:</b>
+              <pre class="guess-screen"><span style="--i: 0">Цукерок: 5, готово: false</span><span style="--i: 1">Цукерок: 5, готово: true</span></pre>
+              <p>mut дозволяє дати змінній інше значення того самого типу. Тип змінної вона не змінює. Миска candies без mut запакована, тож у ній лишилося 5.</p>
+              <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-step data-gate="complete" hidden aria-labelledby="h-review">
+        <h2 id="h-review" tabindex="-1">Що ми дізналися</h2>
+        <div class="chapter-card">
+          <ul>
+            <li>let створює змінну: ім'я й перше значення.</li>
+            <li>mut дозволяє змінювати змінну, але не її тип.</li>
+            <li>У кожного значення є тип: число, «так чи ні» та інші.</li>
+          </ul>
+          <button type="button" class="button" data-kind="primary" id="complete">Завершити главу</button>
+        </div>
+      </section>
+
+      <section data-step hidden aria-labelledby="h-done">
+        <h2 id="h-done" tabindex="-1">Доставлено!</h2>
+        <div class="chapter-done">
+          <svg class="stamp" viewBox="0 0 200 200" role="img" aria-label="Штамп: планета 1, Таємниця незмінної миски">
+            <circle cx="100" cy="100" r="94" class="stamp-paper"/>
+            <circle cx="100" cy="100" r="86" class="stamp-dash"/>
+            <circle cx="100" cy="100" r="52" class="stamp-ring"/>
+            <path id="stamp-arc-up" d="M32 100 a68 68 0 1 1 136 0" fill="none"/>
+            <text class="stamp-arc"><textPath href="#stamp-arc-up" startOffset="50%">КОСМІЧНА ПОШТА</textPath></text>
+            <text x="100" y="122" class="stamp-number">1</text>
+            <path id="stamp-arc-low" d="M24 100 a76 76 0 0 0 152 0" fill="none"/>
+            <text class="stamp-arc"><textPath href="#stamp-arc-low" startOffset="50%">★ ДОСТАВЛЕНО ★</textPath></text>
+          </svg>
+          <div class="chapter-sleepy">
+            <div class="panel panel-sleep">
+              <div class="panel-stage" data-scene="room" role="img" aria-label="Сарделя спить на дивані під ковдрою">
+                <div class="panel-backdrop"></div>
+                <div class="panel-cat" data-cat data-mood="sleepy"></div>
+                <svg class="panel-blanket" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><path d="M10 118 C6 60 40 22 110 22 C190 22 250 50 292 118 Z" class="blanket-body"/><path d="M60 118 C70 70 100 48 130 44 M130 118 C140 76 160 58 190 52 M200 118 C210 86 226 70 250 64" class="blanket-fold"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-result"></div>
+          <div class="bubble" data-speaker="narrator"><p data-replica>Крихта дістав замовлення: у мисці 5 цукерок, а табличка «Готово» показує «так».</p></div>
+          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Замовлення доставлено, напарнице! Миска змінилась, а тип — ні. Тепер сплю під ковдрою. Добраніч!</p></div>
+          <p class="chapter-note" id="save-note" role="status"></p>
+          <a class="button" data-kind="primary" href="index.html">Повернутися на мапу</a>
+        </div>
+      </section>
     </div>
 
     <nav class="chapter-nav" aria-label="Кроки">
@@ -587,6 +794,8 @@ For more information about this error, try `rustc --explain E0384`.</pre>
       var PARROT_MOODS = { calm: 'спокійний', checking: 'перевіряє лист', approves: 'схвалює', stops: 'зупиняє' };
       var SCENES = { room: 'кімната вночі', space: 'політ', bowls: 'планета Мисок' };
       var VERDICTS = { yes: '✓ Вірно!', no: '↻ Ще не те, але спроба чудова' };
+      var READY_WORDS = { no: 'ні', yes: 'так' };
+      var KEY = 'irzhava-sardelya.chapter.';
 
       function $(sel, root) { return (root || document).querySelector(sel); }
       function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -708,8 +917,22 @@ For more information about this error, try `rustc --explain E0384`.</pre>
           '<text x="160" y="252" class="bowl-name">' + name + '</text>' + ring + '</svg><figcaption>' + esc(caption) + '</figcaption></figure>';
       }
 
+      // Табличка «Готово»: стани різняться формою рамки, значком і словом, а не лише кольором.
+      var SIGN_MARKS = {
+        no: '<rect x="30" y="64" width="140" height="116" rx="16" class="sign-box"/><path d="M82 84 l36 36 m0 -36 l-36 36" class="sign-mark"/>',
+        yes: '<circle cx="100" cy="126" r="60" class="sign-box"/><path d="M76 106 l16 18 l32 -36" class="sign-mark"/>'
+      };
+      function readySvg(value) {
+        return '<svg class="sign" data-value="' + value + '" viewBox="0 0 200 230" role="img" aria-label="Готово: ' + READY_WORDS[value] + '">' +
+          '<path d="M100 190 v34 M70 224 h60" class="sign-stand"/><rect x="6" y="6" width="188" height="188" rx="22" class="sign-board"/>' +
+          '<text x="100" y="36" class="sign-title">Готово</text>' + SIGN_MARKS[value] +
+          '<text x="100" y="155" class="sign-value">' + READY_WORDS[value] + '</text></svg>';
+      }
+
       var steps = all('[data-step]');
       var ready = {};   // індекс кроку → перехід далі відкрито; повтор здогадки його не закриває
+      var panels = {};  // індекс кроку → кадр; крок 9 перемикає гілку реплік
+      var solved = false; // читачка хоча б раз перевірила програму з mut; живе лише в цьому документі
       var current = 0;
 
       var back = $('#back');
@@ -719,14 +942,18 @@ For more information about this error, try `rustc --explain E0384`.</pre>
         $('#progress').value = current + 1;
         $('#count').textContent = 'Крок ' + (current + 1) + ' з ' + TOTAL;
         back.hidden = current === 0 || current === TOTAL - 1;
-        // Поки не перенесено наступний крок, «Далі» не веде на відсутню секцію.
-        forward.hidden = !ready[current] || current + 1 >= steps.length;
+        forward.hidden = !ready[current];
       }
 
       function show(index, focus) {
         current = index;
         all('.term-card:popover-open').forEach(function (card) { card.hidePopover(); });
         steps.forEach(function (s, i) { s.hidden = i !== index; });
+        // Гілку кроку 9 визначає успіх на момент входу; незмінна гілка зберігає позицію кадру.
+        if (steps[index].hasAttribute('data-branching')) {
+          var branch = solved ? 'solved' : 'shown';
+          if (panels[index].branch !== branch) { panels[index].setBranch(branch); }
+        }
         paintNav();
         if (focus !== false) {
           window.scrollTo(0, 0);
@@ -742,7 +969,9 @@ For more information about this error, try `rustc --explain E0384`.</pre>
         var parrotHost = $('.panel-parrot', root);
         var chefHost = $('.panel-chef', root);
         var bowlHost = $('.panel-bowl', root);
-        var beats = all('.bubble', root);
+        var signHost = $('.panel-sign', root);
+        var every = all('.bubble', root);
+        var beats = every;
         var prev = $('[data-back]', root);
         var next = $('[data-next]', root);
         var at = 0;
@@ -767,16 +996,19 @@ For more information about this error, try `rustc --explain E0384`.</pre>
           var parrot = latest('parrot');
           var chef = latest('chef');
           var dish = latest('bowl');
+          var sign = latest('ready');
           dish = dish && dish !== 'hidden' ? JSON.parse(dish) : null;
           stage.setAttribute('data-scene', scene);
-          stage.setAttribute('aria-label', 'Сцена: ' + SCENES[scene] + (dish ? ', ' + bowlCaption(dish) : ''));
+          stage.setAttribute('aria-label', 'Сцена: ' + SCENES[scene] + (dish ? ', ' + bowlCaption(dish) : '') + (sign && sign !== 'hidden' ? ', готово: ' + READY_WORDS[sign] : ''));
           if (scene !== shown) { backdrop.replaceChildren(document.getElementById('tpl-' + scene).content.cloneNode(true)); shown = scene; }
           cat(catHost, latest('cat') || 'calm');
           put(parrotHost, parrot || 'hidden', function () { return parrot && parrot !== 'hidden' ? parrotSvg(parrot) : ''; });
           put(chefHost, chef || 'hidden', function () { return chef && chef !== 'hidden' ? kryhtaSvg(chef) : ''; });
           put(bowlHost, JSON.stringify(dish), function () { return dish ? bowlSvg(dish) : ''; });
-          beats.forEach(function (b, i) {
-            b.hidden = !(i === at || i === at - 1);
+          put(signHost, sign || 'hidden', function () { return sign && sign !== 'hidden' ? readySvg(sign) : ''; });
+          every.forEach(function (b) {
+            var i = beats.indexOf(b);
+            b.hidden = !(i >= 0 && (i === at || i === at - 1));
             b.classList.toggle('is-new', i === at);
           });
           $('.panel-count', root).textContent = (at + 1) + ' з ' + beats.length;
@@ -796,9 +1028,18 @@ For more information about this error, try `rustc --explain E0384`.</pre>
           paint();
         });
         paint();
+        var api = { branch: null, setBranch: function (branch) {
+          api.branch = branch;
+          beats = every.filter(function (b) { var k = b.getAttribute('data-branch'); return !k || k === 'end' || k === branch; });
+          at = 0;
+          paint();
+        } };
+        // Кадри з гілками чекають на вхід у крок; до того показано лише спільне закінчення.
+        if (every.some(function (b) { return b.hasAttribute('data-branch'); })) { api.setBranch(null); }
+        return api;
       }
 
-      all('[data-panel]').forEach(function (root) { panel(root, steps.indexOf(root.closest('[data-step]'))); });
+      all('[data-panel]').forEach(function (root) { var index = steps.indexOf(root.closest('[data-step]')); panels[index] = panel(root, index); });
 
       // Лист: відкритий лист лишається відкритим, коли читачка повертається на крок.
       (function () {
@@ -821,7 +1062,10 @@ For more information about this error, try `rustc --explain E0384`.</pre>
         variable: { word: 'змінна', text: 'Підписана миска, у якій лежить значення. Ім\'я — на табличці.', picture: icon('<circle cx="50" cy="24" r="18"/><path d="M10 50h80q-4 40 -40 40T10 50Z"/><path d="M32 62h36v14H32Z"/>') },
         let: { word: 'let', text: 'Слово, яке створює змінну: даєш ім\'я й перше значення.', picture: icon('<path d="M14 56h72q-4 34 -36 34T14 56ZM50 8v32M34 24h32"/>') },
         assign: { word: 'присвоєння', text: 'Нове значення для миски, яка вже є. Пишеться без let.', picture: icon('<circle cx="24" cy="50" r="18"/><path d="M10 66L38 34M46 50h12M52 42l8 8l-8 8"/><circle cx="78" cy="50" r="18"/>') },
-        mut: { word: 'mut', text: 'Слово-дозвіл: з ним миска відкрита, і її можна змінювати. Без нього — запакована.', picture: icon('<rect x="22" y="46" width="48" height="40" rx="8"/><path d="M34 46V30q0 -18 18 -18t18 14M46 60v12"/>') }
+        mut: { word: 'mut', text: 'Слово-дозвіл: з ним миска відкрита, і її можна змінювати. Без нього — запакована.', picture: icon('<rect x="22" y="46" width="48" height="40" rx="8"/><path d="M34 46V30q0 -18 18 -18t18 14M46 60v12"/>') },
+        type: { word: 'тип', text: 'Вид значення: число й відповідь «так чи ні» — різні типи.', picture: icon('<rect x="10" y="20" width="36" height="60" rx="4"/><circle cx="72" cy="50" r="24"/><path d="M28 34v32M62 50l8 8l14 -16" fill="none"/>') },
+        integer: { word: 'ціле число', text: 'Число без дробів: 3, 5, 12. У Rust такий тип пишуть i32.', picture: icon('<path d="M8 30q18 -16 34 0q-16 16 -34 0ZM50 30q18 -16 34 0q-16 16 -34 0ZM8 58q18 -16 34 0q-16 16 -34 0ZM50 58q18 -16 34 0q-16 16 -34 0ZM29 82q18 -16 34 0q-16 16 -34 0Z"/>') },
+        boolean: { word: 'логічне значення («так чи ні»)', text: 'Лише true («так») або false («ні»). У Rust такий тип пишуть bool.', picture: icon('<rect x="8" y="30" width="84" height="40" rx="20"/><circle cx="68" cy="50" r="14"/><path d="M26 50l6 6l10 -12" fill="none"/>') }
       };
 
       // Картка — нативний popover: Esc, «Зрозуміло» і дотик поза нею закривають її. Esc повертає фокус до слова, навіть якщо Tab уже вивів фокус із картки.
@@ -891,7 +1135,10 @@ For more information about this error, try `rustc --explain E0384`.</pre>
           else { cat(host, value); }
         }
         function setPicture(answered) {
-          if (picture) { picture.innerHTML = bowlSvg({ value: 3, sealed: true, state: answered ? 'stale' : 'plain' }); }
+          if (!picture) { return; }
+          picture.innerHTML = sec.getAttribute('data-picture') === 'ready'
+            ? bowlSvg({ value: 5, sealed: true }) + readySvg(answered ? 'yes' : 'no')
+            : bowlSvg({ value: 3, sealed: true, state: answered ? 'stale' : 'plain' });
         }
 
         choices.forEach(function (b, i) {
@@ -927,10 +1174,110 @@ For more information about this error, try `rustc --explain E0384`.</pre>
         setPicture(false);
       });
 
+      // Крок 8: оголошення, перша перевірка й успіх з mut — три окремі факти.
+      (function () {
+        var sec = $('[data-gate="allow"]');
+        var at = steps.indexOf(sec);
+        var code = $('code', sec);
+        var result = $('.allow-result', sec);
+        var add = $('[data-add]', sec);
+        var remove = $('[data-remove]', sec);
+        var NAME = 'candies';
+        var NAMES = { cat: 'Сарделя', parrot: 'Папуга-Компілятор' };
+        // Діагностику й переклад беремо з кроку 7: так дослівний текст лишається в одному місці.
+        var failure = $('[data-ex="no-mut"]');
+        var diagnostic = $('.guess-error', failure).textContent;
+        var translation = $('.guess-result ul', failure).innerHTML;
+        var HINT = 'Натисни «Перевірити», і Папуга перевірить лист.';
+        var ADVICE = 'Миска все ще запакована. Допиши mut після let і перевір ще раз.';
+        var PRAISE = 'Миска відкрита, лист чистий. Спершу 3, потім 5. Гарна робота, напарнице!';
+        var mutable = false;
+        var checked = false;
+
+        function say(speaker, text) {
+          return '<div class="bubble" data-speaker="' + speaker + '"><b class="bubble-name">' + NAMES[speaker] + '</b><p data-replica>' + esc(text) + '</p></div>';
+        }
+        function parrot(mood) { $('.allow-parrot', sec).innerHTML = parrotSvg(mood); }
+        function dish(o) { $('.allow-bowl', sec).innerHTML = bowlSvg(o); }
+
+        // Стан до перевірки; після першої перевірки старий запис на лічильнику вже «не змінилось».
+        function reset() {
+          code.innerHTML = [
+            'fn main() {',
+            '    let ' + (mutable ? '<mark>mut </mark>' : '') + NAME + ' = 3;',
+            '    println!("Цукерок: {' + NAME + '}");',
+            '    ' + NAME + ' = 5;',
+            '    println!("Цукерок: {' + NAME + '}");',
+            '}'
+          ].join('\n');
+          dish({ value: 3, sealed: !mutable, state: checked ? 'stale' : 'plain' });
+          parrot('checking');
+          result.innerHTML = '<p class="allow-hint">' + esc(HINT) + '</p>';
+        }
+        function toggle(value) {
+          mutable = value;
+          add.disabled = value;
+          remove.disabled = !value;
+          reset();
+          (value ? remove : add).focus();
+        }
+        add.addEventListener('click', function () { toggle(true); });
+        remove.addEventListener('click', function () { toggle(false); });
+        $('[data-check]', sec).addEventListener('click', function () {
+          checked = true;
+          parrot(mutable ? 'approves' : 'stops');
+          if (mutable) {
+            dish({ value: 5, state: 'updated' });
+            result.innerHTML = '<p class="allow-verdict" data-ok="true">✓ Папуга схвалив лист</p>' +
+              '<pre class="allow-screen" role="group" aria-label="Екран"><span style="--i: 0">Цукерок: 3</span><span style="--i: 1">Цукерок: 5</span></pre>' + say('parrot', PRAISE);
+            solved = true;
+          } else {
+            dish({ value: 3, sealed: true, state: 'stale' });
+            result.innerHTML = '<p class="allow-verdict" data-ok="false">↻ Папуга зупинив запуск</p>' +
+              '<pre class="allow-error" role="group" aria-label="Повідомлення компілятора" tabindex="0" lang="en">' + esc(diagnostic) + '</pre>' +
+              '<b>Українською:</b><ul>' + translation + '</ul>' +
+              '<p><b>Програма не запустилась. Виводу немає.</b></p>' + say('parrot', ADVICE);
+          }
+          // Перша перевірка відкриває «Далі» назавжди в цьому проходженні.
+          ready[at] = true;
+          paintNav();
+        });
+        reset();
+      })();
+
+      // Фінал: миска й табличка зі слів кроку 11, сон Сарделі.
+      $('.chapter-result').innerHTML = bowlSvg({ value: 5, sealed: true }) + readySvg('yes');
+      (function () {
+        var sleep = $('.panel-sleep');
+        $('.panel-backdrop', sleep).appendChild(document.getElementById('tpl-room').content.cloneNode(true));
+        cat($('[data-cat]', sleep), 'sleepy');
+      })();
+
+      // Проходження: ключ глави 1 з data-chapter, як у главі 0. Помилки сховища читання не блокують.
+      var raw = document.body.getAttribute('data-chapter');
+      var chapter = /^[0-9]$/.test(raw || '') ? raw : null;
+      function save(value) {
+        if (chapter === null) { return false; }
+        try { window.localStorage.setItem(KEY + chapter, value); return true; } catch (e) { return false; }
+      }
+      function markOpened() {
+        if (chapter === null) { return; }
+        try {
+          if (window.localStorage.getItem(KEY + chapter) !== 'done') { save('in-progress'); }
+        } catch (e) { /* лишаємо як є */ }
+      }
+
+      $('#complete').addEventListener('click', function () {
+        var saved = save('done');
+        $('#save-note').textContent = saved ? 'Проходження збережено.' : 'Проходження не вдалося зберегти, але главу пройдено.';
+        show(steps.length - 1);
+      });
+
       // Перемикання кроків не додає записів до історії браузера: «Назад» браузера веде на мапу.
       back.addEventListener('click', function () { show(current - 1); });
       forward.addEventListener('click', function () { show(current + 1); });
 
+      markOpened();
       show(0, false);
     })();
   </script>
