@@ -17,3 +17,9 @@
 .chapter-done .stamp { width: 180px; }
 .chapter-sleepy { width: 100%; max-width: 480px; }
 .chapter-note { margin: 0; padding: 12px 16px; border: 3px solid var(--color-line); border-radius: 16px; background: var(--color-paper-shade); color: var(--color-ink); font-size: 18px; line-height: 1.5; text-align: center; }
+.chapter-code { margin: 16px auto 0; max-width: 640px; padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text); font-size: 18px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chapter-code.screen { color: var(--color-code-string); }
+.chapter-code small { color: var(--color-code-word); font-size: 16px; font-weight: 700; }
+.chapter-result { display: flex; justify-content: center; align-items: flex-end; gap: 16px; }
+.chapter-result > .bowl { width: 190px; }
+.chapter-result > .sign { width: 120px; }

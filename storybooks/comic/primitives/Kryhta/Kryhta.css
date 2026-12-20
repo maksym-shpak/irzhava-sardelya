@@ -1,0 +1,47 @@
+.kryhta { display: block; width: 100%; height: auto; overflow: visible; }
+
+.kryhta .f-fur { fill: var(--color-kryhta-fur); }
+.kryhta .f-muzzle { fill: var(--color-kryhta-muzzle); }
+.kryhta .f-apron { fill: var(--color-kryhta-apron); }
+.kryhta .f-pocket { fill: var(--color-kryhta-pocket); }
+.kryhta .f-pencil { fill: var(--color-star); }
+.kryhta .f-white { fill: var(--color-cat-white); }
+.kryhta .f-nose { fill: var(--color-cat-nose); }
+.kryhta .f-line { fill: var(--color-cat-line); }
+.kryhta .blush { fill: var(--color-cat-nose); opacity: .55; }
+.kryhta-ground { fill: var(--color-space-deep); opacity: .5; }
+
+.kryhta .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+.kryhta .line-thin { stroke: var(--color-cat-line); stroke-width: 2.5; stroke-linejoin: round; }
+.kryhta .outline { fill: none; stroke: var(--color-cat-line); stroke-width: 5; }
+.kryhta .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; }
+.kryhta .thin { stroke-width: 4; }
+.kryhta .hair { stroke-width: 2.5; }
+.kryhta .whisker { stroke-width: 2.5; }
+.kryhta .stripes { fill: none; stroke: var(--color-kryhta-stripe); stroke-width: 12; stroke-linecap: round; }
+.kryhta .lens { fill: var(--color-paper); fill-opacity: .18; stroke: var(--color-cat-line); stroke-width: 7; }
+
+.kryhta .tail-line, .kryhta .tail-fur { fill: none; stroke-linecap: round; }
+.kryhta .tail-line { stroke: var(--color-cat-line); stroke-width: 42; }
+.kryhta .tail-fur { stroke: var(--color-kryhta-fur); stroke-width: 32; }
+
+.kryhta .arm-line, .kryhta .arm-fur { fill: none; stroke-linecap: round; }
+.kryhta .arm-line { stroke: var(--color-cat-line); stroke-width: 34; }
+.kryhta .arm-fur { stroke: var(--color-kryhta-fur); stroke-width: 24; }
+
+/* Настрій видно з тіла: вуха, окуляри, хвіст і лапки, а не лише рот. */
+.kryhta[data-mood="surprised"] .kryhta-glasses { transform: translate(6px, 26px) rotate(9deg); transform-origin: 200px 172px; }
+.kryhta[data-mood="surprised"] .kryhta-ear-flap { transform: translateY(-20px); }
+.kryhta[data-mood="happy"] .kryhta-ear-flap { transform: translateY(-6px); }
+.kryhta[data-mood="proud"] .kryhta-head { transform: rotate(-6deg); transform-origin: 200px 270px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kryhta-body { animation: kryhta-breathe 2.8s ease-in-out infinite; transform-origin: 200px 424px; }
+  .kryhta-eye { animation: kryhta-blink 3.8s infinite; transform-box: fill-box; transform-origin: center; }
+  .kryhta-tail { animation: kryhta-sway 2.2s ease-in-out infinite alternate; transform-origin: 278px 390px; }
+  .kryhta[data-mood="happy"] .kryhta-tail { animation-duration: .8s; }
+}
+
+@keyframes kryhta-breathe { 50% { transform: scale(1.015, .985); } }
+@keyframes kryhta-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes kryhta-sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
