@@ -981,7 +981,7 @@
         $('[data-retry]', sec).addEventListener('click', function () { retry(sec); });
       });
 
-      // Перемикання кроків не додає записів до історії браузера: «Назад» браузера веде на мапу.
+      // Перемикання кроків не додає записів до історії браузера: «Назад» браузера веде на сторінку, з якої відкрито главу (мапу чи README).
       back.addEventListener('click', function () { show(current - 1); });
       forward.addEventListener('click', function () { show(current + 1); });
 
