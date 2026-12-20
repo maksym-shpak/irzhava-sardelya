@@ -40,7 +40,7 @@ const STEPS = (events: Events): Step[] => {
       ),
     },
     {
-      title: "Два види записок", words: ["type", "integer", "boolean"], place: "before",
+      title: "Миска й тарілка", words: ["type", "integer", "boolean"], place: "before",
       build: (_, next) => together(
         comicPanel(text.TWO_KINDS, next),
         html(`<pre class="chapter-code" role="group" aria-label="Програма">${text.LABELLED.map(({ label, code: line }) => (label ? `    <small>${label}</small>\n` : "") + escapeHtml(line)).join("\n")}</pre>`),

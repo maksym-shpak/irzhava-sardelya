@@ -521,8 +521,8 @@
             <div class="bubble" data-speaker="chef" data-bowl='{"value":3,"highlight":"value"}'><b class="bubble-name">Крихта</b><p data-replica>Привіт! Я Крихта. Це моя миска, у ній 3 цукерки. Число 3 — це значення.</p></div>
             <div class="bubble" data-speaker="cat" data-cat="surprised"><b class="bubble-name">Сарделя</b><p data-replica>А на мисці написано candies?</p></div>
             <div class="bubble" data-speaker="chef" data-chef="happy"><b class="bubble-name">Крихта</b><p data-replica>Так! Англійською candies — «цукерки». У коді імена пишемо англійською.</p></div>
-            <div class="bubble" data-speaker="chef" data-chef="calm" data-bowl='{"value":3,"highlight":"name"}'><b class="bubble-name">Крихта</b><p data-replica>Миска з іменем і значенням усередині — це змінна.</p></div>
-            <div class="bubble" data-speaker="cat" data-cat="proud"><b class="bubble-name">Сарделя</b><p data-replica>Ага! Змінна — це підписана миска зі значенням. Запишемо її в код!</p></div>
+            <div class="bubble" data-speaker="chef" data-chef="calm" data-bowl='{"value":3,"highlight":"name"}'><b class="bubble-name">Крихта</b><p data-replica>Посуд із підписом-іменем і значенням усередині — це змінна. Моя миска — перший приклад.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="proud"><b class="bubble-name">Сарделя</b><p data-replica>Ага! Змінна — це підписаний посуд зі значенням. Перший приклад — миска candies. Запишемо її в код!</p></div>
           </div>
           <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
         </div>
@@ -532,7 +532,7 @@
         <h2 id="h-first-let" tabindex="-1">Здогадка про let</h2>
         <p class="chapter-words chapter-words-before" data-words="let"></p>
         <div class="guess">
-          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Слово let каже: зроби миску з іменем, поклади значення й запакуй. У println! ім'я в {} замінюється значенням.</p></div>
+          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Слово let каже: зроби змінну: дай посудові ім'я, поклади значення й запакуй. У println! ім'я в {} замінюється значенням.</p></div>
           <div class="guess-head">
             <div class="guess-cat" data-cat></div>
             <p class="guess-question">Ось запис для миски Крихти. Що з'явиться на екрані?</p>
@@ -550,11 +550,11 @@
             <div class="guess-result" hidden>
               <p class="guess-verdict" data-verdict></p>
               <p data-explain="a" hidden>Здається, що все в лапках — просто текст. Але ім'я у фігурних дужках println! замінює значенням.</p>
-              <p data-explain="b" hidden>Так. let створив миску candies зі значенням 3, а {candies} дістало це значення.</p>
+              <p data-explain="b" hidden>Так. let створив змінну candies зі значенням 3, а {candies} дістало це значення.</p>
               <p data-explain="c" hidden>Здається, що let лише записує. Це правда, але наступний рядок із println! показує значення.</p>
               <b>Що на екрані:</b>
               <pre class="guess-screen"><span style="--i: 0">Цукерок: 3</span></pre>
-              <p>let створює змінну: даєш ім'я й перше значення. Миска запакована, у ній 3 цукерки.</p>
+              <p>let створює змінну: даєш ім'я й перше значення. Миска candies запакована, у ній 3 цукерки.</p>
               <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
             </div>
           </div>
@@ -570,8 +570,8 @@
             <div class="bubble" data-speaker="chef" data-scene="bowls" data-cat="calm" data-chef="surprised" data-bowl='{"value":3,"sealed":true}'><b class="bubble-name">Крихта</b><p data-replica>Ой! До мене йдуть гості. Треба, щоб цукерок стало 5!</p></div>
             <div class="bubble" data-speaker="cat" data-cat="worried"><b class="bubble-name">Сарделя</b><p data-replica>Миска запакована. Як зробити, щоб у ній стало 5?</p></div>
             <div class="bubble" data-speaker="cat" data-cat="happy" data-parrot="checking"><b class="bubble-name">Сарделя</b><p data-replica>Знаю! Напишу просто candies = 5; — без let, бо миска вже є.</p></div>
-            <div class="bubble" data-speaker="cat" data-cat="calm"><b class="bubble-name">Сарделя</b><p data-replica>Нове значення для миски, яка вже є, — це присвоєння.</p></div>
-            <div class="bubble" data-speaker="chef" data-chef="calm"><b class="bubble-name">Крихта</b><p data-replica>Це не ще 5 зверху. Треба, щоб у мисці було рівно 5.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="calm"><b class="bubble-name">Сарделя</b><p data-replica>Нове значення для змінної, яка вже є, — це присвоєння.</p></div>
+            <div class="bubble" data-speaker="chef" data-chef="calm"><b class="bubble-name">Крихта</b><p data-replica>Це не ще 5 зверху. Старе значення замінюється: має бути рівно 5.</p></div>
             <div class="bubble" data-speaker="cat" data-cat="proud"><b class="bubble-name">Сарделя</b><p data-replica>Зараз перевіримо, чи Папуга пропустить такий лист.</p></div>
           </div>
           <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
@@ -675,16 +675,16 @@ For more information about this error, try `rustc --explain E0384`.</pre>
       </section>
 
       <section data-step data-gate="comic" hidden aria-labelledby="h-kinds">
-        <h2 id="h-kinds" tabindex="-1">Два види записок</h2>
+        <h2 id="h-kinds" tabindex="-1">Миска й тарілка</h2>
         <p class="chapter-words chapter-words-before" data-words="type integer boolean"></p>
         <div class="panel" data-panel>
           <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-chef"></div><div class="panel-bowl"></div><div class="panel-sign"></div></div>
           <div class="panel-talk" aria-live="polite">
-            <div class="bubble" data-speaker="chef" data-scene="bowls" data-cat="calm" data-chef="calm" data-parrot="calm" data-bowl='{"value":5,"sealed":true}' data-ready="no"><b class="bubble-name">Крихта</b><p data-replica>Ще одне прохання: познач, чи замовлення готове. Відповідь «так» або «ні».</p></div>
-            <div class="bubble" data-speaker="cat" data-cat="surprised"><b class="bubble-name">Сарделя</b><p data-replica>Це ж не цукерки! Це зовсім інша записка.</p></div>
-            <div class="bubble" data-speaker="chef"><b class="bubble-name">Крихта</b><p data-replica>Саме так. У кожного значення є тип: це його вид.</p></div>
-            <div class="bubble" data-speaker="cat" data-cat="happy"><b class="bubble-name">Сарделя</b><p data-replica>Число 5 — ціле число. А «так чи ні» — це true або false.</p></div>
-            <div class="bubble" data-speaker="parrot"><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Типи я бачу сам. Бачу 5 — ціле число, бачу false — «так чи ні».</p></div>
+            <div class="bubble" data-speaker="chef" data-scene="bowls" data-cat="calm" data-chef="calm" data-parrot="calm" data-bowl='{"value":5,"sealed":true}' data-ready="no"><b class="bubble-name">Крихта</b><p data-replica>У моєму ресторані для кожного замовлення є миска й тарілка. Допоможи позначити, чи все готово!</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="surprised"><b class="bubble-name">Сарделя</b><p data-replica>У мисці я нарахувала п'ять цукерок. А навіщо тарілка?</p></div>
+            <div class="bubble" data-speaker="chef"><b class="bubble-name">Крихта</b><p data-replica>На ній лежить одна картка — «так» або «ні». Для різних видів значень у нас різний посуд!</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="happy"><b class="bubble-name">Сарделя</b><p data-replica>Вид значення називається типом! У мисці — ціле число, на тарілці — відповідь «так чи ні».</p></div>
+            <div class="bubble" data-speaker="parrot"><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Я впізнаю тип за значенням. Бачу 5 — ціле число. Бачу false — «ні». А true означає «так».</p></div>
           </div>
           <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
         </div>
@@ -718,9 +718,9 @@ For more information about this error, try `rustc --explain E0384`.</pre>
           <div class="guess-answer" aria-live="polite" tabindex="-1">
             <div class="guess-result" hidden>
               <p class="guess-verdict" data-verdict></p>
-              <p data-explain="a" hidden>Здається, що mut дозволяє будь-яке нове значення. Але ready — «так чи ні», а 7 — число, і Папуга зупинить запуск.</p>
-              <p data-explain="b" hidden>Це схоже на правду, але «так» у лапках — текст, інший тип. Для «так чи ні» є лише true і false.</p>
-              <p data-explain="c" hidden>Так. true — того самого типу, що й false. Тож mut дозволяє таку заміну.</p>
+              <p data-explain="a" hidden>Здається, що mut дозволяє будь-яке нове значення. Але сім — ціле число, для нього підходить миска. Тарілка готовності приймає лише логічне значення, тож Папуга зупинить запуск.</p>
+              <p data-explain="b" hidden>Це схоже на правду, але слово в лапках — текст. У Rust логічну відповідь «так» записують як true.</p>
+              <p data-explain="c" hidden>Так. false і true мають один тип, тому з mut можна замінити картку на тій самій тарілці.</p>
               <pre class="guess-code" role="group" aria-label="Виправлена програма"><code>fn main() {
     let candies = 5;
     let mut ready = false;
@@ -730,7 +730,7 @@ For more information about this error, try `rustc --explain E0384`.</pre>
 }</code></pre>
               <b>Що на екрані:</b>
               <pre class="guess-screen"><span style="--i: 0">Цукерок: 5, готово: false</span><span style="--i: 1">Цукерок: 5, готово: true</span></pre>
-              <p>mut дозволяє дати змінній інше значення того самого типу. Тип змінної вона не змінює. Миска candies без mut запакована, тож у ній лишилося 5.</p>
+              <p>mut дозволяє замінити значення іншим того самого типу. Форма посуду, а з нею й тип, лишається сталою. Миска candies без mut запакована, тож у ній лишилося 5.</p>
               <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
             </div>
           </div>
@@ -741,9 +741,9 @@ For more information about this error, try `rustc --explain E0384`.</pre>
         <h2 id="h-review" tabindex="-1">Що ми дізналися</h2>
         <div class="chapter-card">
           <ul>
-            <li>let створює змінну: ім'я й перше значення.</li>
-            <li>mut дозволяє змінювати змінну, але не її тип.</li>
-            <li>У кожного значення є тип: число, «так чи ні» та інші.</li>
+            <li>let створює змінну: підписаний посуд з іменем і першим значенням.</li>
+            <li>mut дозволяє замінити значення іншим того самого типу. Форма посуду не змінюється.</li>
+            <li>У кожного значення є тип: для цілого числа — миска, для «так чи ні» — тарілка.</li>
           </ul>
           <button type="button" class="button" data-kind="primary" id="complete">Завершити главу</button>
         </div>
@@ -772,8 +772,8 @@ For more information about this error, try `rustc --explain E0384`.</pre>
             </div>
           </div>
           <div class="chapter-result"></div>
-          <div class="bubble" data-speaker="narrator"><p data-replica>Крихта дістав замовлення: у мисці 5 цукерок, а на тарілці ready лежить картка «так».</p></div>
-          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Замовлення доставлено, напарнице! Миска змінилась, а тип — ні. Тепер сплю під ковдрою. Добраніч!</p></div>
+          <div class="bubble" data-speaker="narrator"><p data-replica>Крихта дістав замовлення: у запакованій мисці 5 цукерок, а на тарілці ready лежить картка «так».</p></div>
+          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Замовлення доставлено, напарнице! На тарілці картка змінилась, а тип і форма посуду — ні. Тепер сплю під ковдрою. Добраніч!</p></div>
           <p class="chapter-note" id="save-note" role="status"></p>
           <a class="button" data-kind="primary" href="index.html">Повернутися на мапу</a>
         </div>
