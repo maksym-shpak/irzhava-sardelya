@@ -16,11 +16,11 @@ const FIRST_DELIVERY: Beat[] = [
 
 const BOWLS: Beat[] = [
   { scene: "bowls", cat: "happy", chef: "calm", bowl: { value: 3, highlight: "value" }, speaker: "chef", text: "Привіт! Я Крихта. Це моя миска, у ній 3 цукерки. Число 3 — це значення." },
-  { cat: "proud", bowl: { value: 3, highlight: "name" }, speaker: "chef", text: "Миска з іменем і значенням усередині — це змінна." },
+  { cat: "proud", bowl: { value: 3, highlight: "name" }, speaker: "chef", text: "Посуд із підписом-іменем і значенням усередині — це змінна. Моя миска — перший приклад." },
   { cat: "worried", chef: "surprised", parrot: "checking", bowl: { value: 3, sealed: true }, speaker: "chef", text: "Ой! Треба, щоб цукерок стало 5!" },
   { cat: "proud", chef: "happy", parrot: "approves", bowl: { value: 5, before: 3, state: "updated" }, speaker: "chef", text: "Бачу 5! Ти допомогла, напарнице!" },
-  { cat: "surprised", chef: "calm", parrot: "calm", bowl: { value: 5, sealed: true }, ready: "no", speaker: "chef", text: "Познач, чи замовлення готове." },
-  { cat: "happy", chef: "happy", ready: "yes", speaker: "cat", text: "Готово! Відповідь — «так»." },
+  { cat: "surprised", chef: "calm", parrot: "calm", bowl: { value: 5, sealed: true }, ready: "no", speaker: "chef", text: "У мене ще тарілка ready: на ній картка «так» або «ні»." },
+  { cat: "happy", chef: "happy", ready: "yes", speaker: "cat", text: "Готово! Кладу картку «так» на тарілку." },
 ];
 
 export const BowlPlanet: StoryObj = {

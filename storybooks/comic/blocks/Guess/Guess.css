@@ -22,5 +22,5 @@
 .guess .bubble { max-width: none; }
 .guess-picture { display: flex; justify-content: center; align-items: flex-end; gap: 16px; margin-top: 16px; padding: 12px; border-radius: 16px; background: var(--color-space); }
 .guess-picture > .bowl { width: 190px; }
-.guess-picture > .sign { width: 120px; }
+.guess-picture > .sign { width: 170px; }
 .guess-error { font-size: 16px; }

@@ -54,7 +54,10 @@ export function chapterShell(number: number, title: string, steps: Step[], event
       if (step.words) {
         const words = html(`<p class="chapter-words">Нові слова: ${step.words.map((word) => term(word)).join(" ")}</p>`);
         // `before` — слова потрібні для вибору, тож стоять над кроком; `answered` — з'являються після відповіді.
-        if (step.place === "before") section.querySelector("h2")!.after(words);
+        if (step.place === "before") {
+          words.firstElementChild!.classList.add("chapter-words-before");
+          section.querySelector("h2")!.after(words);
+        }
         else section.append(words);
         if (step.place === "answered") { words.hidden = true; section.addEventListener("click", () => { words.hidden = !ready.has(index); }); }
       }

@@ -72,30 +72,30 @@ export const BOWL: Beat[] = [
   { bowl: { value: 3, highlight: "value" }, speaker: "chef", text: "Привіт! Я Крихта. Це моя миска, у ній 3 цукерки. Число 3 — це значення." },
   { cat: "surprised", speaker: "cat", text: "А на мисці написано candies?" },
   { chef: "happy", speaker: "chef", text: "Так! Англійською candies — «цукерки». У коді імена пишемо англійською." },
-  { chef: "calm", bowl: { value: 3, highlight: "name" }, speaker: "chef", text: "Миска з іменем і значенням усередині — це змінна." },
-  { cat: "proud", speaker: "cat", text: "Ага! Змінна — це підписана миска зі значенням. Запишемо її в код!" },
+  { chef: "calm", bowl: { value: 3, highlight: "name" }, speaker: "chef", text: "Посуд із підписом-іменем і значенням усередині — це змінна. Моя миска — перший приклад." },
+  { cat: "proud", speaker: "cat", text: "Ага! Змінна — це підписаний посуд зі значенням. Перший приклад — миска candies. Запишемо її в код!" },
 ];
 
 export const FIRST_LET: Question = {
-  lead: { speaker: "cat", text: "Слово let каже: зроби миску з іменем, поклади значення й запакуй. У println! ім'я в {} замінюється значенням." },
+  lead: { speaker: "cat", text: "Слово let каже: зроби змінну: дай посудові ім'я, поклади значення й запакуй. У println! ім'я в {} замінюється значенням." },
   question: "Ось запис для миски Крихти. Що з'явиться на екрані?",
   code: 'fn main() {\n    let candies = 3;\n    println!("Цукерок: {candies}");\n}',
   choices: [
     { id: "a", label: "Цукерок: candies", explain: "Здається, що все в лапках — просто текст. Але ім'я у фігурних дужках println! замінює значенням." },
-    { id: "b", label: "Цукерок: 3", explain: "Так. let створив миску candies зі значенням 3, а {candies} дістало це значення." },
+    { id: "b", label: "Цукерок: 3", explain: "Так. let створив змінну candies зі значенням 3, а {candies} дістало це значення." },
     { id: "c", label: "Нічого", explain: "Здається, що let лише записує. Це правда, але наступний рядок із println! показує значення." },
   ],
   correct: "b",
   screen: ["Цукерок: 3"],
-  after: "let створює змінну: даєш ім'я й перше значення. Миска запакована, у ній 3 цукерки.",
+  after: "let створює змінну: даєш ім'я й перше значення. Миска candies запакована, у ній 3 цукерки.",
 };
 
 export const NEW_ORDER: Beat[] = [
   { scene: "bowls", cat: "calm", chef: "surprised", bowl: { value: 3, sealed: true }, speaker: "chef", text: "Ой! До мене йдуть гості. Треба, щоб цукерок стало 5!" },
   { cat: "worried", speaker: "cat", text: "Миска запакована. Як зробити, щоб у ній стало 5?" },
   { cat: "happy", parrot: "checking", speaker: "cat", text: "Знаю! Напишу просто candies = 5; — без let, бо миска вже є." },
-  { cat: "calm", speaker: "cat", text: "Нове значення для миски, яка вже є, — це присвоєння." },
-  { chef: "calm", speaker: "chef", text: "Це не ще 5 зверху. Треба, щоб у мисці було рівно 5." },
+  { cat: "calm", speaker: "cat", text: "Нове значення для змінної, яка вже є, — це присвоєння." },
+  { chef: "calm", speaker: "chef", text: "Це не ще 5 зверху. Старе значення замінюється: має бути рівно 5." },
   { cat: "proud", speaker: "cat", text: "Зараз перевіримо, чи Папуга пропустить такий лист." },
 ];
 
@@ -136,11 +136,11 @@ export const CHANGED_END: Beat[] = [
 export const CHANGED_CODE = 'fn main() {\n    let mut candies = 3;\n    println!("Цукерок: {candies}");\n    candies = 5;\n    println!("Цукерок: {candies}");\n}';
 
 export const TWO_KINDS: Beat[] = [
-  { scene: "bowls", cat: "calm", chef: "calm", parrot: "calm", bowl: { value: 5, sealed: true }, ready: "no", speaker: "chef", text: "Ще одне прохання: познач, чи замовлення готове. Відповідь «так» або «ні»." },
-  { cat: "surprised", speaker: "cat", text: "Це ж не цукерки! Це зовсім інша записка." },
-  { speaker: "chef", text: "Саме так. У кожного значення є тип: це його вид." },
-  { cat: "happy", speaker: "cat", text: "Число 5 — ціле число. А «так чи ні» — це true або false." },
-  { speaker: "parrot", text: "Типи я бачу сам. Бачу 5 — ціле число, бачу false — «так чи ні»." },
+  { scene: "bowls", cat: "calm", chef: "calm", parrot: "calm", bowl: { value: 5, sealed: true }, ready: "no", speaker: "chef", text: "У моєму ресторані для кожного замовлення є миска й тарілка. Допоможи позначити, чи все готово!" },
+  { cat: "surprised", speaker: "cat", text: "У мисці я нарахувала п'ять цукерок. А навіщо тарілка?" },
+  { speaker: "chef", text: "На ній лежить одна картка — «так» або «ні». Для різних видів значень у нас різний посуд!" },
+  { cat: "happy", speaker: "cat", text: "Вид значення називається типом! У мисці — ціле число, на тарілці — відповідь «так чи ні»." },
+  { speaker: "parrot", text: "Я впізнаю тип за значенням. Бачу 5 — ціле число. Бачу false — «ні». А true означає «так»." },
 ];
 
 const READY_START = 'fn main() {\n    let candies = 5;\n    let mut ready = false;\n    println!("Цукерок: {candies}, готово: {ready}");\n}';
@@ -158,22 +158,22 @@ export const MARK_READY: Question = {
   question: "Крихта записав let mut ready = false;. Яким рядком показати, що замовлення готове?",
   code: READY_START,
   choices: [
-    { id: "a", label: "ready = 7;", explain: "Здається, що mut дозволяє будь-яке нове значення. Але ready — «так чи ні», а 7 — число, і Папуга зупинить запуск." },
-    { id: "b", label: 'ready = "так";', explain: "Це схоже на правду, але «так» у лапках — текст, інший тип. Для «так чи ні» є лише true і false." },
-    { id: "c", label: "ready = true;", explain: "Так. true — того самого типу, що й false. Тож mut дозволяє таку заміну." },
+    { id: "a", label: "ready = 7;", explain: "Здається, що mut дозволяє будь-яке нове значення. Але сім — ціле число, для нього підходить миска. Тарілка готовності приймає лише логічне значення, тож Папуга зупинить запуск." },
+    { id: "b", label: 'ready = "так";', explain: "Це схоже на правду, але слово в лапках — текст. У Rust логічну відповідь «так» записують як true." },
+    { id: "c", label: "ready = true;", explain: "Так. false і true мають один тип, тому з mut можна замінити картку на тій самій тарілці." },
   ],
   correct: "c",
   picture: (answered) => bowl({ value: 5, sealed: true }) + readySign(answered ? "yes" : "no"),
   program: READY_START.replace(/\n}$/, '\n    ready = true;\n    println!("Цукерок: {candies}, готово: {ready}");\n}'),
   screen: ["Цукерок: 5, готово: false", "Цукерок: 5, готово: true"],
-  after: "mut дозволяє дати змінній інше значення того самого типу. Тип змінної вона не змінює. Миска candies без mut запакована, тож у ній лишилося 5.",
+  after: "mut дозволяє замінити значення іншим того самого типу. Форма посуду, а з нею й тип, лишається сталою. Миска candies без mut запакована, тож у ній лишилося 5.",
 };
 
 export const REVIEW = [
-  "let створює змінну: ім'я й перше значення.",
-  "mut дозволяє змінювати змінну, але не її тип.",
-  "У кожного значення є тип: число, «так чи ні» та інші.",
+  "let створює змінну: підписаний посуд з іменем і першим значенням.",
+  "mut дозволяє замінити значення іншим того самого типу. Форма посуду не змінюється.",
+  "У кожного значення є тип: для цілого числа — миска, для «так чи ні» — тарілка.",
 ];
 
-export const RESULT = "Крихта дістав замовлення: у мисці 5 цукерок, а табличка «Готово» показує «так».";
-export const DELIVERED = "Замовлення доставлено, напарнице! Миска змінилась, а тип — ні. Тепер сплю під ковдрою. Добраніч!";
+export const RESULT = "Крихта дістав замовлення: у запакованій мисці 5 цукерок, а на тарілці ready лежить картка «так».";
+export const DELIVERED = "Замовлення доставлено, напарнице! На тарілці картка змінилась, а тип і форма посуду — ні. Тепер сплю під ковдрою. Добраніч!";

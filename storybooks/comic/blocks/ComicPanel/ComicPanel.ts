@@ -14,7 +14,7 @@ export type Scene = keyof typeof SCENES;
 /** Один крок кадру. Настрій і сцена тримаються, доки наступний крок їх не змінить. */
 export type Beat = {
   speaker: Speaker; text: string; scene?: Scene; cat?: Mood; parrot?: ParrotMood | "hidden";
-  /** Крихта, миска й табличка «Готово»: як і решта, тримаються до наступної зміни. */
+  /** Крихта, миска й тарілка ready: як і решта, тримаються до наступної зміни. */
   chef?: KryhtaMood | "hidden"; bowl?: BowlOptions | "hidden"; ready?: Ready | "hidden";
 };
 
@@ -86,7 +86,7 @@ export function comicPanel(beats: Beat[], onDone?: () => void): HTMLElement {
     stage.dataset.scene = scene;
     const seen = [`Сцена: ${SCENES[scene]}`];
     if (dish !== "hidden") seen.push(bowlCaption(dish));
-    if (ready !== "hidden") seen.push(`готово: ${READY[ready]}`);
+    if (ready !== "hidden") seen.push(`тарілка ready: ${ready === "yes" ? "true" : "false"}, картка «${READY[ready]}»`);
     stage.setAttribute("aria-label", seen.join(", "));
     if (scene !== shown) { find(".panel-backdrop").innerHTML = BACKDROPS[scene]; shown = scene; }
     paint(find(".panel-cat"), cat, () => sardelyaSvg(cat));

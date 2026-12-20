@@ -1,13 +1,14 @@
 .sign { display: block; width: 100%; height: auto; overflow: visible; }
-.sign-board { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 6; }
-.sign-stand { fill: none; stroke: var(--color-line); stroke-width: 12; stroke-linecap: round; }
-.sign-box { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 6; stroke-dasharray: 16 10; }
-.sign-mark { fill: none; stroke: var(--color-oops); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
-.sign[data-value="yes"] .sign-box { fill: var(--color-ok-bg); stroke: var(--color-ok); stroke-dasharray: none; }
+.sign-rim { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 6; }
+.sign-tag { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 3; }
+.sign-well { fill: none; stroke: var(--color-line); stroke-width: 3; }
+.sign-card { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 4; stroke-dasharray: 10 6; }
+.sign-mark { fill: none; stroke: var(--color-oops); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.sign[data-value="yes"] .sign-card { fill: var(--color-ok-bg); stroke: var(--color-ok); stroke-width: 5; stroke-dasharray: none; }
 .sign[data-value="yes"] .sign-mark { stroke: var(--color-ok); }
-.sign-title, .sign-value { fill: var(--color-ink); text-anchor: middle; dominant-baseline: central; }
-.sign-title { font: 800 40px system-ui, sans-serif; }
-.sign-value { font: 800 48px system-ui, sans-serif; }
+.sign-word, .sign-name { fill: var(--color-ink); text-anchor: middle; dominant-baseline: central; }
+.sign-word { font: 800 28px system-ui, sans-serif; }
+.sign-name { font: 700 26px ui-monospace, Consolas, monospace; }
 
 @media (prefers-reduced-motion: no-preference) {
   .sign[data-value="yes"] { animation: sign-pop .5s ease-out; }
