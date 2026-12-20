@@ -14,6 +14,20 @@ const FIRST_DELIVERY: Beat[] = [
   { cat: "happy", parrot: "approves", speaker: "parrot", text: "Навчимо! Лист для комп'ютера називається програмою." },
 ];
 
+const BOWLS: Beat[] = [
+  { scene: "bowls", cat: "happy", chef: "calm", bowl: { value: 3, highlight: "value" }, speaker: "chef", text: "Привіт! Я Крихта. Це моя миска, у ній 3 цукерки. Число 3 — це значення." },
+  { cat: "proud", bowl: { value: 3, highlight: "name" }, speaker: "chef", text: "Миска з іменем і значенням усередині — це змінна." },
+  { cat: "worried", chef: "surprised", parrot: "checking", bowl: { value: 3, sealed: true }, speaker: "chef", text: "Ой! Треба, щоб цукерок стало 5!" },
+  { cat: "proud", chef: "happy", parrot: "approves", bowl: { value: 5, before: 3, state: "updated" }, speaker: "chef", text: "Бачу 5! Ти допомогла, напарнице!" },
+  { cat: "surprised", chef: "calm", parrot: "calm", bowl: { value: 5, sealed: true }, ready: "no", speaker: "chef", text: "Познач, чи замовлення готове." },
+  { cat: "happy", chef: "happy", ready: "yes", speaker: "cat", text: "Готово! Відповідь — «так»." },
+];
+
+export const BowlPlanet: StoryObj = {
+  name: "Планета Мисок",
+  render: () => comicPanel(BOWLS),
+};
+
 export const Story: StoryObj = {
   name: "Перша доставка",
   render: () => comicPanel(FIRST_DELIVERY),

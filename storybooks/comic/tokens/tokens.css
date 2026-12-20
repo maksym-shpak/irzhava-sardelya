@@ -38,6 +38,7 @@
   /* @group Голоси: своє тло репліки для кожного героя. Ім'я також написано над реплікою. */
   --color-voice-cat: #ffe0ee;
   --color-voice-parrot: #d2faf0;
+  --color-voice-chef: #ffedc2;
 
   /* @group Планети: прикраса маршруту; текст лежить на папері, а не на планеті. */
   --color-planet-1: #ff7d9c;
@@ -57,6 +58,13 @@
   --color-cat-flower-lavender: #c9b5ff;
   --color-cat-bag: #3f8f86;
   --color-cat-line: #2b1d18;
+
+  /* @group Крихта: фарби лише для малюнка; контур, білки й носик ті самі, що в Сарделі. */
+  --color-kryhta-fur: #f4b366;
+  --color-kryhta-stripe: #d9853c;
+  --color-kryhta-muzzle: #fff0d6;
+  --color-kryhta-apron: #66c3ff;
+  --color-kryhta-pocket: #b8e4ff;
 
   /* @group Папуга: фарби лише для малюнка; контур той самий, що в Сарделі. */
   --color-parrot-body: #2fbf9b;

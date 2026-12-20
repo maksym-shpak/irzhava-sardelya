@@ -1,0 +1,40 @@
+.bowl { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; margin: 0; }
+.bowl svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bowl figcaption { padding: 4px 14px; border: 3px solid var(--color-line); border-radius: 999px; background: var(--color-paper);
+  color: var(--color-ink); font-size: 16px; font-weight: 700; text-align: center; white-space: nowrap; }
+
+.bowl .line { stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; }
+.bowl-ground { fill: var(--color-space-deep); opacity: .5; }
+.bowl-body { fill: var(--color-planet-4); }
+.bowl-rim, .bowl-plate, .bowl-counter { fill: var(--color-paper); }
+.bowl-candy { stroke: var(--color-line); stroke-width: 3.5; stroke-linejoin: round; }
+.bowl-candy-a { fill: var(--color-planet-1); }
+.bowl-candy-b { fill: var(--color-planet-3); }
+.bowl-candy-c { fill: var(--color-planet-2); }
+.bowl-dome { fill: var(--color-paper); fill-opacity: .15; }
+.bowl-bow { fill: var(--color-action); }
+.bowl-lock { fill: var(--color-paper); }
+.bowl-shackle { fill: none; stroke: var(--color-ink); stroke-width: 4; }
+.bowl-shackle-body { fill: var(--color-ink); }
+.bowl-stem { stroke: var(--color-line); stroke-width: 10; }
+.bowl-digit, .bowl-name { fill: var(--color-ink); text-anchor: middle; dominant-baseline: central; }
+.bowl-digit { font: 800 72px system-ui, sans-serif; }
+.bowl-digit.small { font-size: 40px; fill: var(--color-ink-muted); }
+.bowl-name { font: 700 28px ui-monospace, Consolas, monospace; }
+.bowl-cross { stroke: var(--color-oops); stroke-width: 7; stroke-linecap: round; }
+.bowl-arrow { fill: none; stroke: var(--color-star); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Стан видно з форми: пунктирний лічильник і значок, а виділення — окрема пунктирна рамка. */
+.bowl[data-state="stale"] .bowl-counter { stroke-dasharray: 14 10; }
+.bowl .f-ok { fill: var(--color-ok-bg); }
+.bowl .f-oops { fill: var(--color-oops-bg); }
+.bowl .mark-ok, .bowl .mark-oops { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.bowl .mark-ok { stroke: var(--color-ok); }
+.bowl .mark-oops { stroke: var(--color-oops); }
+.bowl-ring { fill: none; stroke: var(--color-star); stroke-width: 6; stroke-dasharray: 2 14; stroke-linecap: round; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bowl-badge { animation: bowl-pop .5s ease-out; transform-origin: 220px 36px; }
+  .bowl[data-state="updated"] .bowl-digit:not(.small) { animation: bowl-pop .5s ease-out; transform-origin: 160px 76px; }
+}
+@keyframes bowl-pop { from { transform: scale(0); } 70% { transform: scale(1.2); } }

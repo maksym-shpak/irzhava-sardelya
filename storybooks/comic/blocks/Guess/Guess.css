@@ -19,3 +19,8 @@
 }
 @keyframes guess-type { from { transform: translateX(-16px); opacity: 0; } }
 .guess-answer:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.guess .bubble { max-width: none; }
+.guess-picture { display: flex; justify-content: center; align-items: flex-end; gap: 16px; margin-top: 16px; padding: 12px; border-radius: 16px; background: var(--color-space); }
+.guess-picture > .bowl { width: 190px; }
+.guess-picture > .sign { width: 120px; }
+.guess-error { font-size: 16px; }

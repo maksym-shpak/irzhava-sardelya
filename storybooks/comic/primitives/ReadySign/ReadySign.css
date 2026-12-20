@@ -1,0 +1,15 @@
+.sign { display: block; width: 100%; height: auto; overflow: visible; }
+.sign-board { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 6; }
+.sign-stand { fill: none; stroke: var(--color-line); stroke-width: 12; stroke-linecap: round; }
+.sign-box { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 6; stroke-dasharray: 16 10; }
+.sign-mark { fill: none; stroke: var(--color-oops); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.sign[data-value="yes"] .sign-box { fill: var(--color-ok-bg); stroke: var(--color-ok); stroke-dasharray: none; }
+.sign[data-value="yes"] .sign-mark { stroke: var(--color-ok); }
+.sign-title, .sign-value { fill: var(--color-ink); text-anchor: middle; dominant-baseline: central; }
+.sign-title { font: 800 40px system-ui, sans-serif; }
+.sign-value { font: 800 48px system-ui, sans-serif; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sign[data-value="yes"] { animation: sign-pop .5s ease-out; }
+}
+@keyframes sign-pop { from { transform: scale(.6); } 70% { transform: scale(1.1); } }
