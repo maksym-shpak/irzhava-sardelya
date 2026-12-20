@@ -328,6 +328,7 @@
     .blanket-fold { fill: none; stroke: var(--color-line); stroke-width: 4; stroke-linecap: round; opacity: .5; }
     .sign { display: block; width: 100%; height: auto; overflow: visible; }
     .sign-rim { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 6; }
+    .sign-tag { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 3; }
     .sign-well { fill: none; stroke: var(--color-line); stroke-width: 3; }
     .sign-card { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 4; stroke-dasharray: 10 6; }
     .sign-mark { fill: none; stroke: var(--color-oops); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
@@ -923,12 +924,13 @@ For more information about this error, try `rustc --explain E0384`.</pre>
         yes: '<rect x="62" y="40" width="116" height="60" rx="30" class="sign-card"/><path d="M72 70 l9 10 l17 -20" class="sign-mark"/>'
       };
       function readySvg(value) {
-        return '<svg class="sign" data-value="' + value + '" viewBox="0 0 240 150" role="img" aria-label="Тарілка ready, значення ' + (value === 'yes' ? 'true' : 'false') + ': картка «' + READY_WORDS[value] + '»">' +
+        return '<svg class="sign" data-value="' + value + '" viewBox="0 0 240 156" role="img" aria-label="Тарілка ready, значення ' + (value === 'yes' ? 'true' : 'false') + ': картка «' + READY_WORDS[value] + '»">' +
           '<ellipse cx="120" cy="70" rx="112" ry="56" class="sign-rim"/><ellipse cx="120" cy="70" rx="90" ry="42" class="sign-well"/>' +
           SIGN_MARKS[value] + '<text x="146" y="70" class="sign-word">' + READY_WORDS[value] + '</text>' +
-          '<text x="120" y="136" class="sign-name">ready</text></svg>';
+          '<rect x="62" y="116" width="116" height="36" rx="14" class="sign-tag"/><text x="120" y="135" class="sign-name">ready</text></svg>';
       }
 
+      var steps = all('[data-step]');
       var ready = {};   // індекс кроку → перехід далі відкрито; повтор здогадки його не закриває
       var panels = {};  
       var solved = false; // читачка хоча б раз перевірила програму з mut; живе лише в цьому документі

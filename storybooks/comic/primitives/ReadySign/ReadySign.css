@@ -1,5 +1,6 @@
 .sign { display: block; width: 100%; height: auto; overflow: visible; }
 .sign-rim { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 6; }
+.sign-tag { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 3; }
 .sign-well { fill: none; stroke: var(--color-line); stroke-width: 3; }
 .sign-card { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 4; stroke-dasharray: 10 6; }
 .sign-mark { fill: none; stroke: var(--color-oops); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }

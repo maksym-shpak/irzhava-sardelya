@@ -12,11 +12,12 @@ const MARKS: Record<Ready, string> = {
 /** Пласка тарілка `ready` з однією карткою: значення «так чи ні». */
 export function readySign(value: Ready): string {
   return `
-<svg class="sign" data-value="${value}" viewBox="0 0 240 150" role="img" aria-label="Тарілка ready, значення ${value === "yes" ? "true" : "false"}: картка «${READY[value]}»">
+<svg class="sign" data-value="${value}" viewBox="0 0 240 156" role="img" aria-label="Тарілка ready, значення ${value === "yes" ? "true" : "false"}: картка «${READY[value]}»">
   <ellipse cx="120" cy="70" rx="112" ry="56" class="sign-rim"/>
   <ellipse cx="120" cy="70" rx="90" ry="42" class="sign-well"/>
   ${MARKS[value]}
   <text x="146" y="70" class="sign-word">${READY[value]}</text>
-  <text x="120" y="136" class="sign-name">ready</text>
+  <rect x="62" y="116" width="116" height="36" rx="14" class="sign-tag"/>
+  <text x="120" y="135" class="sign-name">ready</text>
 </svg>`;
 }
