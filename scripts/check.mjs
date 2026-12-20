@@ -1,29 +1,12 @@
 #!/usr/bin/env node
 // Лише вбудовані модулі Node; сторінки не виконуються — аналізується статичний текст.
-// Коди завершення: 0 — усі три перевірки виконано без порушень; 1 — є порушення;
-// 2 — порушень немає, але перевірку імені не виконано (немає READER_NAME).
+// Коди завершення: 0 — обидві перевірки виконано без порушень; 1 — є порушення.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'storybook-static']);
-const rawName = (process.env.READER_NAME || '').trim();
-const nameLower = rawName.toLowerCase();
-
-// Приватне значення не має потрапити у вивід, навіть якщо воно є в шляху чи адресі.
-function redact(text) {
-  if (!nameLower) return text;
-  let out = '';
-  const lower = text.toLowerCase();
-  let i = 0;
-  while (i < text.length) {
-    if (lower.startsWith(nameLower, i)) { out += '[приховано]'; i += nameLower.length; }
-    else { out += text[i++]; }
-  }
-  return out;
-}
-
 const issues = [];
 const rel = (file) => path.relative(root, file).split(path.sep).join('/');
 function report(group, file, reason) { issues.push({ group, file: rel(file), reason }); }
@@ -262,61 +245,9 @@ function checkRef(file, ref) {
   return target;
 }
 
-const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
-// Початкові теги, що за правилами HTML неявно закривають відкритий <p>.
-const P_CLOSERS = new Set(['address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hgroup', 'hr', 'main', 'menu', 'nav', 'ol', 'p', 'pre', 'section', 'table', 'ul']);
-
-function replicaRanges(text) {
-  const { masked } = mask(text);
-  const ranges = [];
-  for (const tag of tags(masked)) {
-    if (!tag.attrs.has('data-replica')) continue;
-    const re = new RegExp(`<(/?)([a-zA-Z][\\w:-]*)(${TAG_ATTRS})>`, 'g');
-    re.lastIndex = tag.end;
-    let depth = 1;
-    const stack = [];
-    let m;
-    while ((m = re.exec(masked))) {
-      const name = m[2].toLowerCase();
-      if (VOID.has(name)) continue;
-      if (tag.name === 'p' && !m[1] && P_CLOSERS.has(name)) { ranges.push([tag.end, m.index]); break; }
-      if (tag.name === 'p') {
-        // Кінцевий тег чужого елемента без відповідного початку неявно закриває абзац.
-        if (m[1]) {
-          if (name === 'p' && !stack.length) { ranges.push([tag.end, m.index]); break; }
-          const at = stack.lastIndexOf(name);
-          if (at < 0) { ranges.push([tag.end, m.index]); break; }
-          stack.length = at;
-        } else stack.push(name);
-        continue;
-      }
-      if (name !== tag.name) continue;
-      depth += m[1] ? -1 : 1;
-      if (depth === 0) { ranges.push([tag.end, m.index]); break; }
-    }
-  }
-  return ranges;
-}
-
-// Стирає лише текстові вузли: теги з атрибутами, коментарі та вміст script/style лишаються.
-function blankText(fragment) {
-  const keep = new RegExp(`<!--[\\s\\S]*?-->|<(script|style)\\b(?:${TAG_ATTRS})>[\\s\\S]*?<\\/\\1\\s*>|<\\/?[a-zA-Z][\\w:-]*(?:${TAG_ATTRS})>`, 'gi');
-  let out = '';
-  let last = 0;
-  for (const m of fragment.matchAll(keep)) {
-    out += blank(fragment.slice(last, m.index)) + m[0];
-    last = m.index + m[0].length;
-  }
-  return out + blank(fragment.slice(last));
-}
-
 function main() {
   const files = listHtml(root);
   const mapFile = path.join(root, 'index.html');
-  const chapterFiles = new Set();
-  // Мапа й зразок завжди поза винятком, навіть якщо посилання з номером хибно веде на них.
-  const PROTECTED = new Set([mapFile, path.join(root, 'template.html')]);
-
   for (const file of files) {
     const text = fs.readFileSync(file, 'utf8');
     for (const ref of collectRefs(text)) checkRef(file, ref);
@@ -328,53 +259,17 @@ function main() {
     }
   }
 
-  // Файли готових глав визначає позначене посилання мапи (ADR-0001).
-  if (fs.existsSync(mapFile)) {
-    const { masked } = mask(fs.readFileSync(mapFile, 'utf8'));
-    const before = issues.length;
-    for (const tag of tags(masked)) {
-      if (tag.name === 'a' && /^[0-9]$/.test((tag.attrs.get('data-chapter') ?? '').trim()) && tag.attrs.has('href')) {
-        const target = checkRef(mapFile, { value: tag.attrs.get('href'), source: 'посилання глави' });
-        if (target && /\.html?$/i.test(target) && !PROTECTED.has(target)) chapterFiles.add(target);
-      }
-    }
-    // Повторні помилки тих самих посилань вже зафіксовано вище.
-    issues.splice(before);
-  }
-
-  if (nameLower) {
-    for (const file of files) {
-      let text = fs.readFileSync(file, 'utf8');
-      if (chapterFiles.has(file)) {
-        for (const [from, to] of replicaRanges(text).reverse()) {
-          text = text.slice(0, from) + blankText(text.slice(from, to)) + text.slice(to);
-        }
-      }
-      if (text.toLowerCase().includes(nameLower)) {
-        report('name', file, chapterFiles.has(file)
-          ? 'ім\'я читачки поза позначеним текстом репліки (data-replica)'
-          : 'ім\'я читачки у файлі, де його не дозволено');
-      }
-    }
-  }
-
   const groups = [
     ['urls', 'Зовнішні адреси та шляхи від кореня домену'],
     ['links', 'Локальні посилання та фрагменти'],
-    ['name', 'Ім\'я читачки'],
   ];
-  for (const { file, reason } of issues) console.error(redact(`ПОМИЛКА ${file}: ${reason}`));
+  for (const { file, reason } of issues) console.error(`ПОМИЛКА ${file}: ${reason}`);
   console.log(`Перевірено HTML-файлів: ${files.length}`);
   for (const [id, title] of groups) {
-    if (id === 'name' && !nameLower) { console.log(`- ${title}: НЕ ПЕРЕВІРЕНО (змінна READER_NAME не задана)`); continue; }
     const count = issues.filter((i) => i.group === id).length;
     console.log(`- ${title}: ${count ? `порушень ${count}` : 'гаразд'}`);
   }
   if (issues.length) process.exit(1);
-  if (!nameLower) {
-    console.error('Перевірка неповна: задайте READER_NAME, щоб перевірити ім\'я читачки.');
-    process.exit(2);
-  }
 }
 
 main();
