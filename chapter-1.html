@@ -1270,7 +1270,7 @@ For more information about this error, try `rustc --explain E0384`.</pre>
         show(steps.length - 1);
       });
 
-      // Перемикання кроків не додає записів до історії браузера: «Назад» браузера веде на мапу.
+      // Перемикання кроків не додає записів до історії браузера: «Назад» браузера веде на сторінку, з якої відкрито главу (мапу чи README).
       back.addEventListener('click', function () { show(current - 1); });
       forward.addEventListener('click', function () { show(current + 1); });
 
