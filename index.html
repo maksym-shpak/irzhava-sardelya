@@ -561,8 +561,9 @@
         var started = false;
         for (var k in states) { if (states[k] === 'in-progress') { started = true; } }
         var mood = count ? 'happy' : 'calm';
-        greeting.textContent = count
-          ? 'Перший лист доставлено! Дякую, напарнице.'
+        greeting.textContent = count > 1
+          ? 'Ми доставили вже два листи! Чудова робота, напарнице.'
+          : count ? 'Перший лист доставлено! Дякую, напарнице.'
           : started ? 'Напарнице, лист чекає — повернімося до планети з прапорцем!' : 'Напарнице, торкнися планети з прапорцем — і летимо!';
         cat.setAttribute('data-mood', mood);
         cat.setAttribute('aria-label', 'Сарделя ' + MOODS[mood]);

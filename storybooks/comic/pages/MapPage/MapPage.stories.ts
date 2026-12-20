@@ -8,6 +8,7 @@ export default meta;
 export const First: StoryObj = { name: "Перший візит", render: () => mapPage() };
 export const Started: StoryObj = { name: "Глава 0 у процесі", render: () => mapPage({ 0: "in-progress" }) };
 export const Delivered: StoryObj = { name: "Після глави 0", render: () => mapPage({ 0: "done" }) };
+export const DeliveredTwo: StoryObj = { name: "Після глав 0 і 1", render: () => mapPage({ 0: "done", 1: "done" }, undefined, [0, 1]) };
 /** Заплановані глави не мають ні штампа, ні змінених привітання й паспорта, хоч би що їм передали. */
 export const PlannedIgnored: StoryObj = { name: "Завершена запланована глава", render: () => mapPage({ 5: "done" }) };
 
