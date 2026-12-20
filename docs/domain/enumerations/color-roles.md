@@ -14,7 +14,7 @@
 | Голоси | `voice-cat` `#ffe0ee`, `voice-parrot` `#d2faf0`, `voice-chef` `#ffedc2` | Тло репліки героя; ім'я мовця також написано над реплікою. |
 | Планети | `planet-1`…`planet-5` | Поверхні планет за номером глави (номер за модулем 5). Текст на планетах не пишемо: підписи лежать на небі або на папері. |
 | Сарделя й Папуга | `cat-*`, `parrot-*` | Фарби лише для малюнка героїв, не для тексту чи інтерфейсу. |
-| Крихта | `kryhta-fur`, `kryhta-stripe`, `kryhta-muzzle`, `kryhta-apron`, `kryhta-pocket` | Фарби лише для малюнка кота-кухаря з [глави 1](../../product/scenario-chapter-1.md); на сайті їх ще немає. |
+| Крихта | `kryhta-fur`, `kryhta-stripe`, `kryhta-muzzle`, `kryhta-apron`, `kryhta-pocket` | Фарби лише для малюнка кота-кухаря з [глави 1](../../product/scenario-chapter-1.md); на сайті їх використовує `chapter-1.html` (значення скопійовано зі `storybooks/comic/tokens/tokens.css`). |
 
 ## Правила застосування
 
