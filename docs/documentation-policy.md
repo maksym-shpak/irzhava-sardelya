@@ -37,6 +37,7 @@
 
 - [Індекс домену](domain/core-entities.md)
 - [Навчальна програма](product/curriculum.md)
+- [Сценарій глави 1](product/scenario-chapter-1.md)
 - [Педагогіка](product/pedagogy.md)
 - [Стиль коміксу](product/style.md)
 - [Ліцензії та повторне використання](product/licensing.md)
