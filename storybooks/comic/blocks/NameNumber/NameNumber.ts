@@ -70,7 +70,7 @@ export function nameNumber(task: NameTask, onWon?: () => void): HTMLElement {
     draw(won ? "happy" : "cheer", { secret: won ? "open" : "closed", secretValue: secret, guess, hint });
     history();
     // Окремий рядок для читача екрана: число, підказка й що робити далі, без дублювання малюнка.
-    const spoken = `Назвала ${guess}. Підказка: ${HINTS[hint]}.${hint === "got" ? ` Загадане число — ${secret}.` : ` ${ADVICE[hint]} ${guess}.`}`;
+    const spoken = `Назвала ${guess}. ${hint === "got" ? "Результат" : "Підказка"}: ${HINTS[hint]}.${hint === "got" ? ` Загадане число — ${secret}.` : ` ${ADVICE[hint]} ${guess}.`}`;
     find(".name-live").innerHTML = `${bubble("oracle", task.replies[guess] ?? "")}<span class="name-sr">${escapeHtml(spoken)}</span>`;
     if (won) {
       picks.forEach((pick) => { pick.disabled = true; });

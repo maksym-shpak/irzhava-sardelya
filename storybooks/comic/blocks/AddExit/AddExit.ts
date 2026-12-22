@@ -23,7 +23,7 @@ const CODE = (withBreak: boolean) => [
   "    loop {",
   `        println!("Guess: {guess}");`,
   "        if guess < secret {",
-  `            println!("Higher!");`,
+  `            println!("Більше!");`,
   "            guess = guess + 1;",
   "        } else {",
   `            println!("Вгадала!");`,
