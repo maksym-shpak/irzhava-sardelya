@@ -19,9 +19,9 @@
 
 Місце зберігання не змінює ліцензії. Якщо береш окремий фрагмент, діють умови цього фрагмента. Якщо поширюєш файл з кодом і твором цілком, виконуй обидві ліцензії щодо відповідних частин.
 
-- `index.html`, `chapter-0.html`, `chapter-1.html`, `template.html`: розмітка, стилі й логіка — MIT; репліки й ілюстрації — CC BY-NC-SA 4.0.
+- `index.html`, `chapter-0.html`, `chapter-1.html`, `chapter-2.html`, `template.html`: розмітка, стилі й логіка — MIT; репліки й ілюстрації — CC BY-NC-SA 4.0.
 - `storybooks/comic/primitives/Sardelya/Sardelya.ts`: логіка кнопки й обробка натискання — MIT; SVG-малюнок Сарделі — CC BY-NC-SA 4.0. Так само для інших малюнків, навіть коли їх формує сценарій (наприклад, `parrotSvg`).
-- `storybooks/comic/pages/Chapter0/content.ts` і `storybooks/comic/pages/Chapter1/content.ts`: технічна структура й авторські приклади програм — MIT; репліки й навчальні тексти — CC BY-NC-SA 4.0. Сторонні фрагменти зберігають власні умови.
+- `storybooks/comic/pages/Chapter0/content.ts`, `storybooks/comic/pages/Chapter1/content.ts` і `storybooks/comic/pages/Chapter2/content.ts`: технічна структура й авторські приклади програм — MIT; репліки й навчальні тексти — CC BY-NC-SA 4.0. Сторонні фрагменти зберігають власні умови.
 
 ## Як зазначати авторство
 

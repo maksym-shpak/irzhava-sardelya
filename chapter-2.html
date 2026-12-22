@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Планета 2. Кіт-ворожка — Космічна пошта</title>
+  <style>
+    /* Палітра «Зоряна карамель»: ролі описано в docs/domain/enumerations/color-roles.md. */
+    :root {
+      --color-space: #4b2a86; --color-space-deep: #341a63; --color-star: #fff3a8; --color-on-space: #ffffff;
+      --color-paper: #ffffff; --color-paper-shade: #f0e8ff; --color-ink: #2c1452; --color-ink-muted: #5f4a86; --color-line: #2c1452;
+      --color-action: #ff5fa2; --color-on-action: #2c0a1c; --color-action-alt: #0f766e; --color-on-action-alt: #ffffff;
+      --color-link: #7a22c9; --color-focus: #0098b4;
+      --color-ok: #0f6a3d; --color-ok-bg: #cdf7dd; --color-oops: #8c3a0a; --color-oops-bg: #ffe4c7;
+      --color-code-bg: #25104a; --color-code-text: #ffffff; --color-code-word: #6ff0e0; --color-code-string: #ffd86b;
+      --color-voice-cat: #ffe0ee; --color-voice-parrot: #d2faf0;
+      --color-parrot-body: #2fbf9b; --color-parrot-wing: #168a86; --color-parrot-belly: #d8f7c9; --color-parrot-beak: #ffc233; --color-parrot-crest: #ff6b5e;
+      --color-planet-1: #ff7d9c; --color-planet-2: #3fe0c5; --color-planet-3: #ffc94d; --color-planet-4: #66c3ff; --color-planet-5: #c58bff;
+      --color-cat-fur: #7d6a63; --color-cat-stripe: #463833; --color-cat-rust: #e08a3c; --color-cat-white: #fffdf8; --color-cat-eye: #b9cf4a;
+      --color-cat-nose: #f08fa0; --color-cat-flower-pink: #ffb3cf; --color-cat-flower-lavender: #c9b5ff; --color-cat-bag: #3f8f86; --color-cat-line: #2b1d18;
+      font-family: system-ui, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-space); color: var(--color-on-space); font-size: 20px; line-height: 1.5; }
+    [hidden] { display: none !important; }
+    .shared-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .chapter { max-width: 680px; margin: 0 auto; padding: 16px 20px 40px; }
+    .chapter h1 { margin: 16px 0 0; font-size: 36px; line-height: 1.2; text-align: center; }
+    .chapter h2 { margin: 8px 0 16px; font-size: 24px; line-height: 1.3; text-align: center; }
+    .chapter h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: 8px; }
+    .chapter-top { display: flex; align-items: center; gap: 16px; }
+    .chapter-top progress { flex: 1; height: 16px; border: 2px solid var(--color-line); border-radius: 999px; overflow: hidden; background: var(--color-paper); appearance: none; }
+    .chapter-top progress::-webkit-progress-bar { background: var(--color-paper); }
+    .chapter-top progress::-webkit-progress-value { background: var(--color-action); }
+    .chapter-top progress::-moz-progress-bar { background: var(--color-action); }
+    .chapter-count { font-size: 16px; line-height: 1.4; white-space: nowrap; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+    .chapter-nav [data-kind="primary"] { margin-left: auto; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 56px; padding: 0 24px;
+      border: 3px solid var(--color-line); border-radius: 18px; box-shadow: 0 5px 0 var(--color-line);
+      font: inherit; font-size: 20px; font-weight: 700; line-height: 1.5; text-align: center; text-decoration: none; cursor: pointer; }
+    .button[data-kind="primary"] { background: var(--color-action); color: var(--color-on-action); }
+    .button[data-kind="secondary"] { background: var(--color-action-alt); color: var(--color-on-action-alt); }
+    .button:hover:not(:disabled) { border-style: dashed; }
+    .button:active:not(:disabled) { box-shadow: 0 1px 0 var(--color-line); transform: translateY(4px); }
+    .button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .button:disabled { border-style: dashed; box-shadow: none; background: var(--color-paper-shade); color: var(--color-ink-muted); cursor: default; }
+    .bubble { position: relative; max-width: 34em; margin: 0 0 18px; padding: 12px 20px; border: 3px solid var(--color-line);
+      border-radius: 24px; color: var(--color-ink); font-size: 20px; line-height: 1.5; text-align: left; }
+    .bubble p { margin: 0; }
+    .bubble-name { display: block; font-size: 16px; line-height: 1.4; }
+    .bubble[data-speaker="cat"] { background: var(--color-voice-cat); }
+    .bubble[data-speaker="parrot"] { background: var(--color-voice-parrot); }
+    .bubble[data-speaker="narrator"] { border-radius: 8px; background: var(--color-paper-shade); }
+    .bubble:not([data-speaker="narrator"])::after { content: ""; position: absolute; bottom: -11px; left: 32px; width: 18px; height: 18px;
+      border: solid var(--color-line); border-width: 0 3px 3px 0; background: inherit; transform: rotate(45deg); }
+    .bubble[data-speaker="parrot"]::after { left: auto; right: 32px; }
+    .bubble[data-speaker="cat"] { align-self: flex-start; }
+    .bubble[data-speaker="parrot"] { align-self: flex-end; }
+    .panel { max-width: 640px; margin: 0 auto; border: 4px solid var(--color-line); border-radius: 24px; overflow: hidden; background: var(--color-paper-shade); color: var(--color-ink); }
+    .panel-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 4px solid var(--color-line);
+      background: radial-gradient(var(--color-star) 1.5px, transparent 2.5px) 0 0 / 46px 40px, var(--color-space-deep); }
+    .panel-backdrop > * { position: absolute; display: block; }
+    .panel-cat { position: absolute; bottom: 4%; }
+    .panel-cat { left: 6%; width: 38%; }
+    .panel-stage[data-scene="room"] { background: var(--color-space); }
+    .panel-window { top: 10%; right: 12%; width: 24%; aspect-ratio: 1; border: 6px solid var(--color-paper); border-radius: 50% 50% 8px 8px;
+      background: radial-gradient(var(--color-star) 1.5px, transparent 2.5px) 0 0 / 26px 22px, var(--color-space-deep); }
+    .panel-window i { position: absolute; top: 24%; left: 30%; width: 30%; aspect-ratio: 1; border-radius: 50%; box-shadow: -10px 4px 0 var(--color-star); }
+    .panel-sofa { bottom: 0; left: 0; width: 66%; }
+    .sofa-back, .sofa-arm, .sofa-seat { stroke: var(--color-line); stroke-width: 5; }
+    .sofa-back { fill: var(--color-planet-5); }
+    .sofa-arm, .sofa-seat { fill: var(--color-planet-1); }
+    .panel-stage[data-scene="room"] .panel-cat { bottom: 9%; left: 13%; }
+    .panel-far { border: 4px solid var(--color-line); border-radius: 50%; }
+    .panel-far-1 { top: 10%; right: 34%; width: 13%; aspect-ratio: 1; background: var(--color-planet-3); }
+    .panel-far-2 { bottom: 12%; right: 10%; width: 24%; aspect-ratio: 1; background: var(--color-planet-2); }
+    .panel-rocket { top: 14%; right: 18%; width: 17%; transform: rotate(38deg); }
+    .panel-ground { bottom: -30%; left: -15%; width: 130%; height: 48%; border: 4px solid var(--color-line); border-radius: 50%; background: var(--color-planet-2); }
+    .panel-stage[data-scene="space"] .panel-cat { bottom: 16%; transform: rotate(-9deg); }
+    .panel-talk { display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px; padding: 16px 16px 0; }
+    /* Рамка фокуса на білому папері має контраст понад 3:1, на затіненому — ні. */
+    .panel-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; background: var(--color-paper); color: var(--color-ink); }
+    .panel-count { font-size: 16px; line-height: 1.4; }
+    .letter { max-width: 340px; margin: 0 auto; color: var(--color-ink); }
+    .letter-envelope { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 100%;
+      aspect-ratio: 3 / 2; padding: 20px; overflow: hidden; border: 4px solid var(--color-line); border-radius: 16px;
+      background: var(--color-paper); color: inherit; font: inherit; line-height: 1.5; cursor: pointer; }
+    .letter-envelope::before { content: ""; position: absolute; inset: 0; border: 10px solid transparent;
+      border-image: repeating-linear-gradient(45deg, var(--color-action) 0 12px, var(--color-paper) 12px 22px, var(--color-action-alt) 22px 34px, var(--color-paper) 34px 44px) 10; }
+    .letter-envelope:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .letter-flap { position: absolute; top: 0; left: 0; width: 100%; height: 52%; background: var(--color-paper-shade); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .letter-wax { position: absolute; top: 40%; display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid var(--color-line);
+      border-radius: 50%; background: var(--color-action); color: var(--color-on-action); font-size: 24px; }
+    .letter-from { position: relative; font-weight: 700; }
+    .letter-hint { position: relative; color: var(--color-ink-muted); font-size: 16px; line-height: 1.4; }
+    .letter-sign { text-align: right; font-weight: 700; }
+    .letter-sheet { padding: 1px 24px; border: 4px solid var(--color-line); border-radius: 8px; background: var(--color-paper); font-size: 20px; }
+    .letter-sheet:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .sardelya, .rocket { display: block; width: 100%; height: auto; overflow: visible; }
+    .sardelya .m-calm, .sardelya .m-happy, .sardelya .m-surprised, .sardelya .m-worried, .sardelya .m-sleepy { display: none; }
+    .sardelya[data-mood="calm"] .m-calm, .sardelya[data-mood="happy"] .m-happy, .sardelya[data-mood="surprised"] .m-surprised,  {
+    .sardelya[data-mood="worried"] .m-worried, .sardelya[data-mood="sleepy"] .m-sleepy { display: inline; }
+    .sardelya .f-fur { fill: var(--color-cat-fur); }
+    .sardelya .f-rust { fill: var(--color-cat-rust); }
+    .sardelya .f-white { fill: var(--color-cat-white); }
+    .sardelya .f-eye { fill: var(--color-cat-eye); }
+    .sardelya .f-nose { fill: var(--color-cat-nose); }
+    .sardelya .f-pink { fill: var(--color-cat-flower-pink); }
+    .sardelya .f-lavender { fill: var(--color-cat-flower-lavender); }
+    .sardelya .f-bag { fill: var(--color-cat-bag); }
+    .sardelya .f-line { fill: var(--color-cat-line); }
+    .sardelya .f-star { fill: var(--color-star); }
+    .sardelya .blush { fill: var(--color-cat-nose); opacity: .55; }
+    .sardelya-ground { fill: var(--color-space-deep); opacity: .5; }
+    .sardelya .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+    .sardelya .line-thin { stroke: var(--color-cat-line); stroke-width: 2.5; }
+    .sardelya .outline { fill: none; stroke: var(--color-cat-line); stroke-width: 5; }
+    .sardelya .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .sardelya .thin { stroke-width: 4; }
+    .sardelya .whisker { stroke-width: 2.5; }
+    .sardelya .stripes { fill: none; stroke: var(--color-cat-stripe); stroke-width: 12; stroke-linecap: round; }
+    .sardelya .strap { fill: none; stroke: var(--color-cat-bag); stroke-width: 11; stroke-linecap: round; }
+    .sardelya .tail-line, .sardelya .tail-fur, .sardelya .tail-rings { fill: none; stroke-linecap: round; }
+    .sardelya .tail-line { stroke: var(--color-cat-line); stroke-width: 46; }
+    .sardelya .tail-fur { stroke: var(--color-cat-fur); stroke-width: 36; }
+    .sardelya .tail-rings { stroke: var(--color-cat-stripe); stroke-width: 36; stroke-linecap: butt; stroke-dasharray: 16 26; }
+    .sardelya[data-mood="worried"] .sardelya-ear-flap { transform: rotate(-34deg); transform-origin: 128px 110px; }
+    .sardelya[data-mood="surprised"] .sardelya-all { transform: translate(-10px, -14px) rotate(-4deg); transform-origin: 200px 420px; }
+    .sardelya[data-mood="sleepy"] .sardelya-head { transform: translateY(12px) rotate(7deg); transform-origin: 200px 270px; }
+    .sardelya-zzz { fill: var(--color-star); font: 700 34px system-ui, sans-serif; }
+    .rocket path, .rocket circle, .rocket rect { stroke: var(--color-line); stroke-width: 4; stroke-linejoin: round; }
+    .rocket-body { fill: var(--color-paper); }
+    .rocket-fin { fill: var(--color-action); }
+    .rocket-window { fill: var(--color-planet-4); }
+    .rocket-mail { fill: var(--color-paper-shade); }
+    .rocket-fold { fill: none; }
+    .rocket-flame { fill: var(--color-planet-3); }
+    /* Рух лише без запиту на зменшення: цикли прикрашають, нічого не змінюючи в змісті. Політ, результати й вибір від руху не залежать. */
+    @media (prefers-reduced-motion: no-preference) {
+      .sardelya-body, .sardelya-bag { animation: sardelya-breathe 3.4s ease-in-out infinite; transform-origin: 200px 424px; }
+      .sardelya-eye { animation: sardelya-blink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+      .sardelya-tail { animation: sardelya-sway 2.8s ease-in-out infinite alternate; transform-origin: 278px 390px; }
+      .sardelya[data-mood="happy"] .sardelya-tail { animation-duration: .9s; }
+      .sardelya[data-mood="sleepy"] .sardelya-tail { animation: none; }
+      .sardelya[data-mood="sleepy"] .sardelya-body { animation-duration: 5s; }
+      .sardelya-ear-left { animation: sardelya-twitch 6s infinite; transform-origin: 128px 110px; }
+      .sardelya-zzz text { animation: sardelya-float 2.4s ease-in-out infinite alternate; }
+      .sardelya-zzz text:nth-child(2) { animation-delay: .4s; }
+      .sardelya-zzz text:nth-child(3) { animation-delay: .8s; }
+      .rocket-flame { animation: rocket-flame .25s ease-in-out infinite alternate; transform-origin: 50px 120px; }
+      .panel-rocket { animation: panel-fly 2.4s ease-in-out infinite alternate; }
+      .panel-stage[data-scene="space"] { animation: panel-stars 6s linear infinite; }
+      .panel-talk .bubble.is-new { animation: panel-say .35s ease-out; }
+      .letter-wax { animation: letter-beat 1.6s ease-in-out infinite; }
+      .letter-sheet { animation: letter-rise .45s ease-out; }
+      .guess-screen span { animation: guess-type .3s ease-out both; animation-delay: calc(var(--i) * .5s); }
+    }
+    @keyframes sardelya-breathe { 50% { transform: scale(1.015, .985); } }
+    @keyframes sardelya-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+    @keyframes sardelya-sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+    @keyframes sardelya-twitch { 0%, 88%, 96%, 100% { transform: rotate(0); } 92% { transform: rotate(-8deg); } }
+    @keyframes sardelya-float { to { transform: translateY(-9px); opacity: .5; } }
+    @keyframes rocket-flame { to { transform: scaleY(1.3); } }
+    @keyframes panel-say { from { transform: scale(.7); opacity: 0; } }
+    @keyframes panel-fly { to { translate: 12px -16px; } }
+    @keyframes panel-stars { to { background-position: -138px 120px, 0 0; } }
+    @keyframes letter-beat { 50% { transform: scale(1.12); } }
+    @keyframes letter-rise { from { transform: translateY(32px) scaleY(.6); opacity: 0; } }
+    @keyframes guess-type { from { transform: translateX(-16px); opacity: 0; } }
+
+    .guess { max-width: 640px; margin: 0 auto; padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); }
+    .guess-head { display: flex; align-items: center; gap: 16px; }
+    .guess-cat { flex: 0 0 120px; }
+    .guess-question { margin: 0; font-size: 22px; line-height: 1.4; font-weight: 700; }
+    .guess-code, .guess-screen { padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text); font-size: 18px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .guess-screen { display: grid; margin: 8px 0; color: var(--color-code-string); }
+    .guess-choices { display: grid; gap: 12px; margin-top: 16px; }
+    .guess-choice { min-height: 56px; padding: 8px 16px; border: 3px solid var(--color-line); border-radius: 18px; background: var(--color-paper-shade); color: var(--color-ink); font: inherit; font-weight: 700; line-height: 1.5; text-align: left; cursor: pointer; }
+    .guess-choice:hover:not(:disabled) { border-style: dashed; }
+    .guess-choice:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .guess-choice:disabled { border-style: dashed; color: var(--color-ink-muted); cursor: default; }
+    .guess-choice[data-chosen] { border-style: solid; border-width: 5px; color: var(--color-ink); }
+    .guess-answer:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .guess-verdict { padding: 10px 16px; border-radius: 14px; font-weight: 700; }
+    .guess-verdict[data-ok="true"] { background: var(--color-ok-bg); color: var(--color-ok); }
+    .guess-verdict[data-ok="false"] { background: var(--color-oops-bg); color: var(--color-oops); }
+    .guess .bubble { max-width: none; }
+    .guess [hidden] { display: none; }
+    .bubble[data-speaker="parrot"]::after { left: auto; right: 32px; }
+    .panel-parrot { position: absolute; }
+    .panel-parrot { bottom: 4%; right: 6%; width: 30%; }
+    .panel-table { bottom: -2%; left: 30%; width: 38%; height: 19%; border: 4px solid var(--color-line); border-radius: 14px 14px 0 0; background: var(--color-planet-3); }
+
+    .sardelya .m-proud { display: none; }
+    .sardelya[data-mood="proud"] .m-proud { display: inline; }
+    .parrot { display: block; width: 100%; height: auto; overflow: visible; }
+    .parrot .f-white { fill: var(--color-cat-white); }
+    .parrot .f-line { fill: var(--color-cat-line); }
+    .parrot-ground { fill: var(--color-space-deep); opacity: .5; }
+    .parrot .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+    .parrot .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .parrot .thin { stroke-width: 4; }
+    .parrot .f-body { fill: var(--color-parrot-body); }
+    .parrot .f-wing { fill: var(--color-parrot-wing); }
+    .parrot .f-belly { fill: var(--color-parrot-belly); }
+    .parrot .f-beak { fill: var(--color-parrot-beak); }
+    .parrot .f-crest { fill: var(--color-parrot-crest); }
+    .parrot .f-ok { fill: var(--color-ok-bg); }
+    .parrot .f-oops { fill: var(--color-oops-bg); }
+    .parrot .glass { fill: var(--color-paper); fill-opacity: .35; }
+    .parrot .handle { stroke: var(--color-cat-line); stroke-width: 16; stroke-linecap: round; }
+    .parrot .mark-ok, .parrot .mark-oops { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+    .parrot .mark-ok { stroke: var(--color-ok); }
+    .parrot .mark-oops { stroke: var(--color-oops); }
+    .parrot[data-mood="stops"] .parrot-wing-right { transform: rotate(-105deg); transform-origin: 280px 228px; }
+    .parrot[data-mood="approves"] .parrot-wing-left { transform: rotate(60deg); transform-origin: 122px 228px; }
+
+    .guess-picture { display: flex; justify-content: center; align-items: flex-end; gap: 16px; margin-top: 16px; padding: 12px; border-radius: 16px; background: var(--color-space); }
+    @media (prefers-reduced-motion: no-preference) {
+      .parrot-all { animation: parrot-bob 3s ease-in-out infinite; transform-origin: 200px 424px; }
+      .parrot-eye { animation: parrot-blink 5.2s infinite; transform-box: fill-box; transform-origin: center; }
+      .parrot-crest { animation: parrot-crest 2.4s ease-in-out infinite alternate; transform-origin: 205px 78px; }
+      .parrot-glass { animation: parrot-scan 2.6s ease-in-out infinite alternate; }
+      .sardelya[data-mood="proud"] .sardelya-tail { animation-duration: 1.8s; }
+    }
+    @keyframes parrot-bob { 50% { transform: scale(.985, 1.015); } }
+    @keyframes parrot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+    @keyframes parrot-crest { to { transform: rotate(8deg); } }
+    @keyframes parrot-scan { from { transform: translate(8px, 8px); } to { transform: translate(-90px, -22px); } }
+    .sign { display: block; width: 100%; height: auto; overflow: visible; }
+    .sign-rim { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 6; }
+    .sign-tag { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 3; }
+    .sign-well { fill: none; stroke: var(--color-line); stroke-width: 3; }
+    .sign-card { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 4; stroke-dasharray: 10 6; }
+    .sign-mark { fill: none; stroke: var(--color-oops); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .sign[data-value="yes"] .sign-card { fill: var(--color-ok-bg); stroke: var(--color-ok); stroke-width: 5; stroke-dasharray: none; }
+    .sign[data-value="yes"] .sign-mark { stroke: var(--color-ok); }
+    .sign-word, .sign-name { fill: var(--color-ink); text-anchor: middle; dominant-baseline: central; }
+    .sign-word { font: 800 28px system-ui, sans-serif; }
+    .sign-name { font: 700 26px ui-monospace, Consolas, monospace; }
+    .guess-picture > .sign { width: 170px; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+</head>
+<body data-chapter="2">
+  <!-- Спільні контури обрізання героїні: усі її копії посилаються на них, тож ідентифікатори не повторюються. -->
+  <svg class="shared-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="cat-head-clip"><path d="M200 62 C286 62 332 112 332 178 C332 248 276 284 200 284 C124 284 68 248 68 178 C68 112 114 62 200 62 Z"/></clipPath>
+      <clipPath id="cat-body-clip"><path d="M200 236 C262 236 296 300 298 362 C300 408 262 424 200 424 C138 424 100 408 102 362 C104 300 138 236 200 236 Z"/></clipPath>
+    </defs>
+  </svg>
+
+  <template id="tpl-cat">
+<svg class="sardelya" data-mood="calm" viewBox="0 0 400 450" role="img" aria-label="Сарделя спокійна">
+  <ellipse cx="200" cy="428" rx="126" ry="14" class="sardelya-ground"/>
+  <g class="sardelya-all">
+    <g class="sardelya-tail"><g class="m-calm"><path d="M278 392 C342 404 372 366 352 322" class="tail-line"/><path d="M278 392 C342 404 372 366 352 322" class="tail-fur"/><path d="M278 392 C342 404 372 366 352 322" class="tail-rings"/></g><g class="m-happy"><path d="M280 384 C352 376 350 296 362 232" class="tail-line"/><path d="M280 384 C352 376 350 296 362 232" class="tail-fur"/><path d="M280 384 C352 376 350 296 362 232" class="tail-rings"/></g><g class="m-surprised"><path d="M280 372 C356 346 320 290 372 252" class="tail-line"/><path d="M280 372 C356 346 320 290 372 252" class="tail-fur"/><path d="M280 372 C356 346 320 290 372 252" class="tail-rings"/></g><g class="m-worried"><path d="M278 402 C326 428 300 436 232 424" class="tail-line"/><path d="M278 402 C326 428 300 436 232 424" class="tail-fur"/><path d="M278 402 C326 428 300 436 232 424" class="tail-rings"/></g><g class="m-proud"><path d="M278 390 C350 400 376 340 340 306" class="tail-line"/><path d="M278 390 C350 400 376 340 340 306" class="tail-fur"/><path d="M278 390 C350 400 376 340 340 306" class="tail-rings"/></g><g class="m-sleepy"><path d="M282 392 C340 420 270 440 178 426" class="tail-line"/><path d="M282 392 C340 420 270 440 178 426" class="tail-fur"/><path d="M282 392 C340 420 270 440 178 426" class="tail-rings"/></g></g>
+    <g class="sardelya-body">
+      <path d="M200 236 C262 236 296 300 298 362 C300 408 262 424 200 424 C138 424 100 408 102 362 C104 300 138 236 200 236 Z" class="f-fur"/>
+      <g clip-path="url(#cat-body-clip)">
+        <path d="M96 318 q30 4 46 20 M94 350 q28 0 44 14 M304 318 q-30 4 -46 20 M306 350 q-28 0 -44 14" class="stripes"/>
+        <ellipse cx="116" cy="392" rx="34" ry="30" class="f-rust"/>
+        <ellipse cx="286" cy="300" rx="36" ry="40" class="f-rust"/>
+        <path d="M200 248 C250 260 252 330 236 424 H164 C148 330 150 260 200 248 Z" class="f-white"/>
+      </g>
+      <path d="M200 236 C262 236 296 300 298 362 C300 408 262 424 200 424 C138 424 100 408 102 362 C104 300 138 236 200 236 Z" class="outline"/>
+      <path d="M150 404 q-4 -46 22 -50 q26 4 22 50 q-2 20 -22 20 q-20 0 -22 -20 Z M206 404 q-4 -46 22 -50 q26 4 22 50 q-2 20 -22 20 q-20 0 -22 -20 Z" class="f-white line"/>
+      <path d="M163 412 v10 M173 413 v10 M183 412 v10 M219 412 v10 M229 413 v10 M239 412 v10" class="stroke thin"/>
+    </g>
+    <g class="sardelya-bag">
+      <path d="M128 276 L292 370" class="strap"/>
+      <rect x="256" y="352" width="78" height="58" rx="14" class="f-bag line"/>
+      <path d="M258 362 q37 36 74 0" class="stroke thin"/>
+      <path d="M295 398 c-18 -12 -6 -28 0 -16 c6 -12 18 4 0 16 Z" class="f-pink line-thin"/>
+    </g>
+    <g class="sardelya-head">
+      <g class="sardelya-ear sardelya-ear-left"><g class="sardelya-ear-flap"><path d="M84 138 C74 82 80 34 92 26 C108 26 150 54 172 82 Z" class="f-fur line"/><path d="M100 108 C94 80 96 56 101 52 C112 56 132 70 144 85 Z" class="f-nose"/></g></g><g class="sardelya-ear sardelya-ear-right" transform="translate(400 0) scale(-1 1)"><g class="sardelya-ear-flap"><path d="M84 138 C74 82 80 34 92 26 C108 26 150 54 172 82 Z" class="f-rust line"/><path d="M100 108 C94 80 96 56 101 52 C112 56 132 70 144 85 Z" class="f-nose"/></g></g>
+      <path d="M200 62 C286 62 332 112 332 178 C332 248 276 284 200 284 C124 284 68 248 68 178 C68 112 114 62 200 62 Z" class="f-fur"/>
+      <g clip-path="url(#cat-head-clip)">
+        <ellipse cx="108" cy="222" rx="54" ry="40" class="f-rust"/>
+        <ellipse cx="290" cy="124" rx="50" ry="42" class="f-rust"/>
+        <path d="M200 60 v40 M170 64 q2 22 12 36 M230 64 q-2 22 -12 36 M66 170 h36 M68 198 l32 -4 M334 170 h-36 M332 198 l-32 -4" class="stripes"/>
+        <path d="M200 120 C214 160 220 190 266 214 C300 232 280 290 200 290 C120 290 100 232 134 214 C180 190 186 160 200 120 Z" class="f-white"/>
+      </g>
+      <path d="M200 62 C286 62 332 112 332 178 C332 248 276 284 200 284 C124 284 68 248 68 178 C68 112 114 62 200 62 Z" class="outline"/>
+      <g class="sardelya-face">
+        <ellipse cx="106" cy="226" rx="17" ry="10" class="blush"/><ellipse cx="294" cy="226" rx="17" ry="10" class="blush"/>
+        <g class="m-calm"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="14" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><g class="sardelya-eye"><ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="254" cy="178" rx="14" ry="24" class="f-line"/><circle cx="263" cy="164" r="8" class="f-white"/><circle cx="246" cy="190" r="4" class="f-white"/></g></g><g class="m-happy"><path d="M120 178 q26 -28 52 0" class="stroke"/><path d="M228 178 q26 -28 52 0" class="stroke"/></g><g class="m-surprised"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="20" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><g class="sardelya-eye"><ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="254" cy="178" rx="20" ry="24" class="f-line"/><circle cx="263" cy="164" r="8" class="f-white"/><circle cx="246" cy="190" r="4" class="f-white"/></g></g><g class="m-worried"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="18" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><g class="sardelya-eye"><ellipse cx="254" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="254" cy="178" rx="18" ry="24" class="f-line"/><circle cx="263" cy="164" r="8" class="f-white"/><circle cx="246" cy="190" r="4" class="f-white"/></g><path d="M118 138 l48 -14 M282 138 l-48 -14" class="stroke"/></g><g class="m-proud"><g class="sardelya-eye"><ellipse cx="146" cy="176" rx="29" ry="32" class="f-eye line"/><ellipse cx="146" cy="178" rx="12" ry="24" class="f-line"/><circle cx="155" cy="164" r="8" class="f-white"/><circle cx="138" cy="190" r="4" class="f-white"/></g><path d="M228 178 q26 -20 52 0" class="stroke"/></g><g class="m-sleepy"><path d="M120 178 q26 22 52 0" class="stroke"/><path d="M228 178 q26 22 52 0" class="stroke"/></g>
+        <path d="M188 208 Q200 202 212 208 Q208 222 200 224 Q192 222 188 208 Z" class="f-nose line-thin"/>
+        <g class="m-calm"><path d="M200 226 q-6 16 -24 8 M200 226 q6 16 24 8" class="stroke thin"/></g><g class="m-happy"><path d="M174 230 Q200 236 226 230 Q220 266 200 266 Q180 266 174 230 Z" class="f-line line"/><path d="M186 256 q14 -12 28 0 q-14 14 -28 0 Z" class="f-nose"/></g><g class="m-surprised"><ellipse cx="200" cy="244" rx="12" ry="15" class="f-line"/></g><g class="m-worried"><path d="M180 244 q10 -12 20 0 q10 12 20 0" class="stroke thin"/></g><g class="m-proud"><path d="M172 230 q14 16 28 -2 q14 18 28 2" class="stroke thin"/></g><g class="m-sleepy"><path d="M188 234 q12 10 24 0" class="stroke thin"/></g>
+        <path d="M112 232 l-70 -8 M114 246 l-66 12 M288 232 l70 -8 M286 246 l66 12" class="stroke whisker"/>
+      </g>
+      <g class="sardelya-crown"><g transform="translate(128 90)"><circle cy="-11" r="8.8" transform="rotate(0)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(72)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(144)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(216)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(288)" class="f-lavender line-thin"/><circle r="6.1" class="f-star"/></g><g transform="translate(272 90)"><circle cy="-11" r="8.8" transform="rotate(0)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(72)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(144)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(216)" class="f-lavender line-thin"/><circle cy="-11" r="8.8" transform="rotate(288)" class="f-lavender line-thin"/><circle r="6.1" class="f-star"/></g><g transform="translate(160 72)"><circle cy="-13" r="10.4" transform="rotate(0)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(72)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(144)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(216)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(288)" class="f-pink line-thin"/><circle r="7.2" class="f-star"/></g><g transform="translate(240 72)"><circle cy="-13" r="10.4" transform="rotate(0)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(72)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(144)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(216)" class="f-pink line-thin"/><circle cy="-13" r="10.4" transform="rotate(288)" class="f-pink line-thin"/><circle r="7.2" class="f-star"/></g><g transform="translate(200 64)"><circle cy="-17" r="13.6" transform="rotate(0)" class="f-white line-thin"/><circle cy="-17" r="13.6" transform="rotate(72)" class="f-white line-thin"/><circle cy="-17" r="13.6" transform="rotate(144)" class="f-white line-thin"/><circle cy="-17" r="13.6" transform="rotate(216)" class="f-white line-thin"/><circle cy="-17" r="13.6" transform="rotate(288)" class="f-white line-thin"/><circle r="9.4" class="f-star"/></g></g>
+    </g>
+  </g>
+  <g class="m-sleepy sardelya-zzz"><text x="318" y="96">z</text><text x="346" y="66">z</text><text x="372" y="34">Z</text></g>
+</svg>
+  </template>
+  <template id="tpl-room"><span class="panel-window" aria-hidden="true"><i></i></span><svg class="panel-sofa" viewBox="0 0 400 150" aria-hidden="true" focusable="false"><rect x="30" y="10" width="340" height="100" rx="30" class="sofa-back"/><rect x="6" y="56" width="60" height="80" rx="24" class="sofa-arm"/><rect x="334" y="56" width="60" height="80" rx="24" class="sofa-arm"/><rect x="46" y="82" width="308" height="52" rx="18" class="sofa-seat"/></svg></template>
+  <template id="tpl-space"><span class="panel-far panel-far-1" aria-hidden="true"></span><span class="panel-far panel-far-2" aria-hidden="true"></span><span class="panel-rocket"><svg class="rocket" viewBox="0 0 100 160" aria-hidden="true" focusable="false"><path d="M34 120 Q50 168 66 120 Z" class="rocket-flame"/><path d="M26 86 L6 126 L32 116 Z M74 86 L94 126 L68 116 Z" class="rocket-fin"/><path d="M50 4 C80 30 82 80 70 120 H30 C18 80 20 30 50 4 Z" class="rocket-body"/><circle cx="50" cy="56" r="17" class="rocket-window"/><rect x="34" y="86" width="32" height="22" rx="4" class="rocket-mail"/><path d="M34 90 l16 11 l16 -11" class="rocket-fold"/></svg></span></template>
+  <template id="tpl-planet"><span class="panel-far panel-far-1" aria-hidden="true"></span><span class="panel-ground" aria-hidden="true"></span></template>
+
+  <main class="chapter">
+    <header class="chapter-top">
+      <a class="button" data-kind="secondary" href="index.html">← На мапу</a>
+      <progress id="progress" aria-label="Шлях главою" max="1" value="1"></progress>
+      <span class="chapter-count" id="count"></span>
+    </header>
+    <h1>Планета 2. Кіт-ворожка</h1>
+
+    <div class="chapter-steps">
+      <section data-step data-gate="comic" aria-labelledby="h-wake">
+        <h2 id="h-wake" tabindex="-1">Нічна зміна</h2>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="narrator" data-scene="room" data-cat="sleepy"><p data-replica>Сарделя дрімає на дивані. Хр-р-р…</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="surprised"><b class="bubble-name">Сарделя</b><p data-replica>Ой, знову ніч! Напарнице, прокидайся: прийшла нова пошта.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="calm"><b class="bubble-name">Сарделя</b><p data-replica>Пригадаймо: Папуга-Компілятор перевіряє лист до запуску, а let створює змінну зі значенням.</p></div>
+            <div class="bubble" data-speaker="narrator" data-scene="space"><p data-replica>Ракета мчить далі, на планету зі столом.</p></div>
+            <div class="bubble" data-speaker="cat" data-scene="planet" data-cat="happy"><b class="bubble-name">Сарделя</b><p data-replica>Там нас уже хтось чекає!</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+      </section>
+
+      <section data-step data-gate="guess" data-ex="remember" data-correct="b" data-host="parrot" hidden aria-labelledby="h-remember">
+        <h2 id="h-remember" tabindex="-1">Що ми пам'ятаємо?</h2>
+        <div class="guess">
+          <div class="guess-head">
+            <div class="guess-cat" data-cat></div>
+            <p class="guess-question">На тарілці ready лежить булева картка «ні». Що покаже програма?</p>
+          </div>
+          <pre class="guess-code" role="group" aria-label="Програма"><code>fn main() {
+    let ready = false;
+    println!("Ready: {ready}");
+}</code></pre>
+          <div class="guess-picture"></div>
+          <div class="guess-choices" role="group" aria-label="Твоя здогадка">
+            <button type="button" class="guess-choice" data-answer="a">Ready: ні</button>
+            <button type="button" class="guess-choice" data-answer="b">Ready: false</button>
+            <button type="button" class="guess-choice" data-answer="c">Ready: 0</button>
+          </div>
+          <div class="guess-answer" aria-live="polite" tabindex="-1">
+            <div class="guess-result" hidden>
+              <p class="guess-verdict" data-verdict></p>
+              <p data-explain="a" hidden>Здається, що комп'ютер пише так, як ми кажемо. Але в Rust відповідь «ні» записують словом false.</p>
+              <p data-explain="b" hidden>Так. ready — відповідь «так чи ні»: або true, або false. Тут false.</p>
+              <p data-explain="c" hidden>Здається, що «ні» — це нуль. Але для відповіді «так чи ні» є свої слова: true і false.</p>
+              <b>Що на екрані:</b>
+              <pre class="guess-screen"><span style="--i: 0">Ready: false</span></pre>
+              <p>Відповідь «так чи ні» — це булевий тип, у Rust він називається bool. Далі нам знадобляться саме такі відповіді.</p>
+              <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-step data-gate="letter" hidden aria-labelledby="h-letter">
+        <h2 id="h-letter" tabindex="-1">Лист від Кота-ворожки</h2>
+        <div class="letter">
+          <button type="button" class="letter-envelope">
+            <span class="letter-flap" aria-hidden="true"></span>
+            <span class="letter-wax" aria-hidden="true">♥</span>
+            <span class="letter-from">Лист від: Кота-ворожки</span>
+            <span class="letter-hint">Торкнися, щоб відкрити</span>
+          </button>
+          <div class="letter-sheet" tabindex="-1" hidden><p>Привіт, напарнице! Я Кіт-ворожка. Я загадав число. Назви своє, а я підкажу: більше чи менше. Вгадаєш — побачиш результат. Заходь до столу!</p><p class="letter-sign">— від Кота-ворожки</p></div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="chapter-nav" aria-label="Кроки">
+      <button type="button" class="button" data-kind="secondary" id="back">Попередній крок</button>
+      <button type="button" class="button" data-kind="primary" id="next">Далі</button>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      var CAT_MOODS = { calm: 'спокійна', happy: 'радіє', surprised: 'дивується', worried: 'хвилюється', proud: 'задоволено мружиться', sleepy: 'спить' };
+      var PARROT_MOODS = { calm: 'спокійний', checking: 'перевіряє лист', approves: 'схвалює', stops: 'зупиняє' };
+      var SCENES = { room: 'кімната вночі', space: 'політ', planet: 'на планеті' };
+      var VERDICTS = { yes: '✓ Вірно!', no: '↻ Ще не те, але спроба чудова' };
+      var READY_WORDS = { no: 'ні', yes: 'так' };
+      var KEY = 'irzhava-sardelya.chapter.';
+
+      function $(sel, root) { return (root || document).querySelector(sel); }
+      function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+      function cat(host, value) {
+        var svg = $('svg', host) || host.appendChild(document.getElementById('tpl-cat').content.firstElementChild.cloneNode(true));
+        svg.setAttribute('data-mood', value);
+        svg.setAttribute('aria-label', 'Сарделя ' + CAT_MOODS[value]);
+      }
+
+      function pEye(x, happy) {
+        return happy
+          ? '<path d="M' + (x - 16) + ' 150 q16 -22 32 0" class="stroke"/>'
+          : '<g class="parrot-eye"><circle cx="' + x + '" cy="146" r="22" class="f-white line"/><circle cx="' + x + '" cy="149" r="12" class="f-line"/><circle cx="' + (x + 4) + '" cy="144" r="4" class="f-white"/></g>';
+      }
+      var PARROT_EXTRAS = {
+        calm: '',
+        checking: '<g class="parrot-glass"><path d="M296 298 l34 46" class="handle"/><circle cx="272" cy="262" r="44" class="glass line"/></g>',
+        approves: '<g class="parrot-badge"><circle cx="330" cy="110" r="34" class="f-ok line"/><path d="M314 111 l12 13 l22 -26" class="mark-ok"/></g>',
+        stops: '<g class="parrot-badge"><circle cx="330" cy="110" r="34" class="f-oops line"/><path d="M330 90 v24 M330 128 v2" class="mark-oops"/></g>'
+      };
+      function parrotSvg(mood) {
+        var happy = mood === 'approves';
+        return '<svg class="parrot" data-mood="' + mood + '" viewBox="0 0 400 450" role="img" aria-label="Папуга-Компілятор ' + PARROT_MOODS[mood] + '">' +
+          '<ellipse cx="200" cy="428" rx="110" ry="14" class="parrot-ground"/><g class="parrot-all">' +
+          '<path d="M160 350 L112 436 L156 420 L170 444 L214 360 Z" class="f-wing line"/>' +
+          '<path d="M200 70 C290 70 308 160 304 250 C302 340 262 396 200 396 C138 396 98 340 96 250 C92 160 110 70 200 70 Z" class="f-body line"/>' +
+          '<path d="M200 220 C254 220 262 300 248 344 C236 378 222 388 200 388 C178 388 164 378 152 344 C138 300 146 220 200 220 Z" class="f-belly"/>' +
+          '<g class="parrot-crest"><path d="M190 76 C168 40 176 16 196 12 C190 34 204 48 210 72 Z M208 72 C214 36 240 24 262 34 C236 40 230 58 228 80 Z" class="f-crest line"/></g>' +
+          '<path d="M104 214 C60 250 66 322 114 352 C140 316 142 258 128 218 Z" class="f-wing line parrot-wing-left"/>' +
+          '<path d="M296 214 C340 250 334 322 286 352 C260 316 258 258 272 218 Z" class="f-wing line parrot-wing-right"/>' +
+          pEye(158, happy) + pEye(242, happy) +
+          '<path d="M200 160 C236 160 246 184 232 208 C222 228 208 244 196 250 C200 232 194 226 184 222 C164 210 164 160 200 160 Z" class="f-beak line"/>' +
+          '<path d="M178 196 q24 14 52 6" class="stroke thin"/>' +
+          '<path d="M168 394 v26 m-16 4 l16 -8 l16 8 M232 394 v26 m-16 4 l16 -8 l16 8" class="stroke thin"/></g>' + PARROT_EXTRAS[mood] + '</svg>';
+      }
+
+      // Тарілка ready: стани різняться формою й рамкою картки, значком і словом, а не лише кольором.
+      var SIGN_MARKS = {
+        no: '<rect x="62" y="40" width="116" height="60" rx="8" class="sign-card"/><path d="M74 62 l16 16 m0 -16 l-16 16" class="sign-mark"/>',
+        yes: '<rect x="62" y="40" width="116" height="60" rx="30" class="sign-card"/><path d="M72 70 l9 10 l17 -20" class="sign-mark"/>'
+      };
+      function readySvg(value) {
+        return '<svg class="sign" data-value="' + value + '" viewBox="0 0 240 156" role="img" aria-label="Тарілка ready, значення ' + (value === 'yes' ? 'true' : 'false') + ': картка «' + READY_WORDS[value] + '»">' +
+          '<ellipse cx="120" cy="70" rx="112" ry="56" class="sign-rim"/><ellipse cx="120" cy="70" rx="90" ry="42" class="sign-well"/>' +
+          SIGN_MARKS[value] + '<text x="146" y="70" class="sign-word">' + READY_WORDS[value] + '</text>' +
+          '<rect x="62" y="116" width="116" height="36" rx="14" class="sign-tag"/><text x="120" y="135" class="sign-name">ready</text></svg>';
+      }
+
+      var steps = all('[data-step]');
+      var ready = {};   // індекс кроку → перехід далі відкрито; повтор здогадки його не закриває
+      var current = 0;
+
+      var back = $('#back');
+      var forward = $('#next');
+
+      function paintNav() {
+        var progress = $('#progress');
+        progress.max = steps.length;
+        progress.value = current + 1;
+        $('#count').textContent = 'Крок ' + (current + 1) + ' з ' + steps.length;
+        back.hidden = current === 0 || steps[current].hasAttribute('data-final');
+        // У комікс-кадрах далі веде лише «Готово!» в самому кадрі, щоб не пропустити репліки. Після останньої секції переходити нікуди.
+        forward.hidden = !ready[current] || steps[current].getAttribute('data-gate') === 'comic' || current === steps.length - 1;
+      }
+
+      function show(index, focus) {
+        current = index;
+        steps.forEach(function (s, i) { s.hidden = i !== index; });
+        paintNav();
+        if (focus !== false) {
+          window.scrollTo(0, 0);
+          $('h2', steps[index]).focus({ preventScroll: true });
+        }
+      }
+
+      // Комікс-кадр: репліки з'являються по черзі, на екрані лишаються дві останні; сцена й настрої тримаються до наступної зміни.
+      function panel(root, index) {
+        var stage = $('.panel-stage', root);
+        var backdrop = $('.panel-backdrop', root);
+        var catHost = $('.panel-cat', root);
+        var beats = all('.bubble', root);
+        var prev = $('[data-back]', root);
+        var next = $('[data-next]', root);
+        var at = 0;
+        var shown = '';
+
+        function latest(key) {
+          for (var i = at; i >= 0; i--) {
+            var v = beats[i].getAttribute('data-' + key);
+            if (v) { return v; }
+          }
+          return null;
+        }
+
+        function paint() {
+          var scene = latest('scene') || 'planet';
+          stage.setAttribute('data-scene', scene);
+          stage.setAttribute('aria-label', 'Сцена: ' + SCENES[scene]);
+          if (scene !== shown) { backdrop.replaceChildren(document.getElementById('tpl-' + scene).content.cloneNode(true)); shown = scene; }
+          cat(catHost, latest('cat') || 'calm');
+          beats.forEach(function (b, i) {
+            b.hidden = !(i === at || i === at - 1);
+            b.classList.toggle('is-new', i === at);
+          });
+          $('.panel-count', root).textContent = (at + 1) + ' з ' + beats.length;
+          prev.disabled = at === 0;
+          next.textContent = at === beats.length - 1 ? 'Готово!' : 'Далі';
+        }
+
+        prev.addEventListener('click', function () {
+          at = Math.max(0, at - 1);
+          paint();
+          // Вимкнена кнопка втрачає фокус, тож на першій репліці він переходить на «Далі».
+          if (prev.disabled) { next.focus(); }
+        });
+        next.addEventListener('click', function () {
+          if (at === beats.length - 1) { show(index + 1); return; }
+          at += 1;
+          paint();
+        });
+        paint();
+      }
+
+      all('[data-panel]').forEach(function (root) { panel(root, steps.indexOf(root.closest('[data-step]'))); });
+
+      // Лист: відкритий лист лишається відкритим, коли читачка повертається на крок.
+      (function () {
+        var sec = $('[data-gate="letter"]');
+        var envelope = $('.letter-envelope', sec);
+        var sheet = $('.letter-sheet', sec);
+        envelope.addEventListener('click', function () {
+          envelope.hidden = true;
+          sheet.hidden = false;
+          sheet.focus();
+          ready[steps.indexOf(sec)] = true;
+          paintNav();
+        });
+      })();
+
+      // Здогадка: результат прихований до вибору; повтор очищає лише її саму, а відкритий перехід лишається.
+      all('[data-ex]').forEach(function (sec) {
+        var choices = all('[data-answer]', sec);
+        var labels = choices.map(function (b) { return b.textContent; });
+        var answer = $('.guess-answer', sec);
+        var result = $('.guess-result', sec);
+        var host = $('.guess-cat', sec);
+        var parrotHost = sec.getAttribute('data-host') === 'parrot';
+        var picture = $('.guess-picture', sec);
+
+        function setHost(value) {
+          if (parrotHost) { host.innerHTML = parrotSvg(value === 'calm' ? 'checking' : 'approves'); }
+          else { cat(host, value); }
+        }
+        if (picture) { picture.innerHTML = readySvg('no'); }
+
+        choices.forEach(function (b, i) {
+          b.addEventListener('click', function () {
+            var id = b.getAttribute('data-answer');
+            var right = id === sec.getAttribute('data-correct');
+            choices.forEach(function (other) { other.disabled = true; });
+            b.setAttribute('data-chosen', '');
+            b.textContent = 'Обрано: ' + labels[i];
+            // Помилка викликає в Сарделі цікавість, а не страх.
+            setHost(right ? 'happy' : 'surprised');
+            var verdict = $('[data-verdict]', sec);
+            verdict.textContent = right ? VERDICTS.yes : VERDICTS.no;
+            verdict.setAttribute('data-ok', String(right));
+            all('[data-explain]', sec).forEach(function (p) { p.hidden = p.getAttribute('data-explain') !== id; });
+            result.hidden = false;
+            ready[steps.indexOf(sec)] = true;
+            paintNav();
+            // Вибрана кнопка вимкнена, тож фокус іде до пояснення.
+            answer.focus();
+          });
+        });
+        $('[data-retry]', sec).addEventListener('click', function () {
+          result.hidden = true;
+          setHost('calm');
+          choices.forEach(function (other, i) { other.disabled = false; other.removeAttribute('data-chosen'); other.textContent = labels[i]; });
+          choices[0].focus();
+        });
+        setHost('calm');
+      });
+
+      // Проходження: ключ глави 2 з data-chapter, як у главах 0 і 1. Помилки сховища читання не блокують.
+      var raw = document.body.getAttribute('data-chapter');
+      var chapter = /^[0-9]$/.test(raw || '') ? raw : null;
+      function save(value) {
+        if (chapter === null) { return false; }
+        try { window.localStorage.setItem(KEY + chapter, value); return true; } catch (e) { return false; }
+      }
+      function markOpened() {
+        if (chapter === null) { return; }
+        try {
+          if (window.localStorage.getItem(KEY + chapter) !== 'done') { save('in-progress'); }
+        } catch (e) { /* лишаємо як є */ }
+      }
+
+      // Перемикання кроків не додає записів до історії браузера: «Назад» браузера веде на сторінку, з якої відкрито главу (мапу чи README).
+      back.addEventListener('click', function () { show(current - 1); });
+      forward.addEventListener('click', function () { show(current + 1); });
+
+      markOpened();
+      show(0, false);
+    })();
+  </script>
+</body>
+</html>
