@@ -346,6 +346,75 @@
     .name-history li[data-hint="higher"] { border-radius: 6px 6px 14px 14px / 14px 14px 6px 6px; }
     .name-history li[data-hint="lower"] { border-radius: 14px 14px 6px 6px / 6px 6px 14px 14px; }
     .name-again { margin-top: 16px; }
+    .chapter-code { margin: 16px auto 0; max-width: 640px; padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text); font-size: 18px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .chapter-code.screen { color: var(--color-code-string); }
+    .chapter-code .branch-on { display: block; margin: 0 -16px; padding: 0 12px 0 13px; border-left: 4px solid var(--color-code-string); background: rgba(255, 216, 107, 0.22); }
+    .chapter-code small { color: var(--color-code-word); font-size: 16px; font-weight: 700; }
+    .chapter-card { padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); text-align: center; }
+    .chapter-card ul { display: grid; gap: 12px; padding: 0; list-style: none; font-size: 22px; font-weight: 700; }
+    .guess-error { font-size: 16px; }
+    .guess-error:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .guess-result > .bubble { margin-bottom: 18px; }
+    .chapter-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 0; font-size: 20px; line-height: 1.5; text-align: center; }
+    .chapter-words-before { margin-bottom: 16px; }
+    .term { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; border: 2px dashed var(--color-link); border-radius: 14px; background: var(--color-paper); color: var(--color-link); font: inherit; font-weight: 700; cursor: pointer; }
+    .term > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-link); color: var(--color-paper); font-size: 16px; line-height: 1; }
+    .term:focus-visible, .term-close:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .term-card { width: min(360px, 90vw); padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); text-align: center; line-height: 1.5; }
+    .term-card:popover-open { display: grid; justify-items: center; gap: 12px; }
+    .term-card::backdrop { background: var(--color-space-deep); opacity: .7; }
+    .term-card b { font-size: 26px; line-height: 1.2; }
+    .term-icon { width: 96px; height: 96px; fill: var(--color-paper-shade); stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+    .term-close { min-height: 48px; padding: 0 24px; border: 3px solid var(--color-line); border-radius: 16px; background: var(--color-action); color: var(--color-on-action); font: inherit; font-weight: 700; cursor: pointer; }
+
+    /* Порівняння, три програми, картки дій, спроби й цикл (Chapter2.css, Cards.css). */
+    .chapter-answers { display: grid; gap: 12px; margin: 16px 0; padding: 0; list-style: none; }
+    .chapter-answers li { display: grid; grid-template-columns: 6em 1fr 150px; align-items: center; gap: 12px; padding: 8px 16px;
+      border: 3px solid var(--color-line); border-radius: 16px; background: var(--color-paper); color: var(--color-ink); }
+    .chapter-answers small { font-size: 16px; font-weight: 700; }
+    .chapter-answers code { font-size: 18px; }
+    .three-picks { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .three-picks button[aria-pressed="true"] { background: var(--color-action-alt); color: var(--color-on-action-alt); }
+    .three-card { display: block; width: 140px; margin: 12px auto 0; overflow: visible; }
+    .chapter-attempts { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 16px 0; padding: 12px; border-radius: 16px; background: var(--color-space); }
+    .chapter-attempts > svg { width: 120px; }
+    .chapter-attempts > span { color: var(--color-star); font-size: 40px; font-weight: 800; }
+    .three-hints pre { text-align: left; }
+    .answer-card, .action-cards, .exit-door, .loop-arrow, .attempt-card { display: block; width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+    .answer-card { max-width: 150px; }
+    .attempt-card { max-width: 120px; }
+    .exit-door, .loop-arrow { max-width: 160px; }
+    .action-cards { max-width: 400px; }
+    .answer-card .line, .action-cards .line, .exit-door .line { stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; }
+    .exit-door .line-thin { stroke: var(--color-line); stroke-width: 3; stroke-linejoin: round; }
+    .answer-body { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 5; stroke-dasharray: 10 6; }
+    .answer-mark { fill: none; stroke: var(--color-oops); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .answer-word { fill: var(--color-ink); font: 800 26px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+    [data-answer="yes"] .answer-body { fill: var(--color-ok-bg); stroke: var(--color-ok); stroke-dasharray: none; }
+    [data-answer="yes"] .answer-mark { stroke: var(--color-ok); }
+    .ask-bubble { fill: var(--color-star); }
+    .ask-mark { fill: var(--color-ink); font: 800 34px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+    .ask-line { fill: none; stroke: var(--color-on-space); stroke-width: 5; stroke-linecap: round; }
+    .action-body { fill: var(--color-paper); }
+    .action-card[data-chosen="false"] .action-body { fill: var(--color-paper-shade); }
+    .action-ring { fill: none; stroke: var(--color-star); stroke-width: 6; stroke-dasharray: 2 12; stroke-linecap: round; }
+    .action-text { fill: var(--color-ink); font: 700 22px ui-monospace, Consolas, monospace; text-anchor: middle; dominant-baseline: central; }
+    .door-frame { fill: var(--color-ink-muted); }
+    .door-hole { fill: var(--color-space-deep); }
+    .door-leaf { fill: var(--color-planet-3); }
+    .door-knob { fill: var(--color-ink); }
+    .door-sign { fill: var(--color-paper); }
+    .door-word { fill: var(--color-ink); font: 800 17px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+    .door-arrow { fill: none; stroke: var(--color-star); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .loop-line { fill: none; stroke: var(--color-star); stroke-width: 9; stroke-linecap: round; }
+    .loop-head { fill: var(--color-star); stroke: var(--color-star); stroke-width: 4; stroke-linejoin: round; }
+    .loop-word { fill: var(--color-on-space); font: 800 22px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+    .attempt-label { fill: var(--color-on-space); font: 700 16px system-ui, sans-serif; text-anchor: middle; }
+    @media (prefers-reduced-motion: no-preference) { .loop-line { animation: loop-dash 3s linear infinite; stroke-dasharray: 120 40; } }
+    @keyframes loop-dash { to { stroke-dashoffset: -160; } }
+    .panel-stage[data-table="true"] .panel-parrot { z-index: 2; top: 3%; right: 2%; bottom: auto; width: 17%; }
+    .panel-stage[data-view="table"] .panel-parrot { z-index: 0; top: 3%; right: auto; left: 3%; width: 14%; }
+    .bubble[data-speaker="parrot"] { align-self: flex-end; }
     code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
   </style>
 </head>
@@ -506,6 +575,173 @@
           <ul class="name-history" aria-label="Раніше названі числа"></ul>
           <div class="name-again" hidden><button type="button" class="button" data-kind="primary">Зіграти ще</button></div>
         </div>
+      </section>
+
+      <section data-step data-gate="comic" hidden aria-labelledby="h-compare">
+        <h2 id="h-compare" tabindex="-1">Питання «так чи ні»</h2>
+        <p class="chapter-words chapter-words-before" data-words="compare"></p>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-oracle"></div><div class="panel-table-cards"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="oracle" data-scene="planet" data-cat="surprised" data-oracle="divine" data-view="table" data-table='{"secret":"open","secretValue":7,"guess":5}'><b class="bubble-name">Кіт-ворожка</b><p data-replica>Я не вгадую, а питаю: «Твоє число менше за моє?» Відповідь — «так» або «ні».</p></div>
+            <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Як на тарілці ready! Відповідь «так чи ні» — це true або false.</p></div>
+            <div class="bubble" data-speaker="oracle" data-oracle="calm"><b class="bubble-name">Кіт-ворожка</b><p data-replica>Так. Таке питання про два числа — порівняння. Знак &lt; — «менше», &gt; — «більше», == — «те саме».</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="worried"><b class="bubble-name">Сарделя</b><p data-replica>Чому два знаки рівності? Один = у нас уже був!</p></div>
+            <div class="bubble" data-speaker="oracle" data-cat="calm"><b class="bubble-name">Кіт-ворожка</b><p data-replica>Один = кладе значення в змінну. Два == питають: «чи вони однакові?» Відповідь — true або false.</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+        <pre class="chapter-code" role="group" aria-label="Програма з порівняннями">fn main() {
+    let secret = 7;
+    let guess = 5;
+    let smaller = guess &lt; secret;
+    let bigger = guess &gt; secret;
+    let same = guess == secret;
+    println!("smaller: {smaller}, bigger: {bigger}, same: {same}");
+}</pre>
+        <ul class="chapter-answers" aria-label="Відповіді на порівняння"><li><small>менше?</small><code>guess &lt; secret</code><svg class="answer-card" data-answer="yes" viewBox="0 0 150 70" role="img" aria-label="Відповідь: так"><rect x="4" y="4" width="142" height="62" rx="31" class="answer-body"/><path d="M24 36 l10 11 l18 -22" class="answer-mark"/><text x="96" y="37" class="answer-word">так</text></svg></li><li><small>більше?</small><code>guess &gt; secret</code><svg class="answer-card" data-answer="no" viewBox="0 0 150 70" role="img" aria-label="Відповідь: ні"><rect x="4" y="4" width="142" height="62" rx="8" class="answer-body"/><path d="M26 24 l22 22 m0 -22 l-22 22" class="answer-mark"/><text x="96" y="37" class="answer-word">ні</text></svg></li><li><small>те саме?</small><code>guess == secret</code><svg class="answer-card" data-answer="no" viewBox="0 0 150 70" role="img" aria-label="Відповідь: ні"><rect x="4" y="4" width="142" height="62" rx="8" class="answer-body"/><path d="M26 24 l22 22 m0 -22 l-22 22" class="answer-mark"/><text x="96" y="37" class="answer-word">ні</text></svg></li></ul>
+        <pre class="chapter-code screen" role="group" aria-label="Екран">smaller: true, bigger: false, same: false</pre>
+      </section>
+      <section data-step data-gate="comic" hidden aria-labelledby="h-ifelse">
+        <h2 id="h-ifelse" tabindex="-1">if і else</h2>
+        <p class="chapter-words chapter-words-before" data-words="condition if else"></p>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-oracle"></div><div class="panel-table-cards"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="oracle" data-scene="planet" data-cat="calm" data-oracle="divine" data-view="table" data-table='{"secret":"open","secretValue":7,"guess":5}'><b class="bubble-name">Кіт-ворожка</b><p data-replica>Спершу питання. Якщо відповідь «так», роблю одну дію. Інакше — другу. if — «якщо», else — «інакше».</p></div>
+            <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Питання після if — це умова. Вона дає «так» або «ні».</p></div>
+            <div class="bubble" data-speaker="oracle" data-oracle="calm"><b class="bubble-name">Кіт-ворожка</b><p data-replica>Умова guess == secret. «Так» — пишу «Вгадала!». «Ні» — пишу «Ще ні!». Рівно одна дія.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="happy"><b class="bubble-name">Сарделя</b><p data-replica>Для 5 відповідь «ні», тож буде «Ще ні!». Зрозуміло, напарнице!</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+        <div class="chapter-card"><svg class="action-cards" viewBox="0 0 400 190" role="img" aria-label="Питання й дві картки-дії: «Вгадала!» і «Ще ні!»; вибрана «Ще ні!»"><circle cx="200" cy="36" r="28" class="ask-bubble line"/><text x="200" y="38" class="ask-mark">?</text><path d="M184 62 L100 100 M216 62 L300 100" class="ask-line"/><g transform="translate(20 108)" class="action-card" data-chosen="false"><rect x="0" y="0" width="150" height="64" rx="10" class="action-body line"/><text x="75" y="33" class="action-text">Вгадала!</text></g><g transform="translate(230 80)" class="action-card" data-chosen="true"><rect x="0" y="0" width="150" height="64" rx="10" class="action-body line"/><rect x="-7" y="-7" width="164" height="78" rx="15" class="action-ring"/><text x="75" y="33" class="action-text">Ще ні!</text></g></svg></div>
+        <pre class="chapter-code" role="group" aria-label="Програма з if і else">fn main() {
+    let secret = 7;
+    let guess = 5;
+    if guess == secret {
+        println!("Вгадала!");
+    } else {
+        println!("Ще ні!");
+    }
+}</pre>
+        <pre class="chapter-code screen" role="group" aria-label="Екран">Ще ні!</pre>
+      </section>
+      <section data-step data-gate="comic" hidden aria-labelledby="h-elseif">
+        <h2 id="h-elseif" tabindex="-1">Дві підказки й результат: else if</h2>
+        <p class="chapter-words chapter-words-before" data-words="elseif"></p>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-oracle"></div><div class="panel-table-cards"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="cat" data-scene="planet" data-cat="surprised" data-oracle="calm" data-view="table" data-table='{"secret":"open","secretValue":7,"guess":5}'><b class="bubble-name">Сарделя</b><p data-replica>Але «ні» — це не лише «менше». Може бути й «більше»!</p></div>
+            <div class="bubble" data-speaker="oracle" data-oracle="divine"><b class="bubble-name">Кіт-ворожка</b><p data-replica>Тоді після першого «ні» питаю ще раз. else if — «а якщо». Так виходять дві підказки й результат.</p></div>
+            <div class="bubble" data-speaker="oracle" data-oracle="calm"><b class="bubble-name">Кіт-ворожка</b><p data-replica>Змінюю лише рядок let guess. Дивись, що буде для 5, 9 і 7.</p></div>
+            <div class="bubble" data-speaker="cat" data-cat="calm"><b class="bubble-name">Сарделя</b><p data-replica>Вгадала ти одразу чи ні — тут видно і підказки, і результат.</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+        <div class="chapter-card three-hints">
+          <div class="three-picks" role="group" aria-label="Яке число назвала напарниця"><button type="button" class="button" data-kind="secondary" data-n="5">guess = 5</button><button type="button" class="button" data-kind="secondary" data-n="9">guess = 9</button><button type="button" class="button" data-kind="secondary" data-n="7">guess = 7</button></div>
+          <div class="three-body"></div>
+        </div>
+      </section>
+      <section data-step data-gate="guess" data-ex="numberforif" data-correct="c" data-host="parrot" hidden aria-labelledby="h-numberforif">
+        <h2 id="h-numberforif" tabindex="-1">Число замість умови</h2>
+        <div class="guess">
+          <div class="guess-head">
+            <div class="guess-cat" data-cat></div>
+            <p class="guess-question">Папуга читає цей лист ще до запуску. У if стоїть число 5 замість питання. Що буде?</p>
+          </div>
+          <pre class="guess-code" role="group" aria-label="Програма"><code>fn main() {
+    let secret = 7;
+    let guess = 5;
+    if guess {
+        println!("Більше!");
+    } else if guess &gt; secret {
+        println!("Менше!");
+    }
+}</code></pre>
+          <div class="guess-choices" role="group" aria-label="Твоя здогадка">
+            <button type="button" class="guess-choice" data-answer="a">Число не нуль, тож це «так»: екран покаже Більше!</button>
+            <button type="button" class="guess-choice" data-answer="b">Rust сам порівняє 5 із загадкою</button>
+            <button type="button" class="guess-choice" data-answer="c">Папуга зупинить запуск: умові потрібна відповідь «так чи ні»</button>
+          </div>
+          <div class="guess-answer" aria-live="polite" tabindex="-1">
+            <div class="guess-result" hidden>
+              <p class="guess-verdict" data-verdict></p>
+              <p data-explain="a" hidden>Здається, що ненульове число означає «так». У деяких мовах так і є. Але Rust хоче «так чи ні», а число не підходить.</p>
+              <p data-explain="b" hidden>Здається, що if guess — це «чи вгадала?». Але Rust сам не порівнює: порівняння треба написати, як guess &lt; secret.</p>
+              <p data-explain="c" hidden>Так. Умова — це відповідь true або false. Число 5 такою відповіддю не є, тож Папуга зупиняє запуск.</p>
+              <pre class="guess-code guess-error" role="group" aria-label="Повідомлення компілятора" tabindex="0" lang="en">error[E0308]: mismatched types
+ --&gt; src/main.rs:4:8
+  |
+4 |     if guess {
+  |        ^^^^^ expected `bool`, found integer
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.</pre>
+              <b>Українською:</b>
+              <ul>
+                <li>Типи не збіглися: очікувалось «так чи ні» (bool), а знайдено ціле число.</li>
+                <li>Четвертий рядок: після if стоїть guess, а це число 5.</li>
+                <li>Перевірка зупинила запуск, тож на екрані нічого немає.</li>
+              </ul>
+              <div class="bubble" data-speaker="parrot"><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Умові потрібна відповідь «так чи ні». Постав питання про число, наприклад guess &lt; secret.</p></div>
+              <p>Після if стоїть питання з відповіддю «так чи ні», а не просто число.</p>
+              <button type="button" class="button" data-kind="secondary" data-retry>Спробувати ще</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-step data-gate="comic" hidden aria-labelledby="h-onetry">
+        <h2 id="h-onetry" tabindex="-1">Одна спроба й нове число</h2>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-oracle"></div><div class="panel-table-cards"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="oracle" data-scene="planet" data-cat="happy" data-oracle="calm" data-parrot="calm" data-view="table" data-table='{"secret":"open","secretValue":7,"guess":5}'><b class="bubble-name">Кіт-ворожка</b><p data-replica>Програма з кроку 8 дала одну підказку й закінчилась. Тож у неї була одна спроба.</p></div>
+            <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Хочу більше! Нехай спроба змінюється: 5, потім 6, потім 7.</p></div>
+            <div class="bubble" data-speaker="oracle" data-oracle="divine"><b class="bubble-name">Кіт-ворожка</b><p data-replica>guess = guess + 1; — візьми стару спробу, додай 1 й поклади назад. + значить «додати».</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+        <div class="chapter-attempts"><svg class="attempt-card" viewBox="0 0 120 130" role="img" aria-label="Спроба: 5"><g transform="translate(60 124)"><rect x="-40" y="-100" width="80" height="100" rx="10" class="guess-face line"/><text x="0" y="-50" class="guess-number">5</text></g><text x="60" y="14" class="attempt-label">спроба</text></svg><span aria-hidden="true">→</span><svg class="attempt-card" viewBox="0 0 120 130" role="img" aria-label="Спроба: 6"><g transform="translate(60 124)"><rect x="-40" y="-100" width="80" height="100" rx="10" class="guess-face line"/><text x="0" y="-50" class="guess-number">6</text></g><text x="60" y="14" class="attempt-label">спроба</text></svg></div>
+        <pre class="chapter-code" role="group" aria-label="Програма зі зміною спроби">fn main() {
+    let mut guess = 5;
+    println!("Guess: {guess}");
+    guess = guess + 1;
+    println!("Guess: {guess}");
+}</pre>
+        <pre class="chapter-code screen" role="group" aria-label="Екран">Guess: 5
+Guess: 6</pre>
+      </section>
+      <section data-step data-gate="comic" hidden aria-labelledby="h-loop">
+        <h2 id="h-loop" tabindex="-1">Цикл і вихід</h2>
+        <p class="chapter-words chapter-words-before" data-words="loop break"></p>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-oracle"></div><div class="panel-table-cards"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="oracle" data-scene="planet" data-cat="worried" data-oracle="divine" data-parrot="hidden" data-view="table" data-table='{"secret":"open","secretValue":7,"guess":7,"hint":"got"}'><b class="bubble-name">Кіт-ворожка</b><p data-replica>Щоб спроби йшли знову й знову, потрібен цикл. Слово loop значить «повторюй».</p></div>
+            <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>А коли він зупиниться? Не хочу крутитися вічно!</p></div>
+            <div class="bubble" data-speaker="oracle" data-cat="calm" data-oracle="calm"><b class="bubble-name">Кіт-ворожка</b><p data-replica>Зупиняє лише break — «вийди з циклу». Без нього loop повторює, доки програму не вимкнуть.</p></div>
+            <div class="bubble" data-speaker="oracle" data-oracle="happy"><b class="bubble-name">Кіт-ворожка</b><p data-replica>Тут спроба 7 збіглася, і break одразу виходить.</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+        <div class="chapter-attempts"><svg class="loop-arrow" viewBox="0 0 160 120" role="img" aria-label="Стрілка по колу: повторювати знову"><path d="M130 62 A52 42 0 1 1 100 24" class="loop-line"/><path d="M84 24 l22 -2 l-6 22 Z" class="loop-head"/><text x="80" y="66" class="loop-word">знову</text></svg><svg class="exit-door" data-open="false" viewBox="0 0 160 190" role="img" aria-label="Двері «вихід», зачинені"><rect x="20" y="20" width="110" height="156" rx="8" class="door-frame line"/><rect x="30" y="30" width="90" height="146" class="door-hole"/><path d="M30 30 H120 V176 H30 Z" class="door-leaf line-thin"/><circle cx="104" cy="104" r="6" class="door-knob"/><rect x="38" y="2" width="76" height="26" rx="8" class="door-sign line-thin"/><text x="76" y="16" class="door-word">вихід</text><path d="M144 112 h-22 m10 -10 l-10 10 l10 10" class="door-arrow"/></svg></div>
+        <pre class="chapter-code" role="group" aria-label="Програма з циклом">fn main() {
+    let secret = 7;
+    let guess = 7;
+    loop {
+        println!("Guess: {guess}");
+        if guess == secret {
+            println!("Вгадала!");
+            break;
+        }
+    }
+}</pre>
+        <pre class="chapter-code screen" role="group" aria-label="Екран">Guess: 7
+Вгадала!</pre>
       </section>
     </div>
 
@@ -712,6 +948,7 @@
 
       function show(index, focus) {
         current = index;
+        all('.term-card:popover-open').forEach(function (card) { card.hidePopover(); });
         steps.forEach(function (s, i) { s.hidden = i !== index; });
         paintNav();
         if (focus !== false) {
@@ -727,6 +964,7 @@
         var catHost = $('.panel-cat', root);
         var oracleHost = $('.panel-oracle', root);
         var tableHost = $('.panel-table-cards', root);
+        var parrotHost = $('.panel-parrot', root);
         var beats = all('.bubble', root);
         var prev = $('[data-back]', root);
         var next = $('[data-next]', root);
@@ -761,6 +999,7 @@
           stage.setAttribute('aria-label', seen.join(', '));
           if (scene !== shown) { backdrop.replaceChildren(document.getElementById('tpl-' + scene).content.cloneNode(true)); shown = scene; }
           cat(catHost, latest('cat') || 'calm');
+          if (parrotHost) { var parrot = latest('parrot') || 'hidden'; paintKeyed(parrotHost, parrot, function () { return parrot === 'hidden' ? '' : parrotSvg(parrot); }); }
           if (oracleHost) { paintKeyed(oracleHost, oracle, function () { return oracle === 'hidden' ? '' : vorozhkaSvg(oracle); }); }
           if (tableHost) { paintKeyed(tableHost, rawTable, function () { return cards ? cardTable(cards) : ''; }); }
           beats.forEach(function (b, i) {
@@ -770,6 +1009,7 @@
           $('.panel-count', root).textContent = (at + 1) + ' з ' + beats.length;
           prev.disabled = at === 0;
           next.textContent = at === beats.length - 1 ? 'Готово!' : 'Далі';
+          next.disabled = at === beats.length - 1 && index + 1 >= steps.length;
         }
 
         prev.addEventListener('click', function () {
@@ -802,6 +1042,94 @@
         });
       })();
 
+      // Слова словничка: ті самі значення й малюнки, що в словничку мапи.
+      function icon(paths) { return '<svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + paths + '</svg>'; }
+      var TERMS = {
+        compare: { word: 'порівняння', text: 'Питання про два числа: менше? більше? однакові? Пишеться знаками <, > і ==. Відповідь — «так» або «ні».', picture: icon('<rect x="6" y="30" width="30" height="40" rx="6"/><rect x="64" y="30" width="30" height="40" rx="6"/><path d="M46 36l8 14l-8 14" fill="none"/>') },
+        condition: { word: 'умова', text: 'Питання з відповіддю «так чи ні», після якого програма вибирає дію.', picture: icon('<circle cx="50" cy="24" r="18"/><path d="M42 20q8 -10 16 0q0 6 -8 8v4M50 38v2M40 42L22 62M60 42L78 62"/><rect x="6" y="62" width="34" height="26" rx="5"/><rect x="60" y="62" width="34" height="26" rx="5"/>') },
+        'if': { word: 'if', text: 'Слово «якщо»: якщо відповідь «так», програма робить дію.', picture: icon('<circle cx="50" cy="22" r="16"/><path d="M50 38v14"/><rect x="20" y="52" width="60" height="36" rx="6"/><path d="M34 70l10 10l20 -22" fill="none"/>') },
+        'else': { word: 'else', text: 'Слово «інакше»: друга дія, коли відповідь «ні».', picture: icon('<rect x="6" y="40" width="40" height="46" rx="6"/><rect x="54" y="40" width="40" height="46" rx="6"/><path d="M62 54l24 24M86 54l-24 24" fill="none"/>') },
+        elseif: { word: 'else if', text: '«А якщо»: наступне питання після першого «ні».', picture: icon('<circle cx="50" cy="16" r="12"/><path d="M50 28v10"/><circle cx="50" cy="50" r="12"/><path d="M50 62v10"/><rect x="26" y="72" width="48" height="20" rx="5"/>') },
+        loop: { word: 'цикл', text: 'Повторення дій. Слово loop значить «повторюй».', picture: icon('<path d="M80 54A32 28 0 1 1 64 28" fill="none"/><path d="M52 22l18 -2l-4 18Z"/>') },
+        'break': { word: 'break', text: 'Слово «вийди з циклу»: зупиняє повторення. Без нього loop не зупиниться сам.', picture: icon('<rect x="18" y="10" width="46" height="80" rx="6"/><path d="M64 22L88 30V80L64 90"/><path d="M92 50H66m8 -8l-8 8l8 8" fill="none"/>') }
+      };
+
+      // Картка — нативний popover: Esc, «Зрозуміло» і дотик поза нею закривають її. Esc повертає фокус до слова, навіть якщо Tab уже вивів фокус із картки.
+      var escaped = null;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') { return; }
+        escaped = document.querySelector('.term-card:popover-open');
+        if (escaped) { setTimeout(function () { escaped = null; }, 300); }
+      }, true);
+      function wordCard(id) {
+        var t = TERMS[id];
+        var open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'term';
+        open.setAttribute('popovertarget', 'term-' + id);
+        open.appendChild(document.createTextNode(t.word));
+        var mark = document.createElement('span');
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = '?';
+        open.appendChild(mark);
+        var card = document.createElement('span');
+        card.id = 'term-' + id;
+        card.className = 'term-card';
+        card.setAttribute('popover', '');
+        card.setAttribute('role', 'dialog');
+        card.setAttribute('aria-label', 'Словничок: ' + t.word);
+        card.innerHTML = t.picture + '<b></b><span class="term-text"></span>';
+        $('b', card).textContent = t.word;
+        $('.term-text', card).textContent = t.text;
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'term-close';
+        close.setAttribute('popovertarget', 'term-' + id);
+        close.setAttribute('popovertargetaction', 'hide');
+        close.textContent = 'Зрозуміло';
+        card.appendChild(close);
+        card.addEventListener('toggle', function (e) {
+          if (e.newState !== 'closed') { return; }
+          var active = document.activeElement;
+          if (escaped === card || !active || active === document.body || card.contains(active)) { open.focus({ preventScroll: true }); }
+          escaped = null;
+        });
+        return [open, card];
+      }
+      all('[data-words]').forEach(function (host) {
+        host.appendChild(document.createTextNode('Нові слова: '));
+        host.getAttribute('data-words').split(' ').forEach(function (id) {
+          wordCard(id).forEach(function (node) { host.appendChild(node); });
+        });
+      });
+
+      // Крок 8: вибране число визначає програму, два підсвічені рядки (від нуля), екран і картку. Вибір не впливає на перехід.
+      (function () {
+        var SECRET = 7;
+        var ROWS = { 5: { hint: 'higher', screen: 'Більше!' }, 9: { hint: 'lower', screen: 'Менше!' }, 7: { hint: 'got', screen: 'Вгадала!' } };
+        var BRANCH_LINES = { higher: [3, 4], lower: [5, 6], got: [7, 8] };
+        function program(n) {
+          return 'fn main() {\n    let secret = ' + SECRET + ';\n    let guess = ' + n + ';\n    if guess < secret {\n        println!("Більше!");\n    } else if guess > secret {\n        println!("Менше!");\n    } else {\n        println!("Вгадала!");\n    }\n}';
+        }
+        function branchCode(source, range) {
+          return source.split('\n').map(function (line, i) {
+            return i >= range[0] && i <= range[1] ? '<span class="branch-on">' + esc(line) + '</span>' : esc(line) + '\n';
+          }).join('');
+        }
+        var root = $('.three-hints');
+        var picks = all('.three-picks button', root);
+        var body = $('.three-body', root);
+        function choose(n) {
+          var row = ROWS[n];
+          picks.forEach(function (pick) { pick.setAttribute('aria-pressed', String(Number(pick.getAttribute('data-n')) === n)); });
+          body.innerHTML = '<pre class="chapter-code" role="group" aria-label="Програма для ' + n + '; виконана гілка підсвічена">' + branchCode(program(n), BRANCH_LINES[row.hint]) + '</pre>' +
+            '<pre class="chapter-code screen" role="group" aria-label="Екран">' + esc(row.screen) + '</pre>' +
+            '<svg class="three-card" viewBox="-60 -130 120 140" role="img" aria-label="' + (row.hint === 'got' ? 'Результат' : 'Підказка') + ' «' + HINTS[row.hint] + '»">' + hintCardShape(row.hint) + '</svg>';
+        }
+        picks.forEach(function (pick) { pick.addEventListener('click', function () { choose(Number(pick.getAttribute('data-n'))); }); });
+        choose(5);
+      })();
+
       // Здогадка: результат прихований до вибору; повтор очищає лише її саму, а відкритий перехід лишається.
       all('[data-ex]').forEach(function (sec) {
         var choices = all('[data-answer]', sec);
@@ -810,10 +1138,11 @@
         var result = $('.guess-result', sec);
         var host = $('.guess-cat', sec);
         var parrotHost = sec.getAttribute('data-host') === 'parrot';
+        var withError = !!$('.guess-error', sec);
         var picture = $('.guess-picture', sec);
 
         function setHost(value) {
-          if (parrotHost) { host.innerHTML = parrotSvg(value === 'calm' ? 'checking' : 'approves'); }
+          if (parrotHost) { host.innerHTML = parrotSvg(value === 'calm' ? 'checking' : withError ? 'stops' : 'approves'); }
           else { cat(host, value); }
         }
         if (picture) { picture.innerHTML = readySvg('no'); }
