@@ -59,6 +59,63 @@ export function sleepScene(): HTMLElement {
   return root;
 }
 
+type Lookup = <K extends keyof Beat>(key: K) => Beat[K] | undefined;
+
+function paint(target: HTMLElement, key: string, html: () => string) {
+  // Перемальовуємо лише те, що змінилося, щоб анімації не починалися щоразу спочатку.
+  if (target.dataset.key === key) return;
+  target.dataset.key = key;
+  target.innerHTML = html();
+}
+
+type PartField = "parrot" | "chef" | "bowl" | "ready" | "oracle" | "table";
+type Shown<K extends PartField> = Exclude<Beat[K], "hidden" | undefined>;
+type PartOptions<T> = { json?: boolean; label?: (value: T) => string; table?: boolean };
+type PartView = { selector: string; key: string; html: () => string; labels: string[]; table: boolean };
+
+/** Стан одного необов'язкового елемента: видимість визначається тут один раз. */
+function partView<T>(selector: string, state: T | "hidden", draw: (value: T) => string, options: PartOptions<T>): PartView {
+  const visible = state !== "hidden";
+  const value = state as T;
+  return {
+    selector,
+    // Миска й картки порівнюються за JSON (разом з лапками навколо "hidden"), решта — за самим рядком.
+    key: options.json ? JSON.stringify(state) : String(state),
+    html: () => (visible ? draw(value) : ""),
+    labels: visible && options.label ? [options.label(value)] : [],
+    table: visible && !!options.table,
+  };
+}
+
+const part = <K extends PartField>(field: K, selector: string, draw: (value: Shown<K>) => string, options: PartOptions<Shown<K>> = {}) =>
+  (at: Lookup) => partView<Shown<K>>(selector, (at(field) ?? "hidden") as Shown<K> | "hidden", draw, options);
+
+const readyLabel = (ready: Ready) => `тарілка ready: ${ready === "yes" ? "true" : "false"}, картка «${READY[ready]}»`;
+
+// Порядок збігається з порядком контейнерів у .panel-stage і з порядком підписів.
+const PARTS = [
+  part("parrot", ".panel-parrot", parrotSvg),
+  part("chef", ".panel-chef", kryhtaSvg),
+  part("bowl", ".panel-bowl", bowl, { json: true, label: bowlCaption }),
+  part("ready", ".panel-sign", readySign, { label: readyLabel }),
+  part("oracle", ".panel-oracle", vorozhkaSvg, { label: (mood) => `Кіт-ворожка ${VOROZHKA_MOODS[mood]}`, table: true }),
+  part("table", ".panel-table-cards", cardTable, { json: true, label: cardTableLabel, table: true }),
+];
+
+/** Усе, що кадр показує для поточної позиції; Сарделя, фон і ракурс мають власні правила. */
+function describeScene(at: Lookup) {
+  const scene = at("scene") ?? "planet";
+  const items = PARTS.map((read) => read(at));
+  return {
+    scene,
+    cat: at("cat") ?? "calm",
+    view: at("view") ?? "wide",
+    items,
+    table: items.some((item) => item.table),
+    label: [`Сцена: ${SCENES[scene]}`, ...items.flatMap((item) => item.labels)].join(", "),
+  };
+}
+
 /** Комікс-кадр: репліки з'являються по черзі, на екрані лишаються дві останні. */
 /** `start` — з якої репліки показати кадр (для історій; читачка завжди починає з першої). */
 export function comicPanel(beats: Beat[], onDone?: () => void, start = 0): HTMLElement {
@@ -75,40 +132,20 @@ export function comicPanel(beats: Beat[], onDone?: () => void, start = 0): HTMLE
 
   const at = <K extends keyof Beat>(key: K): Beat[K] | undefined => beats.slice(0, index + 1).findLast((beat) => beat[key])?.[key];
 
-  function paint(target: HTMLElement, key: string, html: () => string) {
-    // Перемальовуємо лише те, що змінилося, щоб анімації не починалися щоразу спочатку.
-    if (target.dataset.key === key) return;
-    target.dataset.key = key;
-    target.innerHTML = html();
+  function showScene() {
+    const view = describeScene(at);
+    const stage = find(".panel-stage");
+    stage.dataset.scene = view.scene;
+    stage.dataset.table = String(view.table);
+    stage.dataset.view = view.view;
+    stage.setAttribute("aria-label", view.label);
+    if (view.scene !== shown) { find(".panel-backdrop").innerHTML = BACKDROPS[view.scene]; shown = view.scene; }
+    paint(find(".panel-cat"), view.cat, () => sardelyaSvg(view.cat));
+    for (const item of view.items) paint(find(item.selector), item.key, item.html);
   }
 
   function show() {
-    const scene = at("scene") ?? "planet";
-    const cat = at("cat") ?? "calm";
-    const parrot = at("parrot") ?? "hidden";
-    const chef = at("chef") ?? "hidden";
-    const dish = at("bowl") ?? "hidden";
-    const ready = at("ready") ?? "hidden";
-    const oracle = at("oracle") ?? "hidden";
-    const cards = at("table") ?? "hidden";
-    const stage = find(".panel-stage");
-    stage.dataset.scene = scene;
-    stage.dataset.table = String(cards !== "hidden" || oracle !== "hidden");
-    stage.dataset.view = at("view") ?? "wide";
-    const seen = [`Сцена: ${SCENES[scene]}`];
-    if (dish !== "hidden") seen.push(bowlCaption(dish));
-    if (ready !== "hidden") seen.push(`тарілка ready: ${ready === "yes" ? "true" : "false"}, картка «${READY[ready]}»`);
-    if (oracle !== "hidden") seen.push(`Кіт-ворожка ${VOROZHKA_MOODS[oracle]}`);
-    if (cards !== "hidden") seen.push(cardTableLabel(cards));
-    stage.setAttribute("aria-label", seen.join(", "));
-    if (scene !== shown) { find(".panel-backdrop").innerHTML = BACKDROPS[scene]; shown = scene; }
-    paint(find(".panel-cat"), cat, () => sardelyaSvg(cat));
-    paint(find(".panel-parrot"), parrot, () => (parrot === "hidden" ? "" : parrotSvg(parrot)));
-    paint(find(".panel-chef"), chef, () => (chef === "hidden" ? "" : kryhtaSvg(chef)));
-    paint(find(".panel-bowl"), JSON.stringify(dish), () => (dish === "hidden" ? "" : bowl(dish)));
-    paint(find(".panel-sign"), ready, () => (ready === "hidden" ? "" : readySign(ready)));
-    paint(find(".panel-oracle"), oracle, () => (oracle === "hidden" ? "" : vorozhkaSvg(oracle)));
-    paint(find(".panel-table-cards"), JSON.stringify(cards), () => (cards === "hidden" ? "" : cardTable(cards)));
+    showScene();
     find(".panel-talk").innerHTML = beats.slice(Math.max(0, index - 1), index + 1).map((beat) => bubble(beat.speaker, beat.text)).join("");
     find(".panel-count").textContent = `${index + 1} з ${beats.length}`;
     back.disabled = index === 0;
