@@ -13,7 +13,8 @@
       --color-link: #7a22c9; --color-focus: #0098b4;
       --color-ok: #0f6a3d; --color-ok-bg: #cdf7dd; --color-oops: #8c3a0a; --color-oops-bg: #ffe4c7;
       --color-code-bg: #25104a; --color-code-text: #ffffff; --color-code-word: #6ff0e0; --color-code-string: #ffd86b;
-      --color-voice-cat: #ffe0ee; --color-voice-parrot: #d2faf0;
+      --color-voice-cat: #ffe0ee; --color-voice-parrot: #d2faf0; --color-voice-oracle: #dfe4ff;
+      --color-oracle-fur: #e6e0f5; --color-oracle-stripe: #9d90c0; --color-oracle-cloak: #6c7bff; --color-oracle-lining: #3a4ac0;
       --color-parrot-body: #2fbf9b; --color-parrot-wing: #168a86; --color-parrot-belly: #d8f7c9; --color-parrot-beak: #ffc233; --color-parrot-crest: #ff6b5e;
       --color-planet-1: #ff7d9c; --color-planet-2: #3fe0c5; --color-planet-3: #ffc94d; --color-planet-4: #66c3ff; --color-planet-5: #c58bff;
       --color-cat-fur: #7d6a63; --color-cat-stripe: #463833; --color-cat-rust: #e08a3c; --color-cat-white: #fffdf8; --color-cat-eye: #b9cf4a;
@@ -99,7 +100,7 @@
     .letter-sheet:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
     .sardelya, .rocket { display: block; width: 100%; height: auto; overflow: visible; }
     .sardelya .m-calm, .sardelya .m-happy, .sardelya .m-surprised, .sardelya .m-worried, .sardelya .m-sleepy { display: none; }
-    .sardelya[data-mood="calm"] .m-calm, .sardelya[data-mood="happy"] .m-happy, .sardelya[data-mood="surprised"] .m-surprised,  {
+    .sardelya[data-mood="calm"] .m-calm, .sardelya[data-mood="happy"] .m-happy, .sardelya[data-mood="surprised"] .m-surprised,
     .sardelya[data-mood="worried"] .m-worried, .sardelya[data-mood="sleepy"] .m-sleepy { display: inline; }
     .sardelya .f-fur { fill: var(--color-cat-fur); }
     .sardelya .f-rust { fill: var(--color-cat-rust); }
@@ -240,6 +241,111 @@
     .sign-word { font: 800 28px system-ui, sans-serif; }
     .sign-name { font: 700 26px ui-monospace, Consolas, monospace; }
     .guess-picture > .sign { width: 170px; }
+    /* Стіл Кота-ворожки: Сарделя ліворуч, Кіт за столом праворуч (ComicPanel.css). */
+    .bubble[data-speaker="oracle"] { background: var(--color-voice-oracle); align-self: flex-end; }
+    .bubble[data-speaker="oracle"]::after { left: auto; right: 32px; }
+    .panel-oracle, .panel-table-cards { position: absolute; }
+    .panel-oracle { right: 2%; bottom: 15%; width: 27%; }
+    .panel-table-cards { left: 17%; bottom: 0; width: 64%; }
+    .panel-stage[data-table="true"] .panel-cat { z-index: 2; left: 1%; width: 28%; }
+    .panel-stage[data-view="table"] .panel-table-cards { left: 1%; width: 98%; }
+    .panel-stage[data-view="table"] .panel-oracle { right: 3%; bottom: 22%; width: 31%; }
+    .panel-stage[data-view="table"] .panel-cat { z-index: 0; left: 1%; bottom: 21%; width: 23%; }
+
+    .vorozhka { display: block; width: 100%; height: auto; overflow: visible; }
+    .vorozhka .f-fur { fill: var(--color-oracle-fur); }
+    .vorozhka .f-muzzle { fill: var(--color-paper); }
+    .vorozhka .f-cloak { fill: var(--color-oracle-cloak); }
+    .vorozhka .f-lining { fill: var(--color-oracle-lining); }
+    .vorozhka .f-star { fill: var(--color-star); }
+    .vorozhka .f-iris { fill: var(--color-star); }
+    .vorozhka .f-card { fill: var(--color-paper); }
+    .vorozhka .f-white { fill: var(--color-cat-white); }
+    .vorozhka .f-nose { fill: var(--color-cat-nose); }
+    .vorozhka .f-line { fill: var(--color-cat-line); }
+    .vorozhka .blush { fill: var(--color-cat-nose); opacity: .5; }
+    .vorozhka-ground { fill: var(--color-space-deep); opacity: .5; }
+    .vorozhka .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+    .vorozhka .line-thin { stroke: var(--color-cat-line); stroke-width: 2.5; stroke-linejoin: round; }
+    .vorozhka .outline { fill: none; stroke: var(--color-cat-line); stroke-width: 5; }
+    .vorozhka .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; }
+    .vorozhka .thin { stroke-width: 4; }
+    .vorozhka .whisker { stroke-width: 2; }
+    .vorozhka .trim { fill: none; stroke: var(--color-star); stroke-width: 6; stroke-linecap: round; }
+    .vorozhka .stripes { fill: none; stroke: var(--color-oracle-stripe); stroke-width: 9; stroke-linecap: round; }
+    .vorozhka .tail-line, .vorozhka .tail-fur { fill: none; stroke-linecap: round; }
+    .vorozhka .tail-line { stroke: var(--color-cat-line); stroke-width: 24; }
+    .vorozhka .tail-fur { stroke: var(--color-oracle-fur); stroke-width: 15; }
+    .vorozhka .arm-line, .vorozhka .arm-fur { fill: none; stroke-linecap: round; }
+    .vorozhka .arm-line { stroke: var(--color-cat-line); stroke-width: 32; }
+    .vorozhka .arm-fur { stroke: var(--color-oracle-fur); stroke-width: 22; }
+    .vorozhka[data-mood="divine"] .vorozhka-head { transform: rotate(4deg); transform-origin: 200px 262px; }
+    .vorozhka[data-mood="cheer"] .vorozhka-head { transform: rotate(-7deg); transform-origin: 200px 262px; }
+    .vorozhka[data-mood="cheer"] .vorozhka-ear-flap { transform: translateY(-6px); }
+    .vorozhka[data-mood="happy"] .vorozhka-all { transform: translateY(-16px); }
+    .vorozhka[data-mood="happy"] .vorozhka-ear-flap { transform: translateY(-8px); }
+    .vorozhka[data-mood="happy"] .vorozhka-ground { transform: scale(.82); transform-origin: 200px 434px; }
+
+    .card-table { margin: 0; width: 100%; }
+    .card-table svg { display: block; width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+    .card-table .line, .hint-card .line { stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; }
+    .card-table .line-thin { stroke: var(--color-line); stroke-width: 3; stroke-linejoin: round; }
+    .table-ground { fill: var(--color-space-deep); opacity: .5; }
+    .table-top { fill: var(--color-planet-5); }
+    .table-front, .table-leg { fill: var(--color-ink-muted); }
+    .card-body { fill: var(--color-paper); }
+    [data-hint="higher"] > .card-body { fill: var(--color-planet-3); }
+    [data-hint="lower"] > .card-body { fill: var(--color-planet-4); }
+    [data-hint="got"] > .card-body { fill: var(--color-planet-2); }
+    .card-sign { fill: var(--color-ink); }
+    .card-check { fill: none; stroke: var(--color-ink); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+    .card-word { fill: var(--color-ink); font: 800 17px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+    .mini-number { fill: var(--color-ink); font: 800 28px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+    .secret-back { fill: var(--color-ink); }
+    .secret-inner { fill: none; stroke: var(--color-star); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+    .secret-mark { fill: var(--color-star); font: 800 72px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+    .secret-face, .guess-face { fill: var(--color-paper); }
+    .secret-number, .guess-number { fill: var(--color-ink); font: 800 64px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+    .guess-number { font-size: 52px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .vorozhka-body { animation: vorozhka-breathe 3.2s ease-in-out infinite; transform-origin: 200px 430px; }
+      .vorozhka-eye { animation: vorozhka-blink 4.4s infinite; transform-box: fill-box; transform-origin: center; }
+      .vorozhka-tail { animation: vorozhka-sway 2.6s ease-in-out infinite alternate; transform-origin: 250px 400px; }
+      .vorozhka-fan { animation: vorozhka-flutter 2.4s ease-in-out infinite alternate; }
+      .vorozhka[data-mood="happy"] .vorozhka-tail { animation-duration: .8s; }
+      .vorozhka[data-mood="happy"] .vorozhka-all { animation: vorozhka-hop .9s ease-in-out infinite alternate; }
+      .card-table [data-hint] { animation: card-land .4s ease-out; }
+      .card-table .secret-card[data-open="true"] { animation: card-flip .5s ease-out; transform-box: fill-box; transform-origin: center bottom; }
+    }
+    @keyframes vorozhka-breathe { 50% { transform: scale(1.012, .99); } }
+    @keyframes vorozhka-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+    @keyframes vorozhka-sway { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+    @keyframes vorozhka-flutter { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+    @keyframes vorozhka-hop { from { transform: translateY(-4px); } to { transform: translateY(-20px); } }
+    @keyframes card-land { from { opacity: 0; } }
+    @keyframes card-flip { from { transform: scaleX(.05); } }
+
+    .name { max-width: 640px; margin: 0 auto; padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); }
+    .name-view { display: flex; align-items: flex-end; gap: 8px; margin: 16px 0; padding: 12px; border-radius: 16px; background: var(--color-space); }
+    .name-oracle { flex: 0 0 26%; }
+    .name-table { flex: 1; min-width: 0; }
+    .name-picks { display: flex; flex-wrap: wrap; gap: 12px; }
+    .name-pick { display: grid; justify-items: center; gap: 2px; min-width: 96px; min-height: 76px; }
+    .name-pick b { font-size: 32px; line-height: 1; }
+    .name-pick small { font-size: 14px; }
+    /* Недоступність видно зі слова й замка, а не лише з вигляду кнопки. */
+    .name-lock { display: none; font-size: 13px; font-weight: 700; }
+    .name-pick:disabled .name-lock { display: block; }
+    .name-pick:disabled small { display: none; }
+    .name-live { margin-top: 16px; min-height: 5.5em; }
+    .name-hint { margin: 0; padding: 12px 16px; border: 2px dashed var(--color-line); border-radius: 14px; }
+    .name-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .name-history { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+    .name-history:empty { display: none; }
+    .name-history li { padding: 4px 14px; border: 3px solid var(--color-line); background: var(--color-paper-shade); font-size: 18px; }
+    .name-history li[data-hint="higher"] { border-radius: 6px 6px 14px 14px / 14px 14px 6px 6px; }
+    .name-history li[data-hint="lower"] { border-radius: 14px 14px 6px 6px / 6px 6px 14px 14px; }
+    .name-again { margin-top: 16px; }
     code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
   </style>
 </head>
@@ -249,6 +355,7 @@
     <defs>
       <clipPath id="cat-head-clip"><path d="M200 62 C286 62 332 112 332 178 C332 248 276 284 200 284 C124 284 68 248 68 178 C68 112 114 62 200 62 Z"/></clipPath>
       <clipPath id="cat-body-clip"><path d="M200 236 C262 236 296 300 298 362 C300 408 262 424 200 424 C138 424 100 408 102 362 C104 300 138 236 200 236 Z"/></clipPath>
+      <clipPath id="vorozhka-head-clip"><path d="M200 128 C256 128 288 160 288 196 C288 236 252 262 200 262 C148 262 112 236 112 196 C112 160 144 128 200 128 Z"/></clipPath>
     </defs>
   </svg>
 
@@ -370,6 +477,36 @@
           <div class="letter-sheet" tabindex="-1" hidden><p>Привіт, напарнице! Я Кіт-ворожка. Я загадав число. Назви своє, а я підкажу: більше чи менше. Вгадаєш — побачиш результат. Заходь до столу!</p><p class="letter-sign">— від Кота-ворожки</p></div>
         </div>
       </section>
+
+      <section data-step data-gate="comic" hidden aria-labelledby="h-table">
+        <h2 id="h-table" tabindex="-1">Стіл із картками</h2>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-oracle"></div><div class="panel-table-cards"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-speaker="narrator" data-scene="planet" data-cat="happy" data-oracle="calm" data-table='{"fan":true}'><p data-replica>Посеред планети стоїть стіл. На ньому лежить закрита картка із загаданим числом.</p></div>
+            <div class="bubble" data-speaker="oracle"><b class="bubble-name">Кіт-ворожка</b><p data-replica>Мур-р. Я Кіт-ворожка. Я загадав число. Спробуй вгадати, а я підкажу.</p></div>
+            <div class="bubble" data-speaker="oracle" data-oracle="divine"><b class="bubble-name">Кіт-ворожка</b><p data-replica>Підказки дві: «більше» і «менше». А «вгадала» — це вже результат. Обирай число на картках.</p></div>
+            <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Спробуймо, напарнице! На картках числа 5, 7 і 9.</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+      </section>
+
+      <section data-step data-gate="name" hidden aria-labelledby="h-name">
+        <h2 id="h-name" tabindex="-1">Назви число</h2>
+        <div class="name">
+          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p>Назви число, напарнице. Кіт покаже підказку.</p></div>
+          <div class="name-view"><div class="name-oracle"></div><div class="name-table"></div></div>
+          <div class="name-picks" role="group" aria-label="Назви число">
+            <button type="button" class="button name-pick" data-kind="secondary" data-n="5"><b>5</b><small>назвати 5</small><span class="name-lock">🔒 недоступно</span></button>
+            <button type="button" class="button name-pick" data-kind="secondary" data-n="7"><b>7</b><small>назвати 7</small><span class="name-lock">🔒 недоступно</span></button>
+            <button type="button" class="button name-pick" data-kind="secondary" data-n="9"><b>9</b><small>назвати 9</small><span class="name-lock">🔒 недоступно</span></button>
+          </div>
+          <div class="name-live" aria-live="polite"></div>
+          <ul class="name-history" aria-label="Раніше названі числа"></ul>
+          <div class="name-again" hidden><button type="button" class="button" data-kind="primary">Зіграти ще</button></div>
+        </div>
+      </section>
     </div>
 
     <nav class="chapter-nav" aria-label="Кроки">
@@ -393,6 +530,128 @@
         var svg = $('svg', host) || host.appendChild(document.getElementById('tpl-cat').content.firstElementChild.cloneNode(true));
         svg.setAttribute('data-mood', value);
         svg.setAttribute('aria-label', 'Сарделя ' + CAT_MOODS[value]);
+      }
+
+      var VOROZHKA_MOODS = { calm: 'спокійний', divine: 'ворожить', cheer: 'підбадьорює', happy: 'радіє' };
+      var HINTS = { higher: 'більше', lower: 'менше', got: 'вгадала' };
+      var VOICE_NAMES = { cat: 'Сарделя', oracle: 'Кіт-ворожка' };
+
+      function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+      // Кіт-ворожка: контур голови оголошено один раз у спільних визначеннях (vorozhka-head-clip).
+      var V_HEAD = 'M200 128 C256 128 288 160 288 196 C288 236 252 262 200 262 C148 262 112 236 112 196 C112 160 144 128 200 128 Z';
+      var V_CLOAK = 'M158 256 C132 300 104 360 92 418 C140 436 260 436 308 418 C296 360 268 300 242 256 Z';
+      var V_LINING = 'M200 268 C197 330 191 384 182 430 L218 430 C209 384 203 330 200 268 Z';
+      function vStar(x, y, big) {
+        var small = big * 0.45, pts = [];
+        for (var i = 0; i < 10; i++) {
+          var r = i % 2 ? small : big, a = Math.PI * i / 5 - Math.PI / 2;
+          pts.push((x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1));
+        }
+        return 'M' + pts.join(' L') + ' Z';
+      }
+      var V_TAILS = {
+        calm: { path: 'M250 402 C318 416 366 400 372 352', tip: [372, 344] },
+        divine: { path: 'M250 400 C330 406 378 372 360 324 C350 296 322 300 328 324', tip: [328, 330] },
+        cheer: { path: 'M250 400 C326 410 372 368 356 318 C350 300 356 286 364 274', tip: [364, 266] },
+        happy: { path: 'M250 396 C340 394 356 322 334 264', tip: [332, 256] }
+      };
+      function vOpenEye(x, pupil) {
+        return '<g class="vorozhka-eye"><ellipse cx="' + x + '" cy="190" rx="19" ry="21" class="f-iris line-thin"/><ellipse cx="' + x + '" cy="191" rx="' + (pupil || 5) + '" ry="15" class="f-line"/><circle cx="' + (x + 6) + '" cy="183" r="4" class="f-white"/></g>';
+      }
+      function vSleepyEye(x) {
+        return '<g class="vorozhka-eye"><ellipse cx="' + x + '" cy="192" rx="19" ry="20" class="f-iris line-thin"/><ellipse cx="' + x + '" cy="194" rx="5" ry="13" class="f-line"/><circle cx="' + (x + 6) + '" cy="190" r="3.5" class="f-white"/><path d="M' + (x - 22) + ' 192 a22 22 0 0 1 44 0 Z" class="f-fur"/><path d="M' + (x - 21) + ' 192 h42" class="stroke thin"/></g>';
+      }
+      function vArcEye(x) { return '<path d="M' + (x - 20) + ' 196 q20 -26 40 0" class="stroke"/>'; }
+      var V_EYES = {
+        calm: vOpenEye(158) + vOpenEye(242),
+        divine: vSleepyEye(158) + vSleepyEye(242),
+        cheer: vOpenEye(158, 7) + vOpenEye(242, 7) + '<path d="M138 166 q18 -12 36 -2 M262 166 q-18 -12 -36 -2" class="stroke thin"/>',
+        happy: vArcEye(158) + vArcEye(242)
+      };
+      var V_MOUTHS = {
+        calm: '<path d="M200 224 q-4 12 -18 8 M200 224 q4 12 18 8" class="stroke thin"/>',
+        divine: '<path d="M176 230 Q204 244 228 222" class="stroke thin"/>',
+        cheer: '<path d="M178 226 Q200 238 222 226 Q218 250 200 250 Q182 250 178 226 Z" class="f-line line-thin"/><path d="M190 244 q10 -8 20 0 q-10 8 -20 0 Z" class="f-nose"/>',
+        happy: '<path d="M170 224 Q200 238 230 224 Q224 260 200 260 Q176 260 170 224 Z" class="f-line line-thin"/><path d="M184 252 q16 -12 32 0 q-16 12 -32 0 Z" class="f-nose"/>'
+      };
+      function vEar(side) {
+        return '<g class="vorozhka-ear"' + (side === 'right' ? ' transform="translate(400 0) scale(-1 1)"' : '') + '><g class="vorozhka-ear-flap"><path d="M110 180 C90 150 78 116 88 84 C112 90 138 112 152 140 Z" class="f-fur line"/><path d="M110 150 C102 128 98 108 102 98 C116 104 128 116 134 130 Z" class="f-nose"/></g></g>';
+      }
+      function vPaw(x, y) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="21" ry="17" class="f-muzzle line"/>'; }
+      function vArm(d) { return '<path d="' + d + '" class="arm-line"/><path d="' + d + '" class="arm-fur"/>'; }
+      function vFan(x, y, angles) {
+        return '<g transform="translate(' + x + ' ' + y + ')"><g class="vorozhka-fan">' + angles.map(function (angle) {
+          return '<g transform="rotate(' + angle + ')"><rect x="-22" y="-76" width="44" height="76" rx="7" class="f-card line-thin"/><path d="' + vStar(0, -52, 11) + '" class="f-lining"/></g>';
+        }).join('') + '</g></g>';
+      }
+      var V_GESTURES = {
+        calm: vArm('M164 286 C142 308 136 338 142 362') + vArm('M236 286 C262 306 268 334 262 354') + vFan(262, 352, [-6, 2, 10]) + vPaw(142, 368) + vPaw(262, 358),
+        divine: vArm('M164 288 C130 292 96 282 72 262') + vArm('M236 286 C290 290 322 276 334 252') + vFan(334, 250, [-20, 0, 20, 40, 60]) + vPaw(66, 258) + vPaw(334, 250),
+        cheer: vArm('M164 290 C128 318 98 324 66 316') + vArm('M236 286 C276 284 304 270 318 248') + vFan(318, 246, [-14, 6, 26, 46]) + vPaw(60, 316) + vPaw(318, 246),
+        happy: vArm('M164 286 C126 270 106 246 100 216') + vArm('M236 286 C284 280 316 256 326 230') + vFan(326, 228, [-18, 2, 22, 42, 62]) + vPaw(98, 210) + vPaw(326, 226)
+      };
+      function vorozhkaSvg(mood) {
+        var t = V_TAILS[mood], tx = t.tip[0], ty = t.tip[1];
+        return '<svg class="vorozhka" data-mood="' + mood + '" viewBox="0 0 400 450" role="img" aria-label="Кіт-ворожка ' + VOROZHKA_MOODS[mood] + '">' +
+          '<ellipse cx="200" cy="434" rx="130" ry="13" class="vorozhka-ground"/><g class="vorozhka-all">' +
+          '<g class="vorozhka-tail"><path d="' + t.path + '" class="tail-line"/><path d="' + t.path + '" class="tail-fur"/><circle cx="' + (tx - 7) + '" cy="' + ty + '" r="9" class="f-white line-thin"/><circle cx="' + (tx + 7) + '" cy="' + ty + '" r="9" class="f-white line-thin"/></g>' +
+          '<g class="vorozhka-body"><ellipse cx="164" cy="428" rx="28" ry="12" class="f-muzzle line"/><ellipse cx="236" cy="428" rx="28" ry="12" class="f-muzzle line"/>' +
+          '<path d="' + V_CLOAK + '" class="f-cloak line"/><path d="' + V_LINING + '" class="f-lining line-thin"/>' +
+          '<path d="' + vStar(128, 384, 11) + ' ' + vStar(272, 372, 9) + ' ' + vStar(150, 322, 7) + '" class="f-star line-thin"/><path d="M96 410 C140 428 260 428 304 410" class="trim"/></g>' +
+          '<g class="vorozhka-head">' + vEar('left') + vEar('right') + '<path d="' + V_HEAD + '" class="f-fur"/>' +
+          '<g clip-path="url(#vorozhka-head-clip)"><path d="M112 200 h26 M112 218 h20 M288 200 h-26 M288 218 h-20" class="stripes"/><ellipse cx="200" cy="244" rx="64" ry="38" class="f-muzzle"/></g>' +
+          '<path d="' + V_HEAD + '" class="outline"/>' +
+          '<g class="vorozhka-face"><ellipse cx="124" cy="226" rx="14" ry="8" class="blush"/><ellipse cx="276" cy="226" rx="14" ry="8" class="blush"/>' + V_EYES[mood] +
+          '<path d="M188 208 h24 l-12 14 Z" class="f-nose line-thin"/>' + V_MOUTHS[mood] +
+          '<path d="M150 232 l-108 -16 M148 244 l-112 6 M152 256 l-100 26 M250 232 l108 -16 M252 244 l112 6 M248 256 l100 26" class="stroke whisker"/></g>' +
+          '<g class="vorozhka-hat"><path d="M128 148 C152 104 190 58 232 22 C236 40 250 54 258 62 C268 88 274 118 272 148 Z" class="f-cloak line"/>' +
+          '<path d="M132 142 C168 156 232 156 270 140 L272 152 C232 168 168 168 130 154 Z" class="f-lining line-thin"/><path d="' + vStar(204, 100, 17) + '" class="f-star line-thin"/>' +
+          '<ellipse cx="200" cy="154" rx="104" ry="16" class="f-cloak line"/><path d="M232 22 q18 -10 26 6" class="stroke thin"/></g></g>' +
+          '<g class="vorozhka-paws">' + V_GESTURES[mood] + '</g></g></svg>';
+      }
+
+      // Картки на столі (Cards.ts): різняться формою, знаком і словом, а не лише кольором.
+      var SHAPES = { higher: 'M-42 0 V-84 L0 -112 L42 -84 V0 Z', lower: 'M-42 -112 L0 -84 L42 -112 V0 H-42 Z', got: 'M-42 -72 a42 42 0 0 1 84 0 V0 H-42 Z' };
+      var SIGNS = {
+        higher: '<path d="M0 -20 L18 8 H-18 Z" class="card-sign"/>',
+        lower: '<path d="M0 20 L18 -8 H-18 Z" class="card-sign"/>',
+        got: '<path d="M-18 0 l12 14 l24 -28" class="card-check"/>'
+      };
+      function hintCardShape(kind, x, y, scale, rotate) {
+        return '<g transform="translate(' + (x || 0) + ' ' + (y || 0) + ') rotate(' + (rotate || 0) + ') scale(' + (scale || 1) + ')" class="hint-card" data-hint="' + kind + '"><path d="' + SHAPES[kind] + '" class="card-body line"/><g transform="translate(0 -66)">' + SIGNS[kind] + '</g><text x="0" y="-22" class="card-word">' + HINTS[kind] + '</text></g>';
+      }
+      function miniCard(guess, kind, x, y) {
+        return '<g transform="translate(' + x + ' ' + y + ')" class="mini-card" data-hint="' + kind + '"><rect x="-30" y="-74" width="60" height="74" rx="' + (kind === 'got' ? 28 : 8) + '" class="card-body line-thin"/><text x="0" y="-46" class="mini-number">' + guess + '</text><g transform="translate(0 -22) scale(.55)">' + SIGNS[kind] + '</g></g>';
+      }
+      function secretCard(x, y, open, value) {
+        return '<g transform="translate(' + x + ' ' + y + ')"><g class="secret-card" data-open="' + open + '">' + (open
+          ? '<rect x="-48" y="-124" width="96" height="124" rx="12" class="secret-face line"/><text x="0" y="-60" class="secret-number">' + value + '</text>'
+          : '<rect x="-48" y="-124" width="96" height="124" rx="12" class="secret-back line"/><rect x="-38" y="-114" width="76" height="104" rx="8" class="secret-inner"/><text x="0" y="-60" class="secret-mark">?</text>') + '</g></g>';
+      }
+      function guessCard(value, x, y) {
+        return '<g transform="translate(' + x + ' ' + y + ')" class="guess-card"><rect x="-40" y="-100" width="80" height="100" rx="10" class="guess-face line"/><text x="0" y="-50" class="guess-number">' + value + '</text></g>';
+      }
+      function cardTableLabel(o) {
+        var secret = o.secret || 'closed', value = o.secretValue || 7, strip = o.strip || [];
+        var parts = [secret === 'open' ? 'відкрита картка ' + value : 'закрита картка із загаданим числом'];
+        if (o.guess !== undefined) { parts.push('картка спроби ' + o.guess); }
+        if (o.hint) { parts.push((o.hint === 'got' ? 'результат' : 'підказка') + ' «' + HINTS[o.hint] + '»'); }
+        if (strip.length) { parts.push('раніше: ' + strip.map(function (s) { return s.guess + ' — ' + HINTS[s.hint]; }).join(', ')); }
+        if (o.fan) { parts.push('віяло з трьох карток: дві підказки й результат'); }
+        return 'Стіл Кота-ворожки: ' + parts.join('; ');
+      }
+      function cardTable(o) {
+        o = o || {};
+        var secret = o.secret || 'closed', strip = o.strip || [], base = 250;
+        var fanned = o.fan ? '<g class="hint-fan">' + ['higher', 'got', 'lower'].map(function (k, i) { return hintCardShape(k, 560, base - 6, 0.62, (i - 1) * 16); }).join('') + '</g>' : '';
+        return '<figure class="card-table" data-secret="' + secret + '"><svg viewBox="0 0 640 320" role="img" aria-label="' + esc(cardTableLabel(o)) + '">' +
+          '<ellipse cx="320" cy="312" rx="300" ry="10" class="table-ground"/><rect x="70" y="276" width="26" height="36" class="table-leg line-thin"/><rect x="544" y="276" width="26" height="36" class="table-leg line-thin"/>' +
+          '<path d="M70 208 H570 L618 262 H22 Z" class="table-top line"/><rect x="22" y="262" width="596" height="24" rx="8" class="table-front line"/>' +
+          '<g class="table-strip">' + strip.slice(-3).map(function (s, i) { return miniCard(s.guess, s.hint, 70 + i * 72, base - 4); }).join('') + '</g>' +
+          (o.guess === undefined ? '' : guessCard(o.guess, 196 + (strip.length ? 30 : 0), base)) +
+          (secret === 'open' ? secretCard(320, base, true, o.secretValue || 7) : secretCard(320, base, false)) +
+          (o.hint ? hintCardShape(o.hint, 444, base, 1) : '') + fanned + '</svg></figure>';
       }
 
       function pEye(x, happy) {
@@ -461,11 +720,13 @@
         }
       }
 
-      // Комікс-кадр: репліки з'являються по черзі, на екрані лишаються дві останні; сцена й настрої тримаються до наступної зміни.
+      // Комікс-кадр: репліки з'являються по черзі, на екрані лишаються дві останні; сцена, настрої, стіл і ракурс тримаються до наступної зміни.
       function panel(root, index) {
         var stage = $('.panel-stage', root);
         var backdrop = $('.panel-backdrop', root);
         var catHost = $('.panel-cat', root);
+        var oracleHost = $('.panel-oracle', root);
+        var tableHost = $('.panel-table-cards', root);
         var beats = all('.bubble', root);
         var prev = $('[data-back]', root);
         var next = $('[data-next]', root);
@@ -479,13 +740,29 @@
           }
           return null;
         }
+        // Перемальовуємо лише змінене, щоб анімації не починалися щоразу спочатку.
+        function paintKeyed(target, key, html) {
+          if (target.getAttribute('data-key') === key) { return; }
+          target.setAttribute('data-key', key);
+          target.innerHTML = html();
+        }
 
         function paint() {
           var scene = latest('scene') || 'planet';
+          var oracle = latest('oracle') || 'hidden';
+          var rawTable = latest('table') || 'hidden';
+          var cards = rawTable === 'hidden' ? null : JSON.parse(rawTable);
           stage.setAttribute('data-scene', scene);
-          stage.setAttribute('aria-label', 'Сцена: ' + SCENES[scene]);
+          stage.setAttribute('data-table', String(cards !== null || oracle !== 'hidden'));
+          stage.setAttribute('data-view', latest('view') || 'wide');
+          var seen = ['Сцена: ' + SCENES[scene]];
+          if (oracle !== 'hidden') { seen.push('Кіт-ворожка ' + VOROZHKA_MOODS[oracle]); }
+          if (cards) { seen.push(cardTableLabel(cards)); }
+          stage.setAttribute('aria-label', seen.join(', '));
           if (scene !== shown) { backdrop.replaceChildren(document.getElementById('tpl-' + scene).content.cloneNode(true)); shown = scene; }
           cat(catHost, latest('cat') || 'calm');
+          if (oracleHost) { paintKeyed(oracleHost, oracle, function () { return oracle === 'hidden' ? '' : vorozhkaSvg(oracle); }); }
+          if (tableHost) { paintKeyed(tableHost, rawTable, function () { return cards ? cardTable(cards) : ''; }); }
           beats.forEach(function (b, i) {
             b.hidden = !(i === at || i === at - 1);
             b.classList.toggle('is-new', i === at);
@@ -569,6 +846,71 @@
         });
         setHost('calm');
       });
+
+      // «Назви число»: кожне число дає свою підказку, вибір можна повторювати, збіг завершує раунд, «Зіграти ще» починає знову.
+      (function () {
+        var SECRET = 7;
+        var IDLE = 'Обери число — Кіт покаже підказку.';
+        var REPLIES = {
+          5: 'Ти назвала 5. Підказка: «більше». Назви число більше за 5.',
+          7: 'Ти назвала 7. Вгадала! Загадане число — 7.',
+          9: 'Ти назвала 9. Підказка: «менше». Назви число менше за 9.'
+        };
+        var ADVICE = { higher: 'Назви число більше за', lower: 'Назви число менше за', got: '' };
+        var sec = $('[data-gate="name"]');
+        var picks = all('.name-pick', sec);
+        var again = $('.name-again button', sec);
+        var missed = [];
+
+        function draw(mood, table) {
+          $('.name-oracle', sec).innerHTML = vorozhkaSvg(mood);
+          $('.name-table', sec).innerHTML = cardTable(table);
+        }
+        function history() {
+          var list = $('.name-history', sec);
+          list.replaceChildren.apply(list, missed.map(function (m) {
+            var li = document.createElement('li');
+            li.setAttribute('data-hint', m.hint);
+            li.innerHTML = '<b>' + m.guess + '</b> — ' + HINTS[m.hint];
+            return li;
+          }));
+        }
+        function start() {
+          missed = [];
+          draw('calm', {});
+          history();
+          var hint = document.createElement('p');
+          hint.className = 'name-hint';
+          hint.textContent = IDLE;
+          $('.name-live', sec).replaceChildren(hint);
+          picks.forEach(function (p) { p.disabled = false; });
+          $('.name-again', sec).hidden = true;
+        }
+        function choose(guess) {
+          var hint = guess < SECRET ? 'higher' : guess > SECRET ? 'lower' : 'got';
+          var won = hint === 'got';
+          if (!won) { missed.push({ guess: guess, hint: hint }); }
+          draw(won ? 'happy' : 'cheer', { secret: won ? 'open' : 'closed', secretValue: SECRET, guess: guess, hint: hint });
+          history();
+          // Окремий рядок для читача екрана: число, підказка й що робити далі, без дублювання малюнка.
+          var spoken = 'Назвала ' + guess + '. ' + (won ? 'Результат' : 'Підказка') + ': ' + HINTS[hint] + '.' +
+            (won ? ' Загадане число — ' + SECRET + '.' : ' ' + ADVICE[hint] + ' ' + guess + '.');
+          var live = $('.name-live', sec);
+          live.innerHTML = '<div class="bubble" data-speaker="oracle"><b class="bubble-name">' + VOICE_NAMES.oracle + '</b><p></p></div><span class="name-sr"></span>';
+          $('p', live).textContent = REPLIES[guess];
+          $('.name-sr', live).textContent = spoken;
+          if (won) {
+            picks.forEach(function (p) { p.disabled = true; });
+            $('.name-again', sec).hidden = false;
+            // Дозвіл переходу лишається після «Зіграти ще».
+            ready[steps.indexOf(sec)] = true;
+            paintNav();
+          }
+        }
+        picks.forEach(function (p) { p.addEventListener('click', function () { choose(Number(p.getAttribute('data-n'))); }); });
+        again.addEventListener('click', function () { start(); picks[0].focus(); });
+        start();
+      })();
 
       // Проходження: ключ глави 2 з data-chapter, як у главах 0 і 1. Помилки сховища читання не блокують.
       var raw = document.body.getAttribute('data-chapter');
