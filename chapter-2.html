@@ -415,6 +415,68 @@
     .panel-stage[data-table="true"] .panel-parrot { z-index: 2; top: 3%; right: 2%; bottom: auto; width: 17%; }
     .panel-stage[data-view="table"] .panel-parrot { z-index: 0; top: 3%; right: auto; left: 3%; width: 14%; }
     .bubble[data-speaker="parrot"] { align-self: flex-end; }
+    .panel-sleep .panel-stage { border-bottom: 0; }
+    .panel-sleep .panel-cat { z-index: 0; }
+    .panel-sleep .panel-blanket { z-index: 1; }
+    .panel-blanket { position: absolute; bottom: 7%; left: 9%; width: 46%; }
+    .blanket-body { fill: var(--color-planet-4); stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; }
+    .blanket-fold { fill: none; stroke: var(--color-line); stroke-width: 4; stroke-linecap: round; opacity: .5; }
+    .chapter-done { display: grid; justify-items: center; gap: 16px; }
+    .chapter-done .stamp { width: 180px; }
+    .chapter-sleepy { width: 100%; max-width: 480px; }
+    .chapter-note { margin: 0; padding: 12px 16px; border: 3px solid var(--color-line); border-radius: 16px; background: var(--color-paper-shade); color: var(--color-ink); font-size: 18px; line-height: 1.5; text-align: center; }
+    .chapter-done .bubble { margin-bottom: 0; }
+    .chapter-done .bubble::after { display: none; }
+    .stamp { display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto; transform: rotate(-8deg); }
+    .stamp-paper { fill: var(--color-paper); stroke: var(--color-line); stroke-width: 4; }
+    .stamp-dash, .stamp-ring { fill: none; stroke: var(--color-link); stroke-width: 4; }
+    .stamp-dash { stroke-dasharray: 4 7; }
+    .stamp-arc { fill: var(--color-link); font-size: 20px; font-weight: 800; text-anchor: middle; }
+    .stamp-number { fill: var(--color-link); font-size: 64px; font-weight: 800; text-anchor: middle; }
+      .stamp { animation: stamp-slam .45s ease-in; }
+    .chapter-result { display: flex; justify-content: center; align-items: flex-end; gap: 16px; }
+    @media (prefers-reduced-motion: no-preference) { .stamp { animation: stamp-slam .45s ease-in; } }
+    @keyframes stamp-slam { from { transform: scale(2.2) rotate(14deg); opacity: 0; } }
+    .exit { max-width: 640px; margin: 0 auto; padding: 20px; border: 4px solid var(--color-line); border-radius: 24px; background: var(--color-paper); color: var(--color-ink); }
+    .exit-desk { display: grid; gap: 16px; margin-top: 16px; }
+    .exit-code, .exit-screen { margin: 0; padding: 16px; border-radius: 16px; background: var(--color-code-bg); color: var(--color-code-text);
+      font-family: ui-monospace, Consolas, monospace; line-height: 1.5; overflow-x: auto; }
+    .exit-code { font-size: 17px; }
+    /* Вставлене слово видно з підкреслення, а не лише з кольору. */
+    .exit-code mark { border-bottom: 3px solid var(--color-code-word); background: none; color: var(--color-code-word); font-weight: 700; }
+    .exit-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .exit-view { display: flex; align-items: flex-end; justify-content: center; gap: 16px; padding: 12px; border-radius: 16px; background: var(--color-space); }
+    .exit-oracle { width: 140px; }
+    .exit-card { display: grid; justify-items: center; gap: 6px; width: 160px; }
+    .exit-parrot { width: 110px; }
+    .exit-caption { margin: 0; padding: 2px 10px; border-radius: 999px; background: var(--color-paper); color: var(--color-ink); font-size: 14px; font-weight: 700; text-align: center; }
+    .exit-result { margin-top: 16px; }
+    .exit-hint { margin: 0; padding: 12px 16px; border: 2px dashed var(--color-line); border-radius: 14px; }
+    .exit-verdict { margin: 0 0 12px; padding: 10px 16px; border-radius: 14px; font-weight: 700; }
+    .exit-verdict[data-ok="true"] { background: var(--color-ok-bg); color: var(--color-ok); }
+    .exit-verdict[data-ok="false"] { background: var(--color-oops-bg); color: var(--color-oops); }
+    .exit-screen { display: grid; margin-bottom: 8px; color: var(--color-code-string); font-size: 17px; }
+    .exit-cut { margin: 0 0 16px; font-style: italic; }
+    .exit-result .bubble { margin-top: 8px; }
+
+    /* Картка проходить 5, 6, 7 і лишається на 7. Без руху видно одразу 7. */
+    .exit-seq { position: relative; }
+    .exit-seq > [data-n="5"], .exit-seq > [data-n="6"] { display: none; position: absolute; inset: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .exit-seq > [data-n="5"], .exit-seq > [data-n="6"] { display: block; }
+      .exit-seq > [data-n="5"] { animation: exit-first 2.4s steps(1) forwards; }
+      .exit-seq > [data-n="6"] { opacity: 0; animation: exit-second 2.4s steps(1) forwards; }
+      .exit-seq > [data-n="7"] { animation: exit-third 2.4s steps(1) forwards; }
+      /* Підпис «спроба: 7» з'являється, коли картка дійшла до 7. */
+      .exit-seq + .exit-caption { animation: exit-late 2.4s steps(1) forwards; }
+      .exit-screen span { animation: exit-type .3s ease-out both; animation-delay: calc(var(--i) * .4s); }
+    }
+    @keyframes exit-first { 0% { opacity: 1; } 33% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes exit-second { 0% { opacity: 0; } 33% { opacity: 1; } 66% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes exit-third { 0% { opacity: 0; } 66% { opacity: 1; } 100% { opacity: 1; } }
+    @keyframes exit-late { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes exit-type { from { transform: translateX(-16px); opacity: 0; } }
     code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
   </style>
 </head>
@@ -743,6 +805,94 @@ Guess: 6</pre>
         <pre class="chapter-code screen" role="group" aria-label="Екран">Guess: 7
 Вгадала!</pre>
       </section>
+      <section data-step data-gate="exit" hidden aria-labelledby="h-exit">
+        <h2 id="h-exit" tabindex="-1">Додай вихід</h2>
+        <div class="exit">
+          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Підготовлені спроби: 5, 6, 7. Додай вихід із циклу й перевір лист.</p></div>
+          <div class="exit-desk">
+            <div class="exit-program">
+              <pre class="exit-code" role="group" aria-label="Твоя програма"><code></code></pre>
+              <div class="exit-actions"><button type="button" class="button" data-kind="secondary" data-add>Додати break</button><button type="button" class="button" data-kind="secondary" data-remove disabled>Прибрати break</button><button type="button" class="button" data-kind="primary" data-check>Перевірити</button></div>
+            </div>
+            <div class="exit-view"><div class="exit-oracle"></div><div class="exit-card"></div><div class="exit-parrot"></div></div>
+          </div>
+          <div class="exit-result" aria-live="polite"></div>
+        </div>
+      </section>
+      <section data-step data-gate="comic" data-branching hidden aria-labelledby="h-stopped">
+        <h2 id="h-stopped" tabindex="-1">Цикл зупинено</h2>
+        <div class="panel" data-panel>
+          <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat" data-cat></div><div class="panel-parrot"></div><div class="panel-oracle"></div><div class="panel-table-cards"></div></div>
+          <div class="panel-talk" aria-live="polite">
+            <div class="bubble" data-branch="solved" data-speaker="oracle" data-scene="planet" data-cat="proud" data-oracle="happy" data-parrot="approves" data-view="table" data-table='{"secret":"open","secretValue":7,"guess":7,"hint":"got","strip":[{"guess":5,"hint":"higher"},{"guess":6,"hint":"higher"}]}'><b class="bubble-name">Кіт-ворожка</b><p data-replica>Ти додала break, і цикл вийшов сам! Дякую, напарнице!</p></div>
+            <div class="bubble" data-branch="shown" data-speaker="parrot" data-scene="planet" data-cat="proud" data-oracle="happy" data-parrot="approves" data-view="table" data-table='{"secret":"open","secretValue":7,"guess":7,"hint":"got","strip":[{"guess":5,"hint":"higher"},{"guess":6,"hint":"higher"}]}'><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Ось виправлений лист. Слово break після «Вгадала!» виводить із циклу.</p></div>
+            <div class="bubble" data-branch="shown" data-speaker="oracle"><b class="bubble-name">Кіт-ворожка</b><p data-replica>З таким листом спроби йдуть 5, 6, 7, а потім усе зупиняється!</p></div>
+            <div class="bubble" data-branch="end" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Спроби 5, 6, 7 — і кінець. Підказка показувала шлях, а break — вихід.</p></div>
+            <div class="bubble" data-branch="end" data-speaker="parrot"><b class="bubble-name">Папуга-Компілятор</b><p data-replica>Усе зійшлося: умова вибирає підказку, а break зупиняє цикл.</p></div>
+          </div>
+          <nav class="panel-nav" aria-label="Репліки"><button type="button" class="button" data-kind="secondary" data-back>Назад</button><span class="panel-count"></span><button type="button" class="button" data-kind="primary" data-next>Далі</button></nav>
+        </div>
+        <pre class="chapter-code" role="group" aria-label="Виправлена програма">fn main() {
+    let secret = 7;
+    let mut guess = 5;
+    loop {
+        println!("Guess: {guess}");
+        if guess &lt; secret {
+            println!("Більше!");
+            guess = guess + 1;
+        } else {
+            println!("Вгадала!");
+            break;
+        }
+    }
+}</pre>
+        <pre class="chapter-code screen" role="group" aria-label="Екран">Guess: 5
+Більше!
+Guess: 6
+Більше!
+Guess: 7
+Вгадала!</pre>
+      </section>
+      <section data-step data-gate="review" hidden aria-labelledby="h-review">
+        <h2 id="h-review" tabindex="-1">Що ми дізналися</h2>
+        <div class="chapter-card">
+          <ul>
+            <li>Умова — це питання з відповіддю «так чи ні». if вибирає одну дію, else — другу, else if — наступне питання.</li>
+            <li>&lt;, &gt; і == порівнюють числа й дають true чи false. Один = лише кладе значення.</li>
+            <li>loop повторює спроби, доки break не виведе з циклу.</li>
+          </ul>
+          <button type="button" class="button" data-kind="primary" id="complete">Завершити главу</button>
+        </div>
+      </section>
+      <section data-step data-final hidden aria-labelledby="h-done">
+        <h2 id="h-done" tabindex="-1">Число вгадано!</h2>
+        <div class="chapter-done">
+          <svg class="stamp" viewBox="0 0 200 200" role="img" aria-label="Штамп: планета 2, Кіт-ворожка">
+            <circle cx="100" cy="100" r="94" class="stamp-paper"/>
+            <circle cx="100" cy="100" r="86" class="stamp-dash"/>
+            <circle cx="100" cy="100" r="52" class="stamp-ring"/>
+            <path id="stamp-arc-up" d="M32 100 a68 68 0 1 1 136 0" fill="none"/>
+            <text class="stamp-arc"><textPath href="#stamp-arc-up" startOffset="50%">КОСМІЧНА ПОШТА</textPath></text>
+            <text x="100" y="122" class="stamp-number">2</text>
+            <path id="stamp-arc-low" d="M24 100 a76 76 0 0 0 152 0" fill="none"/>
+            <text class="stamp-arc"><textPath href="#stamp-arc-low" startOffset="50%">★ ДОСТАВЛЕНО ★</textPath></text>
+          </svg>
+          <div class="chapter-sleepy">
+            <div class="panel panel-sleep">
+              <div class="panel-stage" data-scene="room" role="img" aria-label="Сарделя спить на дивані під ковдрою">
+                <div class="panel-backdrop"></div>
+                <div class="panel-cat" data-cat data-mood="sleepy"></div>
+                <svg class="panel-blanket" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><path d="M10 118 C6 60 40 22 110 22 C190 22 250 50 292 118 Z" class="blanket-body"/><path d="M60 118 C70 70 100 48 130 44 M130 118 C140 76 160 58 190 52 M200 118 C210 86 226 70 250 64" class="blanket-fold"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-result"></div>
+          <div class="bubble" data-speaker="narrator"><p data-replica>Кіт-ворожка відкрив загадане число: 7. Поруч лежить картка «вгадала».</p></div>
+          <div class="bubble" data-speaker="cat"><b class="bubble-name">Сарделя</b><p data-replica>Число вгадано, напарнице! Умова вибрала підказку, цикл дав спроби. Тепер сплю під ковдрою. Добраніч!</p></div>
+          <p class="chapter-note" id="save-note" role="status"></p>
+          <a class="button" data-kind="primary" href="index.html">Повернутися на мапу</a>
+        </div>
+      </section>
     </div>
 
     <nav class="chapter-nav" aria-label="Кроки">
@@ -931,6 +1081,8 @@ Guess: 6</pre>
 
       var steps = all('[data-step]');
       var ready = {};   // індекс кроку → перехід далі відкрито; повтор здогадки його не закриває
+      var panels = {};
+      var solved = false; // читачка хоч раз перевірила програму з break; живе лише в цьому документі
       var current = 0;
 
       var back = $('#back');
@@ -950,6 +1102,11 @@ Guess: 6</pre>
         current = index;
         all('.term-card:popover-open').forEach(function (card) { card.hidePopover(); });
         steps.forEach(function (s, i) { s.hidden = i !== index; });
+        // Гілку кроку 13 визначає успіх на момент входу; незмінна гілка зберігає позицію кадру.
+        if (steps[index].hasAttribute('data-branching')) {
+          var branch = solved ? 'solved' : 'shown';
+          if (panels[index].branch !== branch) { panels[index].setBranch(branch); }
+        }
         paintNav();
         if (focus !== false) {
           window.scrollTo(0, 0);
@@ -965,7 +1122,8 @@ Guess: 6</pre>
         var oracleHost = $('.panel-oracle', root);
         var tableHost = $('.panel-table-cards', root);
         var parrotHost = $('.panel-parrot', root);
-        var beats = all('.bubble', root);
+        var every = all('.bubble', root);
+        var beats = every;
         var prev = $('[data-back]', root);
         var next = $('[data-next]', root);
         var at = 0;
@@ -1002,8 +1160,9 @@ Guess: 6</pre>
           if (parrotHost) { var parrot = latest('parrot') || 'hidden'; paintKeyed(parrotHost, parrot, function () { return parrot === 'hidden' ? '' : parrotSvg(parrot); }); }
           if (oracleHost) { paintKeyed(oracleHost, oracle, function () { return oracle === 'hidden' ? '' : vorozhkaSvg(oracle); }); }
           if (tableHost) { paintKeyed(tableHost, rawTable, function () { return cards ? cardTable(cards) : ''; }); }
-          beats.forEach(function (b, i) {
-            b.hidden = !(i === at || i === at - 1);
+          every.forEach(function (b) {
+            var i = beats.indexOf(b);
+            b.hidden = !(i >= 0 && (i === at || i === at - 1));
             b.classList.toggle('is-new', i === at);
           });
           $('.panel-count', root).textContent = (at + 1) + ' з ' + beats.length;
@@ -1024,9 +1183,18 @@ Guess: 6</pre>
           paint();
         });
         paint();
+        var api = { branch: null, setBranch: function (branch) {
+          api.branch = branch;
+          beats = every.filter(function (b) { var k = b.getAttribute('data-branch'); return !k || k === 'end' || k === branch; });
+          at = 0;
+          paint();
+        } };
+        // Кадр із гілками чекає на вхід у крок: до того показано лише спільне закінчення.
+        if (every.some(function (b) { return b.hasAttribute('data-branch'); })) { api.setBranch(null); }
+        return api;
       }
 
-      all('[data-panel]').forEach(function (root) { panel(root, steps.indexOf(root.closest('[data-step]'))); });
+      all('[data-panel]').forEach(function (root) { var index = steps.indexOf(root.closest('[data-step]')); panels[index] = panel(root, index); });
 
       // Лист: відкритий лист лишається відкритим, коли читачка повертається на крок.
       (function () {
@@ -1241,6 +1409,86 @@ Guess: 6</pre>
         start();
       })();
 
+      function attemptCard(n) {
+        return '<svg class="attempt-card" viewBox="0 0 120 130" role="img" aria-label="Спроба: ' + n + '"><g transform="translate(60 124)"><rect x="-40" y="-100" width="80" height="100" rx="10" class="guess-face line"/><text x="0" y="-50" class="guess-number">' + n + '</text></g><text x="60" y="14" class="attempt-label">спроба</text></svg>';
+      }
+
+      // «Додай вихід»: три окремі факти — є break зараз, була перевірка (ready), була успішна перевірка з break (solved).
+      // Виконання лише зображене на підготовлених прикладах (ADR-0003); реальний цикл не запускається.
+      (function () {
+        var sec = $('[data-gate="exit"]');
+        var add = $('[data-add]', sec);
+        var remove = $('[data-remove]', sec);
+        var check = $('[data-check]', sec);
+        var result = $('.exit-result', sec);
+        var OUTPUT = ["Guess: 5","Більше!","Guess: 6","Більше!","Guess: 7","Вгадала!"];
+        var LOOP_OUTPUT = OUTPUT.concat(['Guess: 7', 'Вгадала!']);
+        var HINT = 'Натисни «Перевірити», і Папуга перевірить лист.';
+        var CUT = 'Показано лише початок: програма не завершується. Далі без кінця повторюється «Guess: 7» і «Вгадала!».';
+        var ADVICE = 'Лист чистий, але виходу з циклу в ньому немає. Допиши break після «Вгадала!» і перевір ще раз.';
+        var PRAISE = 'Спроби 5, 6, 7. Збіг один раз, і цикл вийшов. Гарна робота, напарнице!';
+        var hasBreak = false;
+
+        function program() {
+          return [
+            'fn main() {', '    let secret = 7;', '    let mut guess = 5;', '    loop {', '        println!("Guess: {guess}");',
+            '        if guess < secret {', '            println!("Більше!");', '            guess = guess + 1;', '        } else {', '            println!("Вгадала!");'
+          ].map(esc).concat(hasBreak ? ['            <mark>break;</mark>'] : [], ['        }', '    }', '}'].map(esc)).join('\n');
+        }
+        function lines(items) { return items.map(function (line, i) { return '<span style="--i: ' + i + '">' + esc(line) + '</span>'; }).join(''); }
+        function say(speaker, text) {
+          return '<div class="bubble" data-speaker="' + speaker + '"><b class="bubble-name">' + VOICE_NAMES[speaker] + '</b><p data-replica>' + esc(text) + '</p></div>';
+        }
+        function parrot(mood) { $('.exit-parrot', sec).innerHTML = parrotSvg(mood); }
+        function oracle(mood) { $('.exit-oracle', sec).innerHTML = vorozhkaSvg(mood); }
+        function card(html, caption) { $('.exit-card', sec).innerHTML = html + (caption ? '<p class="exit-caption">' + esc(caption) + '</p>' : ''); }
+
+        // Кожна зміна програми стирає видимий результат і повертає картку на 5; факти перевірки й успіху лишаються.
+        function reset() {
+          $('code', sec).innerHTML = program();
+          parrot('checking');
+          oracle('calm');
+          card(attemptCard(5));
+          result.innerHTML = '<p class="exit-hint">' + esc(HINT) + '</p>';
+        }
+        function toggle(value) {
+          hasBreak = value;
+          add.disabled = value;
+          remove.disabled = !value;
+          reset();
+          (value ? remove : add).focus();
+        }
+        add.addEventListener('click', function () { toggle(true); });
+        remove.addEventListener('click', function () { toggle(false); });
+        check.addEventListener('click', function () {
+          parrot('approves');
+          if (hasBreak) {
+            oracle('happy');
+            $('.exit-card', sec).innerHTML = '<div class="exit-seq">' + [5, 6, 7].map(function (n) { return '<div data-n="' + n + '">' + attemptCard(n) + '</div>'; }).join('') + '</div><p class="exit-caption">спроба: 7, цикл завершився</p>';
+            result.innerHTML = '<p class="exit-verdict" data-ok="true">✓ Папуга схвалив лист, цикл завершився</p>' +
+              '<pre class="exit-screen" role="group" aria-label="Екран">' + lines(OUTPUT) + '</pre>' + say('parrot', PRAISE);
+            solved = true;
+          } else {
+            oracle('calm');
+            card(attemptCard(7), 'спроба: 7, вгадала — і знову те саме');
+            result.innerHTML = '<p class="exit-verdict" data-ok="false">↻ Папуга схвалив лист, але вихід не вказано</p>' +
+              '<pre class="exit-screen" role="group" aria-label="Початок виводу">' + lines(LOOP_OUTPUT) + '</pre>' +
+              '<p class="exit-cut">' + esc(CUT) + '</p>' + say('parrot', ADVICE);
+          }
+          // Будь-яка перевірка відкриває «Далі» до кінця проходження.
+          ready[steps.indexOf(sec)] = true;
+          paintNav();
+        });
+        reset();
+      })();
+
+      $('.chapter-result').innerHTML = cardTable({ secret: 'open', secretValue: 7, hint: 'got' });
+      (function () {
+        var sleep = $('.panel-sleep');
+        $('.panel-backdrop', sleep).appendChild(document.getElementById('tpl-room').content.cloneNode(true));
+        cat($('[data-cat]', sleep), 'sleepy');
+      })();
+
       // Проходження: ключ глави 2 з data-chapter, як у главах 0 і 1. Помилки сховища читання не блокують.
       var raw = document.body.getAttribute('data-chapter');
       var chapter = /^[0-9]$/.test(raw || '') ? raw : null;
@@ -1254,6 +1502,13 @@ Guess: 6</pre>
           if (window.localStorage.getItem(KEY + chapter) !== 'done') { save('in-progress'); }
         } catch (e) { /* лишаємо як є */ }
       }
+
+      // Лише явне «Завершити главу» пробує записати done; фінал і примітка показуються за будь-якого результату запису.
+      $('#complete').addEventListener('click', function () {
+        var saved = save('done');
+        $('#save-note').textContent = saved ? 'Проходження збережено.' : 'Проходження не вдалося зберегти, але главу пройдено.';
+        show(steps.length - 1);
+      });
 
       // Перемикання кроків не додає записів до історії браузера: «Назад» браузера веде на сторінку, з якої відкрито главу (мапу чи README).
       back.addEventListener('click', function () { show(current - 1); });
