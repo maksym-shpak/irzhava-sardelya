@@ -433,7 +433,6 @@
     .stamp-dash { stroke-dasharray: 4 7; }
     .stamp-arc { fill: var(--color-link); font-size: 20px; font-weight: 800; text-anchor: middle; }
     .stamp-number { fill: var(--color-link); font-size: 64px; font-weight: 800; text-anchor: middle; }
-      .stamp { animation: stamp-slam .45s ease-in; }
     .chapter-result { display: flex; justify-content: center; align-items: flex-end; gap: 16px; }
     @media (prefers-reduced-motion: no-preference) { .stamp { animation: stamp-slam .45s ease-in; } }
     @keyframes stamp-slam { from { transform: scale(2.2) rotate(14deg); opacity: 0; } }
@@ -920,7 +919,7 @@ Guess: 7
 
       var VOROZHKA_MOODS = { calm: 'спокійний', divine: 'ворожить', cheer: 'підбадьорює', happy: 'радіє' };
       var HINTS = { higher: 'більше', lower: 'менше', got: 'вгадала' };
-      var VOICE_NAMES = { cat: 'Сарделя', oracle: 'Кіт-ворожка' };
+      var VOICE_NAMES = { cat: 'Сарделя', oracle: 'Кіт-ворожка', parrot: 'Папуга-Компілятор' };
 
       function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
