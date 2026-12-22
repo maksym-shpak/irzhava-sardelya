@@ -285,18 +285,19 @@
         <figcaption><b>1. Таємниця незмінної миски</b><span data-progress>Ще не почато</span></figcaption>
       </figure>
         </a></li>
-        <li><div class="route-stop">
-          <figure class="planet" data-state="planned" style="--planet: var(--color-planet-3)">
+        <li><a class="route-stop" href="chapter-2.html" data-chapter="2">
+          <figure class="planet" data-state="open" style="--planet: var(--color-planet-3)">
         <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
           <defs><clipPath id="planet-clip-2"><circle cx="100" cy="100" r="68"/></clipPath></defs>
           <circle cx="100" cy="100" r="68" class="globe"/>
           <g clip-path="url(#planet-clip-2)" class="surface"><path d="M58 62 q28 -16 40 6 q6 22 -22 24 q-30 0 -18 -30 Z M106 108 q36 -8 36 18 q-8 30 -34 16 q-20 -16 -2 -34 Z"/><path d="M168 100 A68 68 0 0 1 60 155 C130 160 165 100 140 45 A68 68 0 0 1 168 100 Z" class="shade"/></g>
           <circle cx="100" cy="100" r="68" class="rim"/>
-          <g class="lock"><path d="M86 98 v-12 a14 14 0 0 1 28 0 v12" class="shackle"/><rect x="76" y="96" width="48" height="38" rx="8"/></g>
+          <g class="flag"><path d="M100 36 v-30" class="pole"/><path d="M100 7 h38 l-10 11 l10 11 h-38 Z" class="cloth"/></g>
+          <g class="seal-group"><circle cx="154" cy="46" r="28" class="seal"/><path d="M141 47 l10 10 l18 -20" class="tick"/></g>
         </svg>
-        <figcaption><b>2. Кіт-ворожка</b><span>Заплановано</span></figcaption>
+        <figcaption><b>2. Кіт-ворожка</b><span data-progress>Ще не почато</span></figcaption>
       </figure>
-        </div></li>
+        </a></li>
         <li><div class="route-stop">
           <figure class="planet" data-state="planned" style="--planet: var(--color-planet-4)">
         <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
@@ -436,6 +437,13 @@
         <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M8 46h38q-2 32 -19 32T8 46Z"/><ellipse cx="72" cy="62" rx="22" ry="10"/><ellipse cx="72" cy="60" rx="13" ry="5" fill="none"/></svg><dt>тип</dt><dd>Вид значення. Його видно за формою посуду: у мисці — число, на тарілці — відповідь «так чи ні».</dd></div>
         <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M10 50h80q-4 40 -40 40T10 50Z"/><circle cx="34" cy="38" r="9"/><circle cx="50" cy="30" r="9"/><circle cx="66" cy="38" r="9"/></svg><dt>ціле число</dt><dd>Число без дробової частини, як кількість цукерок у мисці: 3, 5, 12. У цьому прикладі Rust такий тип пишуть i32.</dd></div>
         <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><ellipse cx="50" cy="60" rx="42" ry="22"/><ellipse cx="50" cy="60" rx="30" ry="14" fill="none"/><rect x="36" y="48" width="28" height="20" rx="4"/><path d="M42 58l5 5l9 -10" fill="none"/></svg><dt>логічне значення («так чи ні»)</dt><dd>Відповідь «так чи ні»: на тарілці одна картка — true («так») або false («ні»). У Rust такий тип пишуть bool.</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="6" y="30" width="30" height="40" rx="6"/><rect x="64" y="30" width="30" height="40" rx="6"/><path d="M46 36l8 14l-8 14" fill="none"/></svg><dt>порівняння</dt><dd>Питання про два числа: менше? більше? однакові? Пишеться знаками &lt;, &gt; і ==. Відповідь — «так» або «ні».</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="24" r="18"/><path d="M42 20q8 -10 16 0q0 6 -8 8v4M50 38v2M40 42L22 62M60 42L78 62"/><rect x="6" y="62" width="34" height="26" rx="5"/><rect x="60" y="62" width="34" height="26" rx="5"/></svg><dt>умова</dt><dd>Питання з відповіддю «так чи ні», після якого програма вибирає дію.</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="22" r="16"/><path d="M50 38v14"/><rect x="20" y="52" width="60" height="36" rx="6"/><path d="M34 70l10 10l20 -22" fill="none"/></svg><dt>if</dt><dd>Слово «якщо»: якщо відповідь «так», програма робить дію.</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="6" y="40" width="40" height="46" rx="6"/><rect x="54" y="40" width="40" height="46" rx="6"/><path d="M62 54l24 24M86 54l-24 24" fill="none"/></svg><dt>else</dt><dd>Слово «інакше»: друга дія, коли відповідь «ні».</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="16" r="12"/><path d="M50 28v10"/><circle cx="50" cy="50" r="12"/><path d="M50 62v10"/><rect x="26" y="72" width="48" height="20" rx="5"/></svg><dt>else if</dt><dd>«А якщо»: наступне питання після першого «ні».</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M80 54A32 28 0 1 1 64 28" fill="none"/><path d="M52 22l18 -2l-4 18Z"/></svg><dt>цикл</dt><dd>Повторення дій. Слово loop значить «повторюй».</dd></div>
+        <div><svg class="term-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="18" y="10" width="46" height="80" rx="6"/><path d="M64 22L88 30V80L64 90"/><path d="M92 50H66m8 -8l-8 8l8 8" fill="none"/></svg><dt>break</dt><dd>Слово «вийди з циклу»: зупиняє повторення. Без нього loop не зупиниться сам.</dd></div>
       </dl>
     </section>
   </main>
