@@ -67,9 +67,9 @@ export type CardTableOptions = {
 export function cardTableLabel({ secret = "closed", secretValue = 7, guess, hint, strip = [], fan }: CardTableOptions): string {
   const parts = [secret === "open" ? `відкрита картка ${secretValue}` : "закрита картка із загаданим числом"];
   if (guess !== undefined) parts.push(`картка спроби ${guess}`);
-  if (hint) parts.push(`підказка «${HINTS[hint]}»`);
+  if (hint) parts.push(`${hint === "got" ? "результат" : "підказка"} «${HINTS[hint]}»`);
   if (strip.length) parts.push(`раніше: ${strip.map(({ guess: n, hint: h }) => `${n} — ${HINTS[h]}`).join(", ")}`);
-  if (fan) parts.push("віяло з трьох карток підказок");
+  if (fan) parts.push("віяло з трьох карток: дві підказки й результат");
   return `Стіл Кота-ворожки: ${parts.join("; ")}`;
 }
 

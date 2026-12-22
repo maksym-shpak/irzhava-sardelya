@@ -41,7 +41,7 @@ function threeHints(): HTMLElement {
     body.innerHTML = `
       <pre class="chapter-code" role="group" aria-label="Програма для ${n}; виконана гілка підсвічена">${branchCode(text.THREE_CODE(n), BRANCH_LINES[row.hint])}</pre>
       <pre class="chapter-code screen" role="group" aria-label="Екран">${escapeHtml(row.screen)}</pre>
-      <svg class="three-card" viewBox="-60 -130 120 140" role="img" aria-label="Підказка «${HINTS[row.hint]}»">${hintCardShape(row.hint)}</svg>`;
+      <svg class="three-card" viewBox="-60 -130 120 140" role="img" aria-label="${row.hint === "got" ? "Результат" : "Підказка"} «${HINTS[row.hint]}»">${hintCardShape(row.hint)}</svg>`;
   };
   picks.forEach((pick) => pick.addEventListener("click", () => choose(Number(pick.dataset.n))));
   choose(5);
@@ -77,7 +77,7 @@ const STEPS = (events: Events): Step[] => {
         screen(text.IF_ELSE_SCREEN),
       ),
     },
-    { title: "Три підказки: else if", words: ["elseif"], place: "before", build: (_, next) => together(comicPanel(text.ELSE_IF, next), threeHints()) },
+    { title: "Дві підказки й результат: else if", words: ["elseif"], place: "before", build: (_, next) => together(comicPanel(text.ELSE_IF, next), threeHints()) },
     { title: "Число замість умови", build: (ready) => guess(text.NUMBER_FOR_IF, ready) },
     {
       title: "Одна спроба й нове число",
