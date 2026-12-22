@@ -1,3 +1,4 @@
+import { cardTable, cardTableLabel, type CardTableOptions } from "../../primitives/Cards/Cards.ts";
 import { bowl, bowlCaption, type BowlOptions } from "../../primitives/Bowl/Bowl.ts";
 import { bubble, type Speaker } from "../../primitives/Bubble/Bubble.ts";
 import { button } from "../../primitives/Button/Button.ts";
@@ -6,6 +7,7 @@ import { parrotSvg, type ParrotMood } from "../../primitives/Parrot/Parrot.ts";
 import { READY, readySign, type Ready } from "../../primitives/ReadySign/ReadySign.ts";
 import { rocketSvg } from "../../primitives/Rocket/Rocket.ts";
 import { sardelyaSvg, type Mood } from "../../primitives/Sardelya/Sardelya.ts";
+import { VOROZHKA_MOODS, vorozhkaSvg, type VorozhkaMood } from "../../primitives/Vorozhka/Vorozhka.ts";
 import "./ComicPanel.css";
 
 export const SCENES = { room: "кімната вночі", space: "політ", planet: "на планеті", bowls: "планета Мисок" } as const;
@@ -16,6 +18,10 @@ export type Beat = {
   speaker: Speaker; text: string; scene?: Scene; cat?: Mood; parrot?: ParrotMood | "hidden";
   /** Крихта, миска й тарілка ready: як і решта, тримаються до наступної зміни. */
   chef?: KryhtaMood | "hidden"; bowl?: BowlOptions | "hidden"; ready?: Ready | "hidden";
+  /** Кіт-ворожка за столом і стіл із картками: так само тримаються до наступної зміни. */
+  oracle?: VorozhkaMood | "hidden"; table?: CardTableOptions | "hidden";
+  /** `table` — крупний кадр: стіл на всю ширину, герої за ним. Тримається до наступної зміни. */
+  view?: "wide" | "table";
 };
 
 /** Далека миска без напису: прикраса планети Мисок. */
@@ -54,16 +60,17 @@ export function sleepScene(): HTMLElement {
 }
 
 /** Комікс-кадр: репліки з'являються по черзі, на екрані лишаються дві останні. */
-export function comicPanel(beats: Beat[], onDone?: () => void): HTMLElement {
+/** `start` — з якої репліки показати кадр (для історій; читачка завжди починає з першої). */
+export function comicPanel(beats: Beat[], onDone?: () => void, start = 0): HTMLElement {
   const root = document.createElement("section");
   root.className = "panel";
   root.innerHTML = `
-    <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat"></div><div class="panel-parrot"></div><div class="panel-chef"></div><div class="panel-bowl"></div><div class="panel-sign"></div></div>
+    <div class="panel-stage"><div class="panel-backdrop"></div><div class="panel-cat"></div><div class="panel-parrot"></div><div class="panel-chef"></div><div class="panel-bowl"></div><div class="panel-sign"></div><div class="panel-oracle"></div><div class="panel-table-cards"></div></div>
     <div class="panel-talk" aria-live="polite"></div>
     <nav class="panel-nav" aria-label="Репліки">${button("Назад", "secondary")}<span class="panel-count"></span>${button("Далі")}</nav>`;
   const find = (selector: string) => root.querySelector<HTMLElement>(selector)!;
   const [back, next] = root.querySelectorAll("button") as unknown as [HTMLButtonElement, HTMLButtonElement];
-  let index = 0;
+  let index = Math.min(Math.max(0, start), beats.length - 1);
   let shown = "";
 
   const at = <K extends keyof Beat>(key: K): Beat[K] | undefined => beats.slice(0, index + 1).findLast((beat) => beat[key])?.[key];
@@ -82,11 +89,17 @@ export function comicPanel(beats: Beat[], onDone?: () => void): HTMLElement {
     const chef = at("chef") ?? "hidden";
     const dish = at("bowl") ?? "hidden";
     const ready = at("ready") ?? "hidden";
+    const oracle = at("oracle") ?? "hidden";
+    const cards = at("table") ?? "hidden";
     const stage = find(".panel-stage");
     stage.dataset.scene = scene;
+    stage.dataset.table = String(cards !== "hidden" || oracle !== "hidden");
+    stage.dataset.view = at("view") ?? "wide";
     const seen = [`Сцена: ${SCENES[scene]}`];
     if (dish !== "hidden") seen.push(bowlCaption(dish));
     if (ready !== "hidden") seen.push(`тарілка ready: ${ready === "yes" ? "true" : "false"}, картка «${READY[ready]}»`);
+    if (oracle !== "hidden") seen.push(`Кіт-ворожка ${VOROZHKA_MOODS[oracle]}`);
+    if (cards !== "hidden") seen.push(cardTableLabel(cards));
     stage.setAttribute("aria-label", seen.join(", "));
     if (scene !== shown) { find(".panel-backdrop").innerHTML = BACKDROPS[scene]; shown = scene; }
     paint(find(".panel-cat"), cat, () => sardelyaSvg(cat));
@@ -94,6 +107,8 @@ export function comicPanel(beats: Beat[], onDone?: () => void): HTMLElement {
     paint(find(".panel-chef"), chef, () => (chef === "hidden" ? "" : kryhtaSvg(chef)));
     paint(find(".panel-bowl"), JSON.stringify(dish), () => (dish === "hidden" ? "" : bowl(dish)));
     paint(find(".panel-sign"), ready, () => (ready === "hidden" ? "" : readySign(ready)));
+    paint(find(".panel-oracle"), oracle, () => (oracle === "hidden" ? "" : vorozhkaSvg(oracle)));
+    paint(find(".panel-table-cards"), JSON.stringify(cards), () => (cards === "hidden" ? "" : cardTable(cards)));
     find(".panel-talk").innerHTML = beats.slice(Math.max(0, index - 1), index + 1).map((beat) => bubble(beat.speaker, beat.text)).join("");
     find(".panel-count").textContent = `${index + 1} з ${beats.length}`;
     back.disabled = index === 0;

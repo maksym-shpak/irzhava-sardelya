@@ -39,6 +39,7 @@
   --color-voice-cat: #ffe0ee;
   --color-voice-parrot: #d2faf0;
   --color-voice-chef: #ffedc2;
+  --color-voice-oracle: #dfe4ff;
 
   /* @group Планети: прикраса маршруту; текст лежить на папері, а не на планеті. */
   --color-planet-1: #ff7d9c;
@@ -65,6 +66,12 @@
   --color-kryhta-muzzle: #fff0d6;
   --color-kryhta-apron: #66c3ff;
   --color-kryhta-pocket: #b8e4ff;
+
+  /* @group Кіт-ворожка: фарби лише для малюнка; контур, носик і кістка хвоста ті самі, що в Сарделі. */
+  --color-oracle-fur: #e6e0f5;
+  --color-oracle-stripe: #9d90c0;
+  --color-oracle-cloak: #6c7bff;
+  --color-oracle-lining: #3a4ac0;
 
   /* @group Папуга: фарби лише для малюнка; контур той самий, що в Сарделі. */
   --color-parrot-body: #2fbf9b;

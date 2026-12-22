@@ -1,0 +1,54 @@
+.vorozhka { display: block; width: 100%; height: auto; overflow: visible; }
+
+.vorozhka .f-fur { fill: var(--color-oracle-fur); }
+.vorozhka .f-muzzle { fill: var(--color-paper); }
+.vorozhka .f-cloak { fill: var(--color-oracle-cloak); }
+.vorozhka .f-lining { fill: var(--color-oracle-lining); }
+.vorozhka .f-star { fill: var(--color-star); }
+.vorozhka .f-iris { fill: var(--color-star); }
+.vorozhka .f-card { fill: var(--color-paper); }
+.vorozhka .f-white { fill: var(--color-cat-white); }
+.vorozhka .f-nose { fill: var(--color-cat-nose); }
+.vorozhka .f-line { fill: var(--color-cat-line); }
+.vorozhka .blush { fill: var(--color-cat-nose); opacity: .5; }
+.vorozhka-ground { fill: var(--color-space-deep); opacity: .5; }
+
+.vorozhka .line { stroke: var(--color-cat-line); stroke-width: 5; stroke-linejoin: round; }
+.vorozhka .line-thin { stroke: var(--color-cat-line); stroke-width: 2.5; stroke-linejoin: round; }
+.vorozhka .outline { fill: none; stroke: var(--color-cat-line); stroke-width: 5; }
+.vorozhka .stroke { fill: none; stroke: var(--color-cat-line); stroke-width: 6; stroke-linecap: round; }
+.vorozhka .thin { stroke-width: 4; }
+.vorozhka .whisker { stroke-width: 2; }
+.vorozhka .trim { fill: none; stroke: var(--color-star); stroke-width: 6; stroke-linecap: round; }
+.vorozhka .stripes { fill: none; stroke: var(--color-oracle-stripe); stroke-width: 9; stroke-linecap: round; }
+
+.vorozhka .tail-line, .vorozhka .tail-fur { fill: none; stroke-linecap: round; }
+.vorozhka .tail-line { stroke: var(--color-cat-line); stroke-width: 24; }
+.vorozhka .tail-fur { stroke: var(--color-oracle-fur); stroke-width: 15; }
+
+.vorozhka .arm-line, .vorozhka .arm-fur { fill: none; stroke-linecap: round; }
+.vorozhka .arm-line { stroke: var(--color-cat-line); stroke-width: 32; }
+.vorozhka .arm-fur { stroke: var(--color-oracle-fur); stroke-width: 22; }
+
+/* Настрій видно з тіла: нахил голови, вуха, рух віяла й хвіст, а не лише обличчя. */
+.vorozhka[data-mood="divine"] .vorozhka-head { transform: rotate(4deg); transform-origin: 200px 262px; }
+.vorozhka[data-mood="cheer"] .vorozhka-head { transform: rotate(-7deg); transform-origin: 200px 262px; }
+.vorozhka[data-mood="cheer"] .vorozhka-ear-flap { transform: translateY(-6px); }
+.vorozhka[data-mood="happy"] .vorozhka-all { transform: translateY(-16px); }
+.vorozhka[data-mood="happy"] .vorozhka-ear-flap { transform: translateY(-8px); }
+.vorozhka[data-mood="happy"] .vorozhka-ground { transform: scale(.82); transform-origin: 200px 434px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vorozhka-body { animation: vorozhka-breathe 3.2s ease-in-out infinite; transform-origin: 200px 430px; }
+  .vorozhka-eye { animation: vorozhka-blink 4.4s infinite; transform-box: fill-box; transform-origin: center; }
+  .vorozhka-tail { animation: vorozhka-sway 2.6s ease-in-out infinite alternate; transform-origin: 250px 400px; }
+  .vorozhka-fan { animation: vorozhka-flutter 2.4s ease-in-out infinite alternate; }
+  .vorozhka[data-mood="happy"] .vorozhka-tail { animation-duration: .8s; }
+  .vorozhka[data-mood="happy"] .vorozhka-all { animation: vorozhka-hop .9s ease-in-out infinite alternate; }
+}
+
+@keyframes vorozhka-breathe { 50% { transform: scale(1.012, .99); } }
+@keyframes vorozhka-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes vorozhka-sway { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes vorozhka-flutter { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes vorozhka-hop { from { transform: translateY(-4px); } to { transform: translateY(-20px); } }

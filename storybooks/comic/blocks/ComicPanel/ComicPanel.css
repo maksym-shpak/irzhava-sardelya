@@ -41,9 +41,22 @@
 .panel-far-bowl-1 { top: 16%; left: 24%; width: 10%; }
 .panel-far-bowl-2 { top: 7%; left: 66%; width: 8%; }
 
+/* Стіл Кота-ворожки: Сарделя ліворуч, Кіт за столом праворуч, Папуга ззаду вгорі. */
+.panel-oracle, .panel-table-cards { position: absolute; }
+.panel-oracle { right: 2%; bottom: 15%; width: 27%; }
+.panel-table-cards { left: 17%; bottom: 0; width: 64%; }
+.panel-stage[data-table="true"] .panel-cat { z-index: 2; left: 1%; width: 28%; }
+.panel-stage[data-table="true"] .panel-parrot { z-index: 2; top: 3%; right: 2%; bottom: auto; width: 17%; }
+
+/* Крупний кадр столу: картки читаються, герої виглядають із-за столу. */
+.panel-stage[data-view="table"] .panel-table-cards { left: 1%; width: 98%; }
+.panel-stage[data-view="table"] .panel-oracle { right: 3%; bottom: 22%; width: 31%; }
+.panel-stage[data-view="table"] .panel-cat { z-index: 0; left: 1%; bottom: 21%; width: 23%; }
+.panel-stage[data-view="table"] .panel-parrot { z-index: 0; top: 3%; right: auto; left: 3%; width: 14%; }
+
 .panel-talk { display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px; padding: 16px 16px 0; }
 .panel-talk .bubble[data-speaker="cat"] { align-self: flex-start; }
-.panel-talk .bubble[data-speaker="parrot"], .panel-talk .bubble[data-speaker="chef"] { align-self: flex-end; }
+.panel-talk .bubble[data-speaker="parrot"], .panel-talk .bubble[data-speaker="chef"], .panel-talk .bubble[data-speaker="oracle"] { align-self: flex-end; }
 /* Рамка фокуса на білому папері має контраст понад 3:1, на затіненому — ні. */
 .panel-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; background: var(--color-paper); color: var(--color-ink); }
 .panel-sleep .panel-stage { border-bottom: 0; }
