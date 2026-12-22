@@ -55,6 +55,6 @@ export const PAIRS: [string, string, number][] = ([
   ["on-action", "action", 4.5], ["on-action-alt", "action-alt", 4.5], ["link", "paper", 4.5],
   ["ok", "ok-bg", 4.5], ["oops", "oops-bg", 4.5], ["ok", "paper", 4.5], ["oops", "paper", 4.5],
   ["code-text", "code-bg", 4.5], ["code-word", "code-bg", 4.5], ["code-string", "code-bg", 4.5],
-  ["ink", "voice-cat", 4.5], ["ink", "voice-parrot", 4.5], ["ink", "voice-chef", 4.5],
+  ["ink", "voice-cat", 4.5], ["ink", "voice-parrot", 4.5], ["ink", "voice-chef", 4.5], ["ink", "voice-oracle", 4.5],
   ["focus", "space", 3], ["focus", "paper", 3],
 ] as [string, string, number][]).map(([f, b, needed]) => [`--color-${f}`, `--color-${b}`, needed]);

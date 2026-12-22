@@ -1,10 +1,11 @@
 import { TERMS, type TermId } from "../../primitives/Term/Term.ts";
 import "./Glossary.css";
 
-/** Слова готових глав 0 і 1; слова глави 1 — у порядку першої появи. */
+/** Слова готових глав 0–2; слова глав 1 і 2 — у порядку першої появи. */
 const READY: TermId[] = [
   "program", "compiler", "terminal", "cargo", "macro",
   "value", "variable", "let", "assign", "mut", "type", "integer", "boolean",
+  "compare", "condition", "if", "else", "elseif", "loop", "break",
 ];
 
 /** Усі слова словничка на одній сторінці. */

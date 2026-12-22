@@ -5,7 +5,8 @@
 .bubble[data-speaker="cat"] { background: var(--color-voice-cat); }
 .bubble[data-speaker="parrot"] { background: var(--color-voice-parrot); }
 .bubble[data-speaker="chef"] { background: var(--color-voice-chef); }
+.bubble[data-speaker="oracle"] { background: var(--color-voice-oracle); }
 .bubble[data-speaker="narrator"] { border-radius: 8px; background: var(--color-paper-shade); }
 .bubble:not([data-speaker="narrator"])::after { content: ""; position: absolute; bottom: -11px; left: 32px; width: 18px; height: 18px;
   border: solid var(--color-line); border-width: 0 3px 3px 0; background: inherit; transform: rotate(45deg); }
-.bubble[data-speaker="parrot"]::after, .bubble[data-speaker="chef"]::after { left: auto; right: 32px; }
+.bubble[data-speaker="parrot"]::after, .bubble[data-speaker="chef"]::after, .bubble[data-speaker="oracle"]::after { left: auto; right: 32px; }

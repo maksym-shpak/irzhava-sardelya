@@ -71,6 +71,41 @@ export const TERMS = {
     text: "Відповідь «так чи ні»: на тарілці одна картка — true («так») або false («ні»). У Rust такий тип пишуть bool.",
     picture: () => icon(`<ellipse cx="50" cy="60" rx="42" ry="22"/><ellipse cx="50" cy="60" rx="30" ry="14" fill="none"/><rect x="36" y="48" width="28" height="20" rx="4"/><path d="M42 58l5 5l9 -10" fill="none"/>`),
   },
+  compare: {
+    word: "порівняння",
+    text: "Питання про два числа: менше? більше? однакові? Пишеться знаками <, > і ==. Відповідь — «так» або «ні».",
+    picture: () => icon(`<rect x="6" y="30" width="30" height="40" rx="6"/><rect x="64" y="30" width="30" height="40" rx="6"/><path d="M46 36l8 14l-8 14" fill="none"/>`),
+  },
+  condition: {
+    word: "умова",
+    text: "Питання з відповіддю «так чи ні», після якого програма вибирає дію.",
+    picture: () => icon(`<circle cx="50" cy="24" r="18"/><path d="M42 20q8 -10 16 0q0 6 -8 8v4M50 38v2M40 42L22 62M60 42L78 62"/><rect x="6" y="62" width="34" height="26" rx="5"/><rect x="60" y="62" width="34" height="26" rx="5"/>`),
+  },
+  if: {
+    word: "if",
+    text: "Слово «якщо»: якщо відповідь «так», програма робить дію.",
+    picture: () => icon(`<circle cx="50" cy="22" r="16"/><path d="M50 38v14"/><rect x="20" y="52" width="60" height="36" rx="6"/><path d="M34 70l10 10l20 -22" fill="none"/>`),
+  },
+  else: {
+    word: "else",
+    text: "Слово «інакше»: друга дія, коли відповідь «ні».",
+    picture: () => icon(`<rect x="6" y="40" width="40" height="46" rx="6"/><rect x="54" y="40" width="40" height="46" rx="6"/><path d="M62 54l24 24M86 54l-24 24" fill="none"/>`),
+  },
+  elseif: {
+    word: "else if",
+    text: "«А якщо»: наступне питання після першого «ні».",
+    picture: () => icon(`<circle cx="50" cy="16" r="12"/><path d="M50 28v10"/><circle cx="50" cy="50" r="12"/><path d="M50 62v10"/><rect x="26" y="72" width="48" height="20" rx="5"/>`),
+  },
+  loop: {
+    word: "цикл",
+    text: "Повторення дій. Слово loop значить «повторюй».",
+    picture: () => icon(`<path d="M80 54A32 28 0 1 1 64 28" fill="none"/><path d="M52 22l18 -2l-4 18Z"/>`),
+  },
+  break: {
+    word: "break",
+    text: "Слово «вийди з циклу»: зупиняє повторення. Без нього loop не зупиниться сам.",
+    picture: () => icon(`<rect x="18" y="10" width="46" height="80" rx="6"/><path d="M64 22L88 30V80L64 90"/><path d="M92 50H66m8 -8l-8 8l8 8" fill="none"/>`),
+  },
 } as const;
 export type TermId = keyof typeof TERMS;
 

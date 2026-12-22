@@ -1,0 +1,15 @@
+/* Додатки сторінки глави 2: рядки порівнянь, вибір числа в кроці 8, пара малюнків під кадром. */
+.chapter-answers { display: grid; gap: 12px; margin: 16px 0; padding: 0; list-style: none; }
+.chapter-answers li { display: grid; grid-template-columns: 6em 1fr 150px; align-items: center; gap: 12px; padding: 8px 16px;
+  border: 3px solid var(--color-line); border-radius: 16px; background: var(--color-paper); color: var(--color-ink); }
+.chapter-answers small { font-size: 16px; font-weight: 700; }
+.chapter-answers code { font-size: 18px; }
+
+.three-picks { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.three-picks button[aria-pressed="true"] { background: var(--color-action-alt); color: var(--color-on-action-alt); }
+.three-card { display: block; width: 140px; margin: 12px auto 0; overflow: visible; }
+
+.chapter-attempts { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 16px 0; padding: 12px; border-radius: 16px; background: var(--color-space); }
+.chapter-attempts > svg { width: 120px; }
+.chapter-attempts > span { color: var(--color-star); font-size: 40px; font-weight: 800; }
+.three-hints pre { text-align: left; }

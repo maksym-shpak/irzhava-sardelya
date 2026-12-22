@@ -1,0 +1,67 @@
+.card-table { margin: 0; width: 100%; }
+.card-table svg, .answer-card, .action-cards, .exit-door, .loop-arrow, .attempt-card { display: block; width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+.answer-card { max-width: 150px; }
+.attempt-card { max-width: 120px; }
+.exit-door, .loop-arrow { max-width: 160px; }
+.action-cards { max-width: 400px; }
+
+.card-table .line, .hint-card .line, .answer-card .line, .action-cards .line, .exit-door .line { stroke: var(--color-line); stroke-width: 5; stroke-linejoin: round; }
+.card-table .line-thin, .exit-door .line-thin { stroke: var(--color-line); stroke-width: 3; stroke-linejoin: round; }
+
+.table-ground { fill: var(--color-space-deep); opacity: .5; }
+.table-top { fill: var(--color-planet-5); }
+.table-front { fill: var(--color-ink-muted); }
+.table-leg { fill: var(--color-ink-muted); }
+
+/* Форма картки підказки каже те саме, що слово й знак: гострий кут угору, виріз зверху, заокруглена. */
+.card-body { fill: var(--color-paper); }
+[data-hint="higher"] > .card-body { fill: var(--color-planet-3); }
+[data-hint="lower"] > .card-body { fill: var(--color-planet-4); }
+[data-hint="got"] > .card-body { fill: var(--color-planet-2); }
+.card-sign { fill: var(--color-ink); }
+.card-check { fill: none; stroke: var(--color-ink); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.card-word { fill: var(--color-ink); font: 800 17px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.mini-number { fill: var(--color-ink); font: 800 28px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+
+.secret-back { fill: var(--color-ink); }
+.secret-inner { fill: none; stroke: var(--color-star); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+.secret-mark { fill: var(--color-star); font: 800 72px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.secret-face, .guess-face { fill: var(--color-paper); }
+.secret-number, .guess-number { fill: var(--color-ink); font: 800 64px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.guess-number { font-size: 52px; }
+
+.answer-body { fill: var(--color-oops-bg); stroke: var(--color-oops); stroke-width: 5; stroke-dasharray: 10 6; }
+.answer-mark { fill: none; stroke: var(--color-oops); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.answer-word { fill: var(--color-ink); font: 800 26px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+[data-answer="yes"] .answer-body { fill: var(--color-ok-bg); stroke: var(--color-ok); stroke-dasharray: none; }
+[data-answer="yes"] .answer-mark { stroke: var(--color-ok); }
+
+.ask-bubble { fill: var(--color-star); }
+.ask-mark { fill: var(--color-ink); font: 800 34px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.ask-line { fill: none; stroke: var(--color-on-space); stroke-width: 5; stroke-linecap: round; }
+.action-body { fill: var(--color-paper); }
+.action-card[data-chosen="false"] .action-body { fill: var(--color-paper-shade); }
+.action-ring { fill: none; stroke: var(--color-star); stroke-width: 6; stroke-dasharray: 2 12; stroke-linecap: round; }
+.action-text { fill: var(--color-ink); font: 700 22px ui-monospace, Consolas, monospace; text-anchor: middle; dominant-baseline: central; }
+
+.door-frame { fill: var(--color-ink-muted); }
+.door-hole { fill: var(--color-space-deep); }
+.door-leaf { fill: var(--color-planet-3); }
+.door-knob { fill: var(--color-ink); }
+.door-sign { fill: var(--color-paper); }
+.door-word { fill: var(--color-ink); font: 800 17px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.door-arrow { fill: none; stroke: var(--color-star); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+
+.loop-line { fill: none; stroke: var(--color-star); stroke-width: 9; stroke-linecap: round; }
+.loop-head { fill: var(--color-star); stroke: var(--color-star); stroke-width: 4; stroke-linejoin: round; }
+.loop-word { fill: var(--color-on-space); font: 800 22px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.attempt-label { fill: var(--color-on-space); font: 700 16px system-ui, sans-serif; text-anchor: middle; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-table [data-hint] { animation: card-land .4s ease-out; }
+  .card-table .secret-card[data-open="true"] { animation: card-flip .5s ease-out; transform-box: fill-box; transform-origin: center bottom; }
+  .loop-line { animation: loop-dash 3s linear infinite; stroke-dasharray: 120 40; }
+}
+@keyframes card-land { from { opacity: 0; } }
+@keyframes card-flip { from { transform: scaleX(.05); } }
+@keyframes loop-dash { to { stroke-dashoffset: -160; } }

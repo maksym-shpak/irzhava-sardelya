@@ -23,6 +23,42 @@ const BOWLS: Beat[] = [
   { cat: "happy", chef: "happy", ready: "yes", speaker: "cat", text: "Готово! Кладу картку «так» на тарілку." },
 ];
 
+/** Крок 4 сценарію глави 2: загальний кадр, потім крупний кадр столу для кроків 5–8. Репліки дослівно. */
+const CARDS: Beat[] = [
+  { scene: "planet", cat: "happy", oracle: "calm", table: { fan: true }, speaker: "narrator", text: "Посеред планети стоїть стіл. На ньому лежить закрита картка із загаданим числом." },
+  { speaker: "oracle", text: "Мур-р. Я Кіт-ворожка. Я загадав число. Спробуй вгадати, а я підкажу." },
+  { oracle: "divine", speaker: "oracle", text: "Підказки дві: «більше» і «менше». А «вгадала» — це вже результат. Обирай число на картках." },
+  { cat: "happy", speaker: "cat", text: "Спробуймо, напарнице! На картках числа 5, 7 і 9." },
+];
+
+const CLOSE: Beat[] = [
+  { view: "table", cat: "calm", oracle: "divine", table: { fan: true }, speaker: "cat", text: "Назви число, напарнице. Кіт покаже підказку." },
+  { cat: "surprised", oracle: "cheer", table: { guess: 5, hint: "higher" }, speaker: "oracle", text: "Ти назвала 5. Підказка: «більше». Назви число більше за 5." },
+  { cat: "worried", oracle: "cheer", table: { guess: 9, hint: "lower", strip: [{ guess: 5, hint: "higher" }] }, speaker: "oracle", text: "Ти назвала 9. Підказка: «менше». Назви число менше за 9." },
+  { cat: "happy", oracle: "happy", parrot: "approves", table: { secret: "open", guess: 7, hint: "got", strip: [{ guess: 5, hint: "higher" }, { guess: 9, hint: "lower" }] }, speaker: "oracle", text: "Ти назвала 7. Вгадала! Загадане число — 7." },
+  { cat: "surprised", oracle: "calm", parrot: "calm", table: { secret: "open", guess: 5 }, speaker: "oracle", text: "Я не вгадую, а питаю: «Твоє число менше за моє?» Відповідь — «так» або «ні»." },
+];
+
+export const OracleTable: StoryObj = {
+  name: "Стіл Кота-ворожки: загальний кадр",
+  render: () => comicPanel(CARDS),
+};
+
+export const TableClose: StoryObj = {
+  name: "Стіл Кота-ворожки: крупно",
+  render: () => comicPanel(CLOSE),
+};
+
+export const TableCloseGuess: StoryObj = {
+  name: "Стіл Кота-ворожки: крупно, спроба",
+  render: () => comicPanel(CLOSE, undefined, 2),
+};
+
+export const TableCloseGot: StoryObj = {
+  name: "Стіл Кота-ворожки: крупно, збіг",
+  render: () => comicPanel(CLOSE, undefined, 3),
+};
+
 export const BowlPlanet: StoryObj = {
   name: "Планета Мисок",
   render: () => comicPanel(BOWLS),
