@@ -73,7 +73,6 @@ type Shown<K extends PartField> = Exclude<Beat[K], "hidden" | undefined>;
 type PartOptions<T> = { json?: boolean; label?: (value: T) => string; table?: boolean };
 type PartView = { selector: string; key: string; html: () => string; labels: string[]; table: boolean };
 
-/** Стан одного необов'язкового елемента: видимість визначається тут один раз. */
 function partView<T>(selector: string, state: T | "hidden", draw: (value: T) => string, options: PartOptions<T>): PartView {
   const visible = state !== "hidden";
   const value = state as T;
@@ -102,7 +101,6 @@ const PARTS = [
   part("table", ".panel-table-cards", cardTable, { json: true, label: cardTableLabel, table: true }),
 ];
 
-/** Усе, що кадр показує для поточної позиції; Сарделя, фон і ракурс мають власні правила. */
 function describeScene(at: Lookup) {
   const scene = at("scene") ?? "planet";
   const items = PARTS.map((read) => read(at));

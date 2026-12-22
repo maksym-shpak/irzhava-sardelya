@@ -40,7 +40,6 @@ const CLOSE: Beat[] = [
   { cat: "surprised", oracle: "calm", parrot: "calm", table: { secret: "open", guess: 5 }, speaker: "oracle", text: "Я не вгадую, а питаю: «Твоє число менше за моє?» Відповідь — «так» або «ні»." },
 ];
 
-// ---------- Спільні перевірки ----------
 
 const CONTAINERS = ["panel-backdrop", "panel-cat", "panel-parrot", "panel-chef", "panel-bowl", "panel-sign", "panel-oracle", "panel-table-cards"];
 /** [сцена, чи є стіл, ракурс, повний aria-label]. */
@@ -81,7 +80,6 @@ function expectStep(panel: HTMLElement, beats: Beat[], i: number, [scene, table,
   expect(next.textContent, `${at}: «Далі»/«Готово!»`).toBe(i === beats.length - 1 ? "Готово!" : "Далі");
 }
 
-/** Однаковий ключ зберігає вузол, змінений — замінює. */
 function expectContinuity(before: ReturnType<typeof snapshot>, after: ReturnType<typeof snapshot>, at: string) {
   CONTAINERS.forEach((cls, j) => {
     const same = before[j].key === after[j].key;
@@ -112,7 +110,6 @@ function walk(panel: HTMLElement, beats: Beat[], steps: Step[]) {
   expect(document.activeElement, "фокус на «Далі» після повернення на початок").toBe(next);
 }
 
-/** Прямий старт із середини діалогу дає той самий кадр, що й гортання. */
 function startsLikeWalk(panel: HTMLElement, beats: Beat[], steps: Step[], start: number) {
   expectStep(panel, beats, start, steps[start]);
   const walked = comicPanel(beats);
